@@ -121,3 +121,6 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 
 ## 2026-12-11 offset CNC4 theo model
 - Thêm `p_m1_c4_user_x_offset`, `p_m2_c4_user_x_offset` (= 0), nạp vào `p_c4_user_x_offset` cùng chỗ với CNC2 (4 vị trí chọn model). `p_m1_c2_user_x_offset = [-0.9,0,0,0,0,0]` theo người dùng. Khối if/end cân bằng, CRLF giữ nguyên. Chưa test thật.
+
+## 2026-12-11 teach lại CNC4 Load
+- Thay `p_c4_load_wait`, `p_c4_load`, `p_c4_load_end` bằng điểm LCLM1 vừa teach (Wait/Load/EndLoad C4). Offset CNC4 (`p_m1/p_m2_c4_user_x_offset`) = 0. Chưa teach lại Unload/Air/AirV1 CNC4. Chưa test thật; bộ CNC4 hiện là model 1, model 2 vẫn bị chặn.
