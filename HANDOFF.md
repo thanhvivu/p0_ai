@@ -33,7 +33,7 @@ gọi được. Phiên mới phải gọi skill này trước mọi việc liên
 ## Checklist chạy thật (AI3 ≤ 20) – người dùng chưa báo kết quả
 1. D5018 = 1: P1 → P2 Case 1..4 → P8. Robot dừng hẳn ở AirV1/AirSwitchTool trước khi khí bật; MoveL trong chuck 30 mm/s.
 2. D5018 = 2: P1 → Load CNC1 (cùng điểm model 1) → P8 → Load CNC2 đầu tròn. D5018 = 0: P1 bị chặn, log "AI18 MODEL INVALID".
-3. Khối đổi offset (offset = 0) không báo lỗi cú pháp; thử `p_m1_c2_user_x_offset = [1,0,0,0,0,0]` → tại LoadC2
+3. [ĐẠT 2026-12-11: +1 mm đúng] Khối đổi offset (offset = 0) không báo lỗi cú pháp; thử `p_m1_c2_user_x_offset = [1,0,0,0,0,0]` → tại LoadC2
    X trên màn hình usrfr_thanh tăng 1 mm.
 4. DI16 thoát ở P2: robot đứng yên ở cửa rồi mới báo DO17.
 5. DI90: tại P7Unload/P7Wait (phải qua DoorC2), giữa đoạn P8 (cả 2 model), giữa MoveL trong chuck CNC1/CNC2/CNC4

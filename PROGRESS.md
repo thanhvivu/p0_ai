@@ -117,3 +117,4 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Rà cnc36: movj/movl đều 5 tham số (96 lệnh); không mảng literal trong tham số hàm; không `!`, `elseif`, nháy đơn; log không có ngoặc; DI đọc dùng index literal.
 - Lệch nhẹ so skill: `set_digital_output(4,active_case,v,1)` (5 chỗ) dùng biến làm index ghi DO. Bản gốc ref/ (1112, LM2) cũng viết vậy và đã chạy -> KHÔNG sửa; chỉ đổi sang chuỗi `if` literal nếu firmware báo lỗi.
 - Không có mâu thuẫn giữa skill và mục "Cú pháp đã kiểm chứng" trong CLAUDE.md.
+- Test thật 2026-12-11 (người dùng báo): `p_m1_c2_user_x_offset = [1,0,0,0,0,0]` -> X trên usrfr_thanh tăng đúng 1 mm. Khối đổi offset usrfr_thanh -> Base ĐÚNG (checklist mục 3 đạt). Chưa kiểm: chạy lại khối Convert nhiều lần có xoay chồng không (mảng gán tham chiếu).
