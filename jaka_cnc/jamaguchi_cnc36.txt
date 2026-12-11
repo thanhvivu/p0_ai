@@ -82,6 +82,10 @@ speed_movel = 30
 # Precision/action motions stay at 200.
 speed_movej_fast = 55
 speed_movel_fast = 30
+# [FIX3] Chuck-side MoveL (Load/LoadEnd, Home retreat) and air-transition MoveL speeds follow AI3;
+# 60 and 120 mm/s stay the caps at the higher AI3 levels.
+speed_movel_chuck = 30
+speed_movel_air = 40
 # CNC1 load positions: +0.1 mm along the active User-frame X axis.
 p_c1_user_x_offset = [0,0,0,0,0,0]
 # CNC2 load positions: edit the first value to change the User-frame X offset.
@@ -113,10 +117,10 @@ p_door_c1 = [-126.687,83.807,112.098,163.645,-261.426,-44.917]
 p_door_c2 = [82.806,67.797,128.293,165.476,-230.174,-49.001]
 # Only DI90 Home routes preserve current J6 when moving to a Door.
 # Normal Process entry and DI16 Process exit still use the fully taught Door joint point.
-# CNC1 danger-boundary TCP references; runtime Home logic uses their Y range and DoorC1 X.
+# CNC1 danger-boundary TCP references; runtime Home logic uses their Y range and the ACTIVE odd door X.
 # P1 TCP = [679.362,755.117,268.781,85.426,-44.094,91.619]
 # P2 TCP = [679.362,496.706,265.455,87.738,-42.479,92.263]
-# CNC2 danger-boundary TCP references; runtime Home logic uses their Y range and DoorC2 X.
+# CNC2 danger-boundary TCP references; runtime Home logic uses their Y range and the ACTIVE even door X.
 # P1 TCP = [-365.358,568.492,319.504,79.654,-36.745,-87.583]
 # P2 TCP = [-365.358,321.336,337.328,86.882,-38.982,-93.748]
 p_air_switch_tool = [-134.333,142.075,36.696,180.755,-269.211,-44.855]
@@ -473,29 +477,39 @@ while(1):
         speed_movel = 30
         speed_movej_fast = 55
         speed_movel_fast = 40
+        speed_movel_chuck = 30
+        speed_movel_air = 40
     else:
         if(ai3_speed_raw <= 40):
             speed_movej = 70
             speed_movel = 50
             speed_movej_fast = 90
             speed_movel_fast = 65
+            speed_movel_chuck = 50
+            speed_movel_air = 65
         else:
             if(ai3_speed_raw <= 60):
                 speed_movej = 100
                 speed_movel = 70
                 speed_movej_fast = 125
                 speed_movel_fast = 90
+                speed_movel_chuck = 60
+                speed_movel_air = 90
             else:
                 if(ai3_speed_raw <= 80):
                     speed_movej = 120
                     speed_movel = 85
                     speed_movej_fast = 150
                     speed_movel_fast = 105
+                    speed_movel_chuck = 60
+                    speed_movel_air = 105
                 else:
                     speed_movej = 210
                     speed_movel = 300
                     speed_movej_fast = 240
                     speed_movel_fast = 1800
+                    speed_movel_chuck = 60
+                    speed_movel_air = 120
                 end
             end
         end
@@ -538,7 +552,7 @@ while(1):
                 log_message(1,"DI16 EXIT PROCESS BY SAFE REVERSE PATH")
                 if(door_select == 1):
                     log_message(1,"EXIT VIA SELECTED DOORC1")
-    movj(p_odd_door,0,speed_movej_fast,720,100)
+                    movj(p_odd_door,0,speed_movej_fast,720,0)
                     home_route_hint = 0
                     at_c1_load_wait = 0
                     at_c1_load = 0
@@ -554,7 +568,7 @@ while(1):
                 end
                 if(door_select == 2):
                     log_message(1,"EXIT VIA SELECTED DOORC2")
-    movj(p_even_door,0,speed_movej_fast,720,100)
+                    movj(p_even_door,0,speed_movej_fast,720,0)
                     home_route_hint = 0
                     at_c1_load_wait = 0
                     at_c1_load = 0
@@ -859,113 +873,30 @@ while(1):
                 home_c1_danger_side = 0
                 home_c2_danger_side = 0
 
-                # get_atl_tcp_pose() returns Base coordinates, while both danger
-                # boundaries were taught in usrfr_thanh.  Convert Base XYZ to
-                # usrfr_thanh inside each comparison.  Direct expressions are used
-                # because this controller rejects arithmetic variable assignments.
+                # [FIX4] Danger regions in usrfr_thanh. get_atl_tcp_pose and kine_forward return Base coordinates
+                # while the program runs with user frame 0, so both are converted with the Base -> usrfr_thanh formula
                 # usrfr_thanh = [345.833,-489.782,-136.233,-0.093,-0.065,45.114].
-                # CNC1 straight X boundary: both P1/P2 use DoorC1 X = 679.362.
-                # CNC1 danger Y range: 496.706 <= Y <= 755.117.
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) >= 496.706):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 755.117):
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 496.706):
-                    if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
+                # X boundary = X of the ACTIVE door, computed here with the same tool as the actual pose:
+                # correct for every CNC pair and independent of the tool calibration.
+                # Y ranges stay the CNC1/CNC2 constants from the boundary points in the header comments.
+                home_xu = (0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233))
+                home_yu = (-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233))
+                home_door_tcp = kine_forward(p_odd_door)
+                home_c1_x_limit = (0.7056980154 * (home_door_tcp[0] - 345.833) + 0.7085118376 * (home_door_tcp[1] + 489.782) + 0.0011344638 * (home_door_tcp[2] + 136.233))
+                home_door_tcp = kine_forward(p_even_door)
+                home_c2_x_limit = (0.7056980154 * (home_door_tcp[0] - 345.833) + 0.7085118376 * (home_door_tcp[1] + 489.782) + 0.0011344638 * (home_door_tcp[2] + 136.233))
+                # Odd side: CNC working side has X larger than the door X.
+                if(home_yu >= 496.706 && home_yu <= 755.117):
+                    if(home_xu > home_c1_x_limit):
                         home_c1_danger_side = 1
+                        log_message(1,"HOME DANGER SIDE ODD CNC - X BEYOND ACTIVE ODD DOOR")
                     end
                 end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 496.706):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 550.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
-                            home_c1_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 550.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 600.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
-                            home_c1_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 600.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 650.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
-                            home_c1_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 650.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 700.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
-                            home_c1_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 700.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 755.117):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
-                            home_c1_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 755.117):
-                    if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) > 679.362):
-                        home_c1_danger_side = 1
-                    end
-                end
-                    end
-                end
-
-                # CNC2 straight X boundary: both P1/P2 use DoorC2 X = -365.358.
-                # The CNC2 working side has X smaller than the boundary line.
-                # CNC2 danger Y range: 321.336 <= Y <= 568.492.
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) >= 321.336):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 568.492):
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 321.336):
-                    if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
+                # Even side: CNC working side has X smaller than the door X.
+                if(home_yu >= 321.336 && home_yu <= 568.492):
+                    if(home_xu < home_c2_x_limit):
                         home_c2_danger_side = 1
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 321.336):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 375.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
-                            home_c2_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 375.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 425.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
-                            home_c2_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 425.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 475.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
-                            home_c2_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 475.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 525.000):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
-                            home_c2_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 525.000):
-                    if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) <= 568.492):
-                        if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
-                            home_c2_danger_side = 1
-                        end
-                    end
-                end
-                if((-0.7085100607 * (home_actual_tcp[0] - 345.833) + 0.7056988446 * (home_actual_tcp[1] + 489.782) - 0.0016231544 * (home_actual_tcp[2] + 136.233)) > 568.492):
-                    if((0.7056980154 * (home_actual_tcp[0] - 345.833) + 0.7085118376 * (home_actual_tcp[1] + 489.782) + 0.0011344638 * (home_actual_tcp[2] + 136.233)) < -365.358):
-                        home_c2_danger_side = 1
-                    end
-                end
+                        log_message(1,"HOME DANGER SIDE EVEN CNC - X BEYOND ACTIVE EVEN DOOR")
                     end
                 end
 
@@ -1402,7 +1333,7 @@ while(1):
                             log_message(1,"HOME CNC1 DANGER LOAD TOOL MOVEL C1LOADWAIT START")
                             home_wait_pose = kine_forward(p_odd_load_wait)
                             home_wait_pose = pose_add(home_wait_pose,p_odd_user_x_offset)
-                            movl(home_wait_pose,0,60,200,0)
+                            movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             at_c1_load_wait = 1
                             home_route_hint = 1
                             log_message(1,"HOME ROUTE C1LOADWAIT COMPLETE")
@@ -1410,7 +1341,7 @@ while(1):
                         if(home_c1_wait_route == 2):
                             log_message(1,"HOME CNC1 DANGER UNLOAD TOOL MOVEL C1UNLOADWAIT START")
                             home_wait_pose = kine_forward(p_odd_unload_wait)
-                            movl(home_wait_pose,0,60,200,0)
+                            movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             at_c1_unload_wait = 1
                             home_route_hint = 1
                             log_message(1,"HOME ROUTE C1UNLOADWAIT COMPLETE")
@@ -1419,7 +1350,7 @@ while(1):
                         if(home_c1_wait_route == 0):
                             log_message(1,"HOME CNC1 DANGER AIR TOOL MOVEL AIRC1V1 START")
                             home_wait_pose = kine_forward(p_odd_air_v1)
-                            movl(home_wait_pose,0,60,200,0)
+                            movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             log_message(1,"HOME ROUTE AIRC1V1 COMPLETE")
                             door_c1_keep_j6_joint = get_atl_joint_pose()
                             door_c1_keep_j6_joint[0] = p_odd_door[0]
@@ -1429,7 +1360,7 @@ while(1):
                             door_c1_keep_j6_joint[4] = p_odd_door[4]
                             door_c1_keep_j6_pose = kine_forward(door_c1_keep_j6_joint)
                             log_message(1,"HOME ROUTE MOVEL DOORC1 KEEP CURRENT J6")
-                                movl(door_c1_keep_j6_pose,0,60,200,0)
+                            movl(door_c1_keep_j6_pose,0,speed_movel_chuck,200,0)
                             log_message(1,"AT DOORC1 KEEP CURRENT J6 NO ROTATION")
                             home_route_door_done = 1
                             home_route_hint = 1
@@ -1469,7 +1400,7 @@ while(1):
                             log_message(1,"HOME CNC2 DANGER LOAD TOOL MOVEL LOADM2_WAIT START")
                             home_wait_pose = kine_forward(p_even_load_wait)
                             home_wait_pose = pose_add(home_wait_pose,p_even_user_x_offset)
-                            movl(home_wait_pose,0,60,200,0)
+                            movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             at_load_m2_wait = 1
                             home_route_hint = 2
                             log_message(1,"HOME ROUTE LOADM2_WAIT COMPLETE")
@@ -1477,7 +1408,7 @@ while(1):
                         if(home_c2_wait_route == 2):
                             log_message(1,"HOME CNC2 DANGER UNLOAD TOOL MOVEL UNLOADM2_WAIT START")
                             home_wait_pose = kine_forward(p_even_unload_wait)
-                            movl(home_wait_pose,0,60,200,0)
+                            movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             at_unload_m2_wait = 1
                             home_route_hint = 2
                             log_message(1,"HOME ROUTE UNLOADM2_WAIT COMPLETE")
@@ -1486,7 +1417,7 @@ while(1):
                         if(home_c2_wait_route == 0):
                             log_message(1,"HOME CNC2 DANGER AIR TOOL MOVEL AIRC2V1 START")
                             home_wait_pose = kine_forward(p_even_air_v1)
-                            movl(home_wait_pose,0,60,200,0)
+                            movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             log_message(1,"HOME ROUTE AIRC2V1 COMPLETE")
                             door_c2_keep_j6_joint = get_atl_joint_pose()
                             door_c2_keep_j6_joint[0] = p_even_door[0]
@@ -1496,7 +1427,7 @@ while(1):
                             door_c2_keep_j6_joint[4] = p_even_door[4]
                             door_c2_keep_j6_pose = kine_forward(door_c2_keep_j6_joint)
                             log_message(1,"HOME ROUTE MOVEL DOORC2 KEEP CURRENT J6")
-                                movl(door_c2_keep_j6_pose,0,60,200,0)
+                            movl(door_c2_keep_j6_pose,0,speed_movel_chuck,200,0)
                             log_message(1,"AT DOORC2 KEEP CURRENT J6 NO ROTATION")
                             home_route_door_done = 1
                             home_route_hint = 2
@@ -1521,7 +1452,7 @@ while(1):
                     log_message(1,"HOME ROUTE MOVEL C1LOAD START")
                     p_c1_load_pose = kine_forward(p_odd_load)
                     p_c1_load_pose = pose_add(p_c1_load_pose,p_odd_user_x_offset)
-    movl(p_c1_load_pose,0,60,200,0)
+                    movl(p_c1_load_pose,0,speed_movel_chuck,200,0)
                     at_c1_load_end = 0
                     at_c1_load = 1
                     home_route_hint = 1
@@ -1579,7 +1510,7 @@ while(1):
                     log_message(1,"HOME ROUTE MOVEL ENDLOADM2V1 START")
                     p_end_load_m2v1_pose = kine_forward(p_even_load_end)
                     p_end_load_m2v1_pose = pose_add(p_end_load_m2v1_pose,p_even_user_x_offset)
-    movl(p_end_load_m2v1_pose,0,60,200,0)
+                    movl(p_end_load_m2v1_pose,0,speed_movel_chuck,200,0)
                     at_end_load_m2 = 0
                     at_load_m2 = 1
                     home_route_hint = 2
@@ -1647,7 +1578,7 @@ while(1):
                     # [CNC36] Retreat AirC2 -> AirC2v1 (reverse of the entry path) before DoorC2.
                     log_message(1,"HOME ROUTE MOVEL AIRC2V1 START")
                     home_wait_pose = kine_forward(p_even_air_v1)
-                    movl(home_wait_pose,0,60,200,0)
+                    movl(home_wait_pose,0,speed_movel_chuck,200,0)
                     log_message(1,"HOME ROUTE AIRC2V1 COMPLETE")
                     log_message(1,"HOME ROUTE MOVEJ DOORC2 START")
                     door_c2_keep_j6_joint = get_atl_joint_pose()
@@ -1676,6 +1607,10 @@ while(1):
                 if(home_match_code == 19):
                     log_message(1,"HOME ROUTE PROCESS7UNLOAD SEGMENT TO PROCESS7UNLOADWAIT")
                     movj(p_process7_unload_wait,0,speed_movej_fast,720,0)
+                    # [FIX1] Leave P7 the same way Process 7 does: P7Wait -> DoorC2 -> Home.
+                    log_message(1,"HOME ROUTE PROCESS7UNLOADWAIT TO DOORC2 START")
+                    movj(p_door_c2,0,speed_movej_fast,720,0)
+                    log_message(1,"HOME ROUTE DOORC2 COMPLETE")
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE PROCESS7UNLOADWAIT COMPLETE")
                 end
@@ -2056,10 +1991,10 @@ while(1):
                     end
                     if(door_select == 1):
                         log_message(1,"DI83 ON ENTRY MOVEJ DOORC1")
-        movj(p_odd_door,0,speed_movej_fast,720,100)
+                        movj(p_odd_door,0,speed_movej_fast,720,0)
                     else:
                         log_message(1,"DI84 ON ENTRY MOVEJ DOORC2")
-        movj(p_even_door,0,speed_movej_fast,720,100)
+                        movj(p_even_door,0,speed_movej_fast,720,0)
                     end
                     if(active_process == 2):
                         log_message(1,"WAIT DI30 ON OR DI31 ON OR DI32 ON OR DI33 ON")
@@ -2609,7 +2544,7 @@ while(1):
                                         # Step 1: Move to AirC1v1, then run DO74/DI74.
                                         log_message(1,"P2C1 ENTRY MOVEJ AIRC1V1 START")
                                         p_air_c1v1_pose = kine_forward(p_odd_air_v1)
-                    movj(p_odd_air_v1,0,speed_movej_fast,720,100)
+                                        movj(p_odd_air_v1,0,speed_movej_fast,720,0)
                                         log_message(1,"P2C1 AIRC1V1 COMPLETE")
 
                                         set_digital_output(4,73,1,1)
@@ -2622,7 +2557,7 @@ while(1):
                                         # Step 2: Slow transition between the two CNC1 air points.
                                         log_message(1,"P2C1 MOVEL AIRSWITCHTOOL START")
                                         p_air_switch_tool_pose = kine_forward(p_odd_air_switch_tool)
-                    movl(p_air_switch_tool_pose,0,120,200,100)
+                                        movl(p_air_switch_tool_pose,0,speed_movel_air,200,0)
                                         log_message(1,"P2C1 AIRSWITCHTOOL COMPLETE")
 
                                         set_digital_output(4,74,1,1)
@@ -2647,7 +2582,7 @@ while(1):
                                         at_c1_load_wait = 0
                                         p_c1_load_pose = kine_forward(p_odd_load)
                                         p_c1_load_pose = pose_add(p_c1_load_pose,p_odd_user_x_offset)
-                    movl(p_c1_load_pose,0,60,200,0)
+                                        movl(p_c1_load_pose,0,speed_movel_chuck,200,0)
                                         at_c1_load = 1
                                         home_route_hint = 1
                                         log_message(1,"P2C1 C1LOAD COMPLETE")
@@ -2662,7 +2597,7 @@ while(1):
                                         at_c1_load = 0
                                         p_c1_load_end_pose = kine_forward(p_odd_load_end)
                                         p_c1_load_end_pose = pose_add(p_c1_load_end_pose,p_odd_user_x_offset)
-                    movl(p_c1_load_end_pose,0,60,200,0)
+                                        movl(p_c1_load_end_pose,0,speed_movel_chuck,200,0)
                                         at_c1_load_end = 1
                                         home_route_hint = 1
                                         log_message(1,"P2C1 C1LOADEND COMPLETE")
@@ -2680,7 +2615,7 @@ while(1):
                                             at_c1_load_end = 0
                                             p_c1_load_pose = kine_forward(p_odd_load)
                                             p_c1_load_pose = pose_add(p_c1_load_pose,p_odd_user_x_offset)
-                    movl(p_c1_load_pose,0,60,200,0)
+                                            movl(p_c1_load_pose,0,speed_movel_chuck,200,0)
                                             at_c1_load = 1
                                             home_route_hint = 1
                                             log_message(1,"P2C1 MOVEL RETURN C1LOAD COMPLETE")
@@ -2707,7 +2642,7 @@ while(1):
                                             # Step 1: Move to AirC1v1, then run DO74/DI74.
                                             log_message(1,"P2C2 ENTRY MOVEJ AIRC1V1 START")
                                             p_air_c1v1_pose = kine_forward(p_odd_air_v1)
-                    movj(p_odd_air_v1,0,speed_movej_fast,720,100)
+                                            movj(p_odd_air_v1,0,speed_movej_fast,720,0)
                                             log_message(1,"P2C2 AIRC1V1 COMPLETE")
 
                                             set_digital_output(4,73,1,1)
@@ -2720,7 +2655,7 @@ while(1):
                                             # Step 2: Slow transition between the two CNC1 air points.
                                             log_message(1,"P2C2 MOVEL AIRSWITCHTOOL START")
                                             p_air_switch_tool_pose = kine_forward(p_odd_air_switch_tool)
-                    movl(p_air_switch_tool_pose,0,120,200,100)
+                                            movl(p_air_switch_tool_pose,0,speed_movel_air,200,0)
                                             log_message(1,"P2C2 AIRSWITCHTOOL COMPLETE")
 
                                             set_digital_output(4,74,1,1)
@@ -2778,7 +2713,7 @@ while(1):
                                             # Step 1: Move to AirC2v1, then run DO74/DI74.
                                             log_message(1,"P2C3 ENTRY MOVEJ AIRC2V1 START")
                                             p_air_c2v1_pose = kine_forward(p_even_air_v1)
-                    movj(p_even_air_v1,0,speed_movej_fast,720,100)
+                                            movj(p_even_air_v1,0,speed_movej_fast,720,0)
                                             log_message(1,"P2C3 AIRC2V1 COMPLETE")
 
                                             set_digital_output(4,73,1,1)
@@ -2790,7 +2725,7 @@ while(1):
                                             # Step 2: Slow transition between the two CNC2 air points.
                                             log_message(1,"P2C3 MOVEL AIRC2 START")
                                             p_air_c2_pose = kine_forward(p_even_air)
-                    movl(p_air_c2_pose,0,120,200,100)
+                                            movl(p_air_c2_pose,0,speed_movel_air,200,0)
                                             at_air_c2 = 1
                                             home_route_hint = 2
                                             log_message(1,"P2C3 AIRC2 COMPLETE")
@@ -2817,7 +2752,7 @@ while(1):
                                                 at_load_m2_wait = 0
                                                 p_load_c2_pose = kine_forward(p_even_load)
                                                 p_load_c2_pose = pose_add(p_load_c2_pose,p_even_user_x_offset)
-                    movl(p_load_c2_pose,0,60,200,0)
+                                                movl(p_load_c2_pose,0,speed_movel_chuck,200,0)
                                                 home_route_hint = 2
                                                 log_message(1,"P2C3 LOADC2 COMPLETE")
 
@@ -2834,7 +2769,7 @@ while(1):
                                                 log_message(1,"P2C3 MOVEL LOADC2 TO ENDLOADM2V1 START")
                                                 p_end_load_m2v1_pose = kine_forward(p_even_load_end)
                                                 p_end_load_m2v1_pose = pose_add(p_end_load_m2v1_pose,p_even_user_x_offset)
-                    movl(p_end_load_m2v1_pose,0,60,200,0)
+                                                movl(p_end_load_m2v1_pose,0,speed_movel_chuck,200,0)
                                                 home_route_hint = 2
                                                 log_message(1,"P2C3 ENDLOADM2V1 COMPLETE")
 
@@ -2853,7 +2788,7 @@ while(1):
                                                 log_message(1,"P2C3 MOVEL ENDLOADM2V1 TO LOADC2 START")
                                                 p_load_c2_pose = kine_forward(p_even_load)
                                                 p_load_c2_pose = pose_add(p_load_c2_pose,p_even_user_x_offset)
-                    movl(p_load_c2_pose,0,60,200,0)
+                                                movl(p_load_c2_pose,0,speed_movel_chuck,200,0)
                                                 home_route_hint = 2
                                                 log_message(1,"P2C3 RETURN LOADC2 COMPLETE")
 
@@ -2879,7 +2814,7 @@ while(1):
                                                 # Step 1: Move to AirC2v1, then run DO74/DI74.
                                                 log_message(1,"P2C4 ENTRY MOVEJ AIRC2V1 START")
                                                 p_air_c2v1_pose = kine_forward(p_even_air_v1)
-                    movj(p_even_air_v1,0,speed_movej_fast,720,100)
+                                                movj(p_even_air_v1,0,speed_movej_fast,720,0)
                                                 log_message(1,"P2C4 AIRC2V1 COMPLETE")
 
                                                 set_digital_output(4,73,1,1)
@@ -2891,7 +2826,7 @@ while(1):
                                                 # Step 2: Slow transition between the two CNC2 air points.
                                                 log_message(1,"P2C4 MOVEL AIRC2 START")
                                                 p_air_c2_pose = kine_forward(p_even_air)
-                    movl(p_air_c2_pose,0,120,200,100)
+                                                movl(p_air_c2_pose,0,speed_movel_air,200,0)
                                                 at_air_c2 = 1
                                                 home_route_hint = 2
                                                 log_message(1,"P2C4 AIRC2 COMPLETE")
@@ -3217,7 +3152,7 @@ while(1):
                                         movj(p_process7_unload_wait,0,speed_movej_fast,720,0)
                                         log_message(1,"P7C1 RETURN PROOCESS7UNLOADWAIT COMPLETE")
                                         log_message(1,"P7C1 MOVEJ DOORC2 START")
-                                        movj(p_door_c2,0,speed_movej_fast,720,100)
+                                        movj(p_door_c2,0,speed_movej_fast,720,0)
                                         log_message(1,"P7C1 DOORC2 COMPLETE")
                                     else:
                                         set_digital_output(4,64,0,1)
@@ -3270,7 +3205,7 @@ while(1):
                                         movl(p_unload_daotool_wait_pose,0,speed_movel_fast,3500,0)
                                         log_message(1,"P8C1 RETURN WAIT COMPLETE")
                                         log_message(1,"P8C1 MOVEJ TRUNGGIAN_UNLOAD START")
-                    movj(p_trunggian_unload,0,speed_movej_fast,720,100)
+                                        movj(p_trunggian_unload,0,speed_movej_fast,720,100)
                                         log_message(1,"P8C1 TRUNGGIAN_UNLOAD COMPLETE")
                                         log_message(1,"P8C1 MOVEJ LOAD_DAOTOOL_WAIT START")
                                         movj(p_load_daotool_wait,0,speed_movej_fast,720,10)

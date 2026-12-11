@@ -55,12 +55,16 @@ Sửa trực tiếp trên file này.** `tools/build_cnc36.py` đã NGỪNG dùng
 - CNC3..6 + cửa = PLACEHOLDER (chép CNC1 tròn / CNC2 vuông). Điểm thả (drop) `[-9.049,127.295,101.570,128.230,-234.974,129.924]`.
 
 ## Đang làm dở
-- **Mục cần xem trong bản 1112 (chưa sửa, chờ người dùng):**
-  1. DI90 ở đoạn P7 (mã 19): MoveJ P7Wait → MoveJ thẳng Home, không qua DoorC2 như chương trình P7.
-  2. Blend 100 ngay trước lệnh IO (AirV1 → DO74, AirSwitchTool → DO75, cửa DI16 → DO16/DO17): chờ tài liệu `tol`.
-  3. Tốc độ số cứng 60/120 mm/s không theo AI3 (chạy thử chậm vẫn nhanh).
-  4. Vùng nguy hiểm Home dùng X DoorC2 cũ (−365.358); DoorC4/C6 lệch J1 ~21°.
-  Nhỏ: comment PLACEHOLDER còn sót; `p_air_c1v1_pose` thừa; Home đoạn P8 CNC3/5 về Wait chung (lệch < 1°).
+- **4 mục của bản 1112 đã sửa (2026-12-11), chờ chạy thật:**
+  1. DI90 ở đoạn P7 (mã 19): P7Wait → **DoorC2** → Home (giống đường ra của P7).
+  2. Blend: `tol` 100 → 0 ở 13 lệnh đứng trước IO/chờ DI/cuối Case (AirV1, AirSwitchTool, AirC2, cửa DI16, cửa vào
+     Process, DoorC2 khi ra P7). Giữ 100 ở DoorC2 khi vào P7 và trung gian P8 (lệnh sau là chuyển động).
+  3. `speed_movel_chuck` (thay 60: Load/LoadEnd trong chuck, rút lui Home) = 30/50/60/60/60 và `speed_movel_air`
+     (thay 120: AirSwitchTool, AirC2) = 40/65/90/105/120 theo 5 mức AI3.
+  4. Vùng nguy hiểm Home: ngưỡng X = X của cửa đang dùng, tính lúc chạy bằng `kine_forward(p_odd_door/p_even_door)`
+     + công thức Base→usrfr_thanh (đúng mọi cặp máy, cùng tool với vị trí thực). Y giữ hằng số CNC1/CNC2.
+     Khối cũ 109 dòng → 26 dòng (`home_xu`, `home_yu`, `home_c1_x_limit`, `home_c2_x_limit`).
+  Nhỏ còn lại: comment PLACEHOLDER còn sót; `p_air_c1v1_pose` thừa; Y vùng nguy hiểm vẫn đo bằng tool_thanh.
 - `drop/jamaguchi_cnc1_drop.txt` vẫn sinh từ bản cnc36 cũ; `tao_drop.py` chạy được trên bản 1112 → sinh lại khi cần.
 - **Test máy thật bản 2026-11-26** (AI3 ≤ 20): P1 Pick (đầu tròn), Unload/Load CNC1, P8 (3 đoạn MoveL mới),
   Load CNC2 đầu vuông, Unload CNC2, DI90 giữa đoạn P8 và tại C1Unload, các MoveJ với Home mới (J6 xoay 93,7°).
