@@ -1,3 +1,4 @@
+# RETIRED 2026-12-11: DO56-DO58 are WorldZone outputs of the JAKA controller; zone_monitor is no longer used.
 # Generates zone_monitor.txt (Sub-thread program), sim_zone_monitor.txt and sim_zone_test.txt.
 # Uses only syntax verified on this controller: &&, elif, arithmetic assignment wrapped in ( ).
 # usage: python tao_zone.py ../jamaguchi_cnc36.txt .

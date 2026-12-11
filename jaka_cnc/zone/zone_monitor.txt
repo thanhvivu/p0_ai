@@ -1,3 +1,5 @@
+# RETIRED 2026-12-11: DO56/DO57/DO58 are now WorldZone outputs set by the JAKA controller itself.
+# Do NOT run this program as a Sub-thread: it would fight the controller over DO56-DO58.
 # ZONE_MONITOR - run as Sub-thread1 from the main program. No motion commands.
 # DO56 = TCP past DoorC1 + margin (odd CNC side), DO57 = past DoorC2 + margin (even CNC side),
 # DO58 = TCP within 50 mm of the Pick point along Y_user or beyond. Warning only, not safety.

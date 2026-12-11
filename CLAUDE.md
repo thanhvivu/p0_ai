@@ -1,0 +1,41 @@
+# CLAUDE.md – JAKA cobot nạp phôi 6 máy CNC
+
+Trạng thái công việc, lịch sử thay đổi, việc đang làm dở: `PROGRESS.md`. Phân tích chi tiết: `jaka_cnc/PHAN_TICH.md`.
+Branch làm việc: `claude/robot-cnc-code-analysis-ji9l5h` (PR #1). Trả lời người dùng bằng tiếng Việt.
+
+## Hệ thống
+- Robot JAKA A5 (A510003020, IP 10.5.5.100) chạy trên trục Axis1 (PLC điều khiển) giữa 2 dãy CNC:
+  lẻ 1/3/5 = công đoạn 1, chẵn 2/4/6 = công đoạn 2. P2/P3/P4 = cặp CNC1-2 / CNC3-4 / CNC5-6.
+- Chu trình: P1 Pick → Unload/Load CNC lẻ → P8 đảo tool → Unload/Load CNC chẵn → P7 kiểm tra. P5/P6 PLC đang bỏ qua.
+- 2 model phôi, PLC chọn qua **AI18 idx17 = D5018**: 1 = LM1&LC (1 đầu vuông + 1 đầu tròn), 2 = LM2 (2 đầu tròn).
+
+## File
+- **Chương trình chính: `jaka_cnc/jamaguchi_cnc36.txt`** (CRLF). Sửa TRỰC TIẾP file này, giữ CRLF.
+  Điểm khác nhau theo model nằm trong khối "MODEL POINT SETS" (`p_m1_*`, `p_m2_*`).
+- `jaka_cnc/ref/`: 2 chương trình gốc của người dùng (LCLM1 1112, LM2) để đối chiếu, không sửa.
+- `jaka_cnc/tools/build_cnc36.py`, `tools/merge_models.py`: NGỪNG dùng, chỉ để tham khảo (chạy lại sẽ ghi đè).
+- `jaka_cnc/drop/tao_drop.py` → chương trình thả hàng (sinh lại từ cnc36 khi cần).
+- `jaka_cnc/zone/`: zone_monitor (Sub-thread ghi DO56–58) – **NGỪNG dùng**, xem mục IO.
+
+## IO (Modbus type 4, chỉ số = số DO/DI/AI − 1)
+- DI16 thoát Process, DI17 trả Case, DI90 Home, DI18..27 chọn P1..P10. DO16 Robot Home.
+- AI3 mức tốc độ, AI16 số CNC 1..6 (dự phòng chọn cửa khi Home), AI18 model.
+- **DO56 = WorldZone CNC 1/3/5, DO57 = WorldZone CNC 2/4/6, DO58 = WorldZone Clean (phía Pick):**
+  do **bộ điều khiển JAKA tự bật** theo vùng vẽ trong cấu hình (safety zone), báo PLC robot đang ở vùng nguy hiểm.
+  Script KHÔNG được ghi DO56/DO57/DO58 (idx 55/56/57) và KHÔNG chạy `zone/zone_monitor.txt` song song.
+
+## Quy tắc làm việc (người dùng đã chốt)
+- Chỉ tạo file test Simulation khi người dùng yêu cầu; test trực tiếp trên robot thật.
+- Chưa chắc cú pháp/lệnh JAKA → hỏi người dùng tài liệu, không đoán.
+- Teach bằng góc khớp; không đổi tool/user frame trong code (`set_tool_id`/`set_user_frame_id` là thiết lập toàn robot).
+- Chưa rút gọn toàn bộ cnc36 khi chưa được đồng ý.
+- Mỗi lần sửa: kiểm tra khối `if/while/end` cân bằng, log không có `( )`, biến gán trước khi dùng; cập nhật PROGRESS.md.
+
+## Cú pháp JAKA đã kiểm chứng
+- Được: `&&`, `||`, `!=`, `if/elif/else/end`, `while`, chỉ số mảng là biến, gán nguyên mảng,
+  **phép tính khi gán phải bọc cả biểu thức trong ngoặc** `j = (j + 1)`.
+- Không được: `!`; tính toán khi gán không ngoặc; `( )` trong chuỗi log; mảng viết trực tiếp làm tham số hàm;
+  gán `di64 = 1` cho biến đọc DI; hàm tự định nghĩa. Lỗi cú pháp chỉ báo khi chạy tới dòng đó.
+- MoveL = `kine_forward(joint)` + `movl(pose,0,v,a,tol)`; MoveJ có offset = `kine_forward` + `pose_add` +
+  `kine_inverse(ref,pose)` + `movj`. Lúc chạy chương trình user frame = 0 (Base); đổi sang usrfr_thanh bằng công thức
+  trong code. `tol` = 0 trước lệnh IO/chờ DI/cuối Case; blend chỉ khi lệnh kế tiếp là chuyển động.

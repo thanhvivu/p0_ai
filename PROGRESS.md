@@ -22,9 +22,10 @@ Branch: `claude/robot-cnc-code-analysis-ji9l5h`.
 **Bản gốc từ 2026-12-11 = `jamaguchi_cnc36.txt` (nội dung file `jamaguchi_1112.txt` của người dùng, CRLF).
 Sửa trực tiếp trên file này.** `tools/build_cnc36.py` đã NGỪNG dùng (chạy lại sẽ ghi đè các chỉnh sửa của người dùng).
 **Công cụ sinh file khác:**
-- `drop/tao_drop.py` → `jamaguchi_cnc1_drop.txt` (+ sim). `zone/tao_zone.py` → `zone_monitor.txt` (+ sim).
+- `drop/tao_drop.py` → `jamaguchi_cnc1_drop.txt` (+ sim). `zone/` (zone_monitor) đã NGỪNG dùng, xem dưới.
 - `sim/tao_sim.py` → test Simulation 1/2/3. `syntax/`: test cú pháp, `real_frame_probe`, `real_tool_probe` (máy thật).
-**Chạy song song:** khung kéo thả `New Program` = Run Program Sub-thread1 → `check_workzone` (zone_monitor), rồi Sub chính.
+**Vùng làm việc (2026-12-11):** DO56 WorldZone CNC 1/3/5, DO57 WorldZone CNC 2/4/6, DO58 WorldZone Clean (phía Pick)
+do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → bỏ Sub-thread `check_workzone`/zone_monitor; script không ghi DO56–58.
 
 ## Thay đổi của người dùng trong bản 1112 (so với bản 2026-11-26)
 - Teach lại Pick/PickWait, CNC1, CNC2, P8 daotool, P7 (J1 ≈ 159°); CNC3..6 đã có điểm thật, DoorC4/C6 riêng,
@@ -69,15 +70,15 @@ Sửa trực tiếp trên file này.** `tools/build_cnc36.py` đã NGỪNG dùng
 - **Test máy thật bản 2026-11-26** (AI3 ≤ 20): P1 Pick (đầu tròn), Unload/Load CNC1, P8 (3 đoạn MoveL mới),
   Load CNC2 đầu vuông, Unload CNC2, DI90 giữa đoạn P8 và tại C1Unload, các MoveJ với Home mới (J6 xoay 93,7°).
 - Chạy thật drop program (`PHAN_TICH.md` mục 22).
-- zone_monitor: ngưỡng đo bằng tool_thanh nhưng chương trình chạy tool khác → chờ đo lại với tool 0.
+- Người dùng vẽ WorldZone trên bộ điều khiển cho DO56/57/58; PLC đọc các DO này.
 
 ## Quyết định đã chốt (lý do)
 - **Chỉ tạo file test Simulation khi người dùng yêu cầu**; hiện test trực tiếp robot thật.
 - Hỏi người dùng tài liệu khi chưa chắc cú pháp/lệnh (không đoán); www.jaka.com không truy cập được từ cloud.
-- Teach bằng góc khớp; không đổi tool/user frame trong code (thiết lập chung toàn robot, ảnh hưởng zone_monitor).
+- Teach bằng góc khớp; không đổi tool/user frame trong code (thiết lập chung toàn robot).
 - Thả hàng = file riêng, P7 (DI24/DI53) làm trigger; Home+100 Z bằng `pose_add`, có kiểm tra 99–101 mm.
 - Chưa rút gọn cnc36 (đang chạy ổn); ước giảm ~400–500 dòng khi được đồng ý.
-- zone_monitor: DO56 X_user > 679.362+20, DO57 X_user < −365.358−20, DO58 Y_user > 1187.165; đổi trạng thái mới ghi DO + log.
+- DO56–58 = WorldZone của bộ điều khiển (không dùng script zone_monitor nữa).
 - Kẹp chuck DO79/DI79 (lẻ), DO78/DI78 (chẵn) dùng chung, PLC chọn máy theo Process. P5/P6 đang bỏ qua (PLC).
 
 ## Cú pháp JAKA đã kiểm chứng
@@ -88,7 +89,7 @@ Sửa trực tiếp trên file này.** `tools/build_cnc36.py` đã NGỪNG dùng
 
 ## Bug / rủi ro đã biết
 - Lúc chạy chương trình user frame = 0 (probe) → công thức Base→usrfr_thanh đúng (kết luận "đổi hệ hai lần" đã hủy).
-- **Tool lúc chạy ≠ tool_thanh** (probe: Pick lệch X > 100 mm) → ngưỡng zone_monitor và vùng nguy hiểm Home
+- **Tool lúc chạy ≠ tool_thanh** (probe: Pick lệch X > 100 mm) → vùng nguy hiểm Home (X đã sửa theo cửa, Y còn)
   lệch khoảng chiều dài tool theo X. Không ảnh hưởng chuyển động/drop.
 - Home chưa nhận diện P1 Pick/PickWait (DI90 ở Pick → MoveJ sang cửa CNC qua nhánh AI16).
 - Mảng `*_min/*_max` cũ (CNC1/2, cửa) còn khai báo nhưng không dùng; chỉ `p_load/unload_daotool_segment_*`,
@@ -98,6 +99,6 @@ Sửa trực tiếp trên file này.** `tools/build_cnc36.py` đã NGỪNG dùng
 ## Bước tiếp theo
 1. Test máy thật bản 2026-11-26 (mục "Đang làm dở"), gửi log nếu lỗi.
 2. Chạy thật drop program.
-3. Đo X DoorC1, X DoorC2, Y Pick với tool 0 + usrfr_thanh → cập nhật `zone/tao_zone.py`; PLC map DO56–58.
+3. Vẽ WorldZone DO56/57/58 trên bộ điều khiển; PLC map DO56–58.
 4. CNC3..6 đã teach (bản 1112) → test P3/P4 trên máy thật.
 5. Khi được đồng ý: rút gọn cnc36; thêm nhận diện Pick cho Home.
