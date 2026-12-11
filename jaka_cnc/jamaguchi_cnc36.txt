@@ -18,6 +18,7 @@
 # DI90 idx89 = Home Process Request / MoveHomePosition
 # AI16 idx15 = CNC number used as the fallback Home door selector
 # DO16 idx15 = Robot Home
+# AI18 idx17 = Model from PLC D5018: 1 = LM1&LC (1 square + 1 round head), 2 = LM2 (2 round heads)
 # DO17 idx16 = Process Exit Complete
 #
 # Process conditions and interlocks:
@@ -72,6 +73,11 @@ ai4_p8_cnc = 0
 p8_target_cnc = 1
 # CNC3..CNC6 are locked until their new taught points are released.
 cnc36_enabled = 1
+# [MODEL] AI18 model selection (read at each CNC Case start and at DI90 Home).
+model_ai18 = 0
+model_head = 1
+# CNC4/CNC6 round-head Load points are PLACEHOLDERS until taught: keep 0 to block model 2 Load on CNC4/CNC6.
+tron_c46_enabled = 0
 speed_movej = 40
 speed_movel = 30
 # Faster profile for doors, intermediate points, wait points and free-space travel.
@@ -153,6 +159,9 @@ p_unload_m2 = [57.810,125.711,67.362,165.435,-255.918,-135.373]
 p_c2_tron_load_wait = [51.981,126.155,66.601,166.126,-261.765,44.318]
 p_c2_tron_load = [57.453,126.223,66.572,166.066,-256.294,44.208]
 p_c2_tron_load_end = [57.814,126.257,66.520,166.082,-255.933,44.201]
+# [MODEL] CNC2 round set above was taught 2026-11-26 (before the 1112 re-teach of the square set): verify before model 2.
+# [MODEL] PLACEHOLDER round-head Load sets for CNC4/CNC6 (copies of the square sets) - teach with the round head,
+# then set tron_c46_enabled = 1. Assigned after p_c4/p_c6 square sets are declared.
 # ===== [CNC36] CNC3..CNC6 TAUGHT POINTS =====
 # The robot base rides on Axis1 (moved by PLC): Pos1 = CNC1/2, Pos2 = CNC3/4, Pos3 = CNC5/6.
 # Joint points are relative to the robot base. If Axis1 stops at exactly the same relative
@@ -229,6 +238,12 @@ p_c6_load_wait = [44.524,126.363,63.278,172.785,-271.254,42.207]
 p_c6_load = [50.763,124.963,65.630,171.842,-265.020,42.471]
 # copy of p_end_load_m2v1
 p_c6_load_end = [50.856,124.950,65.651,171.834,-264.927,42.475]
+p_c4_tron_load_wait = p_c4_load_wait
+p_c4_tron_load = p_c4_load
+p_c4_tron_load_end = p_c4_load_end
+p_c6_tron_load_wait = p_c6_load_wait
+p_c6_tron_load = p_c6_load
+p_c6_tron_load_end = p_c6_load_end
 # copy of p_unload_m2_wait
 p_c6_unload_wait = [44.495,125.280,68.003,165.143,-272.050,-136.316]
 # copy of p_unload_m2
@@ -788,6 +803,44 @@ while(1):
                     p_even_unload_wait = p_c6_unload_wait
                     p_even_unload = p_c6_unload
                     log_message(1,"ACTIVE POINT SET CNC5 CNC6")
+                end
+                # [MODEL] AI18 idx17 = PLC D5018: 1 = LM1&LC (1 square + 1 round head), 2 = LM2 (2 round heads).
+                # Model 1 keeps the even-side SQUARE Load set; model 2 uses the even-side ROUND set p_cX_tron_load_*.
+                model_ai18 = get_analog_input(4,17)
+                model_head = 0
+                if(model_ai18 >= 0.5):
+                    if(model_ai18 < 1.5):
+                        model_head = 1
+                    end
+                end
+                if(model_ai18 >= 1.5):
+                    if(model_ai18 < 2.5):
+                        model_head = 2
+                    end
+                end
+                if(model_head == 2):
+                    if(cnc_pair == 1):
+                        p_even_load_wait = p_c2_tron_load_wait
+                        p_even_load = p_c2_tron_load
+                        p_even_load_end = p_c2_tron_load_end
+                    end
+                    if(cnc_pair == 2):
+                        p_even_load_wait = p_c4_tron_load_wait
+                        p_even_load = p_c4_tron_load
+                        p_even_load_end = p_c4_tron_load_end
+                    end
+                    if(cnc_pair == 3):
+                        p_even_load_wait = p_c6_tron_load_wait
+                        p_even_load = p_c6_tron_load
+                        p_even_load_end = p_c6_tron_load_end
+                    end
+                    log_message(1,"AI18 MODEL 2 LM2 EVEN LOAD USES ROUND HEAD SET")
+                end
+                if(model_head == 1):
+                    log_message(1,"AI18 MODEL 1 LM1 LC EVEN LOAD USES SQUARE HEAD SET")
+                end
+                if(model_head == 0):
+                    log_message(2,"HOME AI18 MODEL INVALID - RECOGNITION USES SQUARE HEAD SET")
                 end
                 home_match_code = 0
                 home_best_joint_error = 999999.0
@@ -2390,6 +2443,58 @@ while(1):
                                     p_even_unload_wait = p_c6_unload_wait
                                     p_even_unload = p_c6_unload
                                     log_message(1,"ACTIVE POINT SET CNC5 CNC6")
+                                end
+                                # [MODEL] AI18 idx17 = PLC D5018: 1 = LM1&LC (1 square + 1 round head), 2 = LM2 (2 round heads).
+                                # Model 1 keeps the even-side SQUARE Load set; model 2 uses the even-side ROUND set p_cX_tron_load_*.
+                                model_ai18 = get_analog_input(4,17)
+                                model_head = 0
+                                if(model_ai18 >= 0.5):
+                                    if(model_ai18 < 1.5):
+                                        model_head = 1
+                                    end
+                                end
+                                if(model_ai18 >= 1.5):
+                                    if(model_ai18 < 2.5):
+                                        model_head = 2
+                                    end
+                                end
+                                if(model_head == 2):
+                                    if(cnc_pair == 1):
+                                        p_even_load_wait = p_c2_tron_load_wait
+                                        p_even_load = p_c2_tron_load
+                                        p_even_load_end = p_c2_tron_load_end
+                                    end
+                                    if(cnc_pair == 2):
+                                        p_even_load_wait = p_c4_tron_load_wait
+                                        p_even_load = p_c4_tron_load
+                                        p_even_load_end = p_c4_tron_load_end
+                                    end
+                                    if(cnc_pair == 3):
+                                        p_even_load_wait = p_c6_tron_load_wait
+                                        p_even_load = p_c6_tron_load
+                                        p_even_load_end = p_c6_tron_load_end
+                                    end
+                                    log_message(1,"AI18 MODEL 2 LM2 EVEN LOAD USES ROUND HEAD SET")
+                                end
+                                if(model_head == 1):
+                                    log_message(1,"AI18 MODEL 1 LM1 LC EVEN LOAD USES SQUARE HEAD SET")
+                                end
+                                # Only Load even CNC depends on the model: block it when AI18 is invalid or the round set is not taught.
+                                if(cnc_motion_case == 31):
+                                    if(model_head == 0):
+                                        cnc_motion_case = 0
+                                        case_motion_ok = 0
+                                        log_message(2,"AI18 MODEL INVALID - LOAD EVEN CNC BLOCKED - PLC MUST SET D5018 TO 1 OR 2")
+                                    end
+                                    if(model_head == 2):
+                                        if(cnc_pair != 1):
+                                            if(tron_c46_enabled == 0):
+                                                cnc_motion_case = 0
+                                                case_motion_ok = 0
+                                                log_message(2,"AI18 MODEL 2 CNC4 CNC6 ROUND POINTS NOT TAUGHT - LOAD EVEN CNC BLOCKED")
+                                            end
+                                        end
+                                    end
                                 end
                                 # [CNC36] Warning only: AI16 (CNC number from PLC) should belong to the active pair.
                                 # Confirm AI16 meaning with the PLC side before turning this into a blocking interlock.

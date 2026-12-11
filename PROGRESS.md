@@ -33,6 +33,14 @@ Sửa trực tiếp trên file này.** `tools/build_cnc36.py` đã NGỪNG dùng
 - P7 vào/ra qua MoveJ DoorC2. Vào AirV1 = MoveJ blend 100; AirSwitchTool/AirC2 120 mm/s blend 100;
   MoveL Load trong chuck và rút lui Home 60 mm/s; MoveJ cửa và trung gian P8 blend 100.
 
+## Chọn model qua AI18 (2026-12-11)
+- AI18 idx17 = PLC D5018: 1 = LM1&LC (1 đầu vuông + 1 đầu tròn) → Load máy chẵn dùng bộ **vuông** (bộ đang chạy);
+  2 = LM2 (2 đầu tròn) → Load máy chẵn dùng bộ **tròn** `p_c2/c4/c6_tron_load_wait/_load/_load_end`.
+- Đọc ở đầu mỗi Case CNC (sau khi nạp bộ điểm theo `cnc_pair`) và trong DI90 Home (để nhận diện/rút lui đúng bộ).
+- Chặn Case Load chẵn (case_motion_ok = 0, không bật Case Comp) khi AI18 không phải 1/2, hoặc model 2 ở CNC4/CNC6
+  khi `tron_c46_enabled = 0` (bộ tròn CNC4/6 đang là PLACEHOLDER = bộ vuông). Pick, CNC lẻ, Unload, P8 không đổi.
+- `p_c2_tron_*` teach 2026-11-26, trước lần teach lại bộ vuông CNC2 trong bản 1112 → kiểm lại trước khi chạy model 2.
+
 ## Trạng thái điểm (2026-11-26, một phần đã thay bằng bản 1112 ở trên)
 - Tool Load có 2 đầu: **tròn** (Load_Tron) cho Pick + CNC1/3/5; **vuông** (Load_vuong) cho CNC2/4/6 sau P8 đảo tool.
   Chung xi lanh DO60/DO61. TCP chỉ khác 6 mm theo Z tool → không dùng `set_tool_id` trong code.
