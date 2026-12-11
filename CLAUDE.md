@@ -18,7 +18,7 @@ bộ điều khiển này — nếu hai nguồn mâu thuẫn, báo người dùn
 - **Chương trình chính: `jaka_cnc/jamaguchi_cnc36.txt`** (CRLF). Sửa TRỰC TIẾP file này, giữ CRLF.
   Điểm khác nhau theo model nằm trong khối "MODEL POINT SETS" (`p_m1_*`, `p_m2_*`).
   Theo model chỉ có: Pick/PickWait, Load CNC chẵn, P8 load_daotool. **Máy lẻ 1/3/5: 1 bộ điểm cho cả 2 model.**
-  Offset Load từng máy: `p_cN_user_x_offset` (CNC2 theo model: `p_m1/p_m2_c2_user_x_offset`) = [dX,dY,dZ,0,0,0] mm
+  Offset Load từng máy: `p_cN_user_x_offset` (CNC2/CNC4 theo model: `p_m1/p_m2_c2/c4_user_x_offset`) = [dX,dY,dZ,0,0,0] mm
   theo usrfr_thanh, dời chung cả bộ Wait/Load/EndLoad; code tự đổi sang Base.
 - `jaka_cnc/ref/`: 2 chương trình gốc của người dùng (LCLM1 1112, LM2) để đối chiếu, không sửa.
 - `jaka_cnc/tools/build_cnc36.py`, `tools/merge_models.py`: NGỪNG dùng, chỉ để tham khảo (chạy lại sẽ ghi đè).

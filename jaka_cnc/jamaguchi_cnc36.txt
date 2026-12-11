@@ -88,7 +88,7 @@ speed_movel_chuck = 30
 speed_movel_air = 40
 # CNC1 load positions: +0.1 mm along the active User-frame X axis.
 # [OFFSET] p_cN_user_x_offset = [dX,dY,dZ,0,0,0] in mm along usrfr_thanh axes. One offset shifts the whole
-# Load set of that CNC (Wait, Load, EndLoad, Home retreat). CNC2 per model: p_m1/p_m2_c2_user_x_offset below.
+# Load set of that CNC (Wait, Load, EndLoad, Home retreat). CNC2/CNC4 per model: p_m1/p_m2_c2/c4_user_x_offset below.
 # Converted to Base at runtime because kine_forward returns Base coordinates (user frame 0 while running).
 p_c1_user_x_offset = [0,0,0,0,0,0]
 # CNC2 load positions: edit the first value to change the User-frame X offset.
@@ -340,7 +340,8 @@ p_m1_pick = [-62.471,144.983,23.216,190.939,-198.057,-47.133]
 p_m1_load_m2_wait = [50.784,126.899,63.566,170.535,-262.902,44.193]
 p_m1_load_c2 = [57.517,126.610,64.042,170.370,-256.171,44.313]
 p_m1_end_load_m2v1 = [57.707,126.620,64.024,170.379,-255.981,44.317]
-p_m1_c2_user_x_offset = [0,0,0,0,0,0]
+p_m1_c2_user_x_offset = [-0.9,0,0,0,0,0]
+p_m1_c4_user_x_offset = [0,0,0,0,0,0]
 p_m1_load_daotool_wait = [-5.440,93.207,102.278,166.242,-140.239,-44.172]
 p_m1_load_daotool = [-5.439,93.897,104.380,163.449,-140.239,-44.172]
 p_m1_load_daotool_segment_min = [-10.350,88.289,96.097,159.043,-145.130,-48.350]
@@ -351,6 +352,7 @@ p_m2_load_m2_wait = [51.862,125.756,66.480,168.169,-261.836,46.375]
 p_m2_load_c2 = [57.687,125.590,66.745,168.078,-256.011,46.417]
 p_m2_end_load_m2v1 = [57.810,125.597,66.733,168.083,-255.888,46.418]
 p_m2_c2_user_x_offset = [0,0,0,0,0,0]
+p_m2_c4_user_x_offset = [0,0,0,0,0,0]
 p_m2_load_daotool_wait = [-4.528,93.283,99.187,170.278,-139.310,-43.411]
 p_m2_load_daotool = [-4.527,94.704,103.982,164.062,-139.308,-43.411]
 p_m2_load_daotool_segment_min = [-9.528,88.283,94.187,159.062,-144.310,-48.411]
@@ -757,6 +759,7 @@ while(1):
                     p_load_c2 = p_m2_load_c2
                     p_end_load_m2v1 = p_m2_end_load_m2v1
                     p_c2_user_x_offset = p_m2_c2_user_x_offset
+                    p_c4_user_x_offset = p_m2_c4_user_x_offset
                     p_load_daotool_wait = p_m2_load_daotool_wait
                     p_load_daotool = p_m2_load_daotool
                     p_load_daotool_segment_min = p_m2_load_daotool_segment_min
@@ -769,6 +772,7 @@ while(1):
                     p_load_c2 = p_m1_load_c2
                     p_end_load_m2v1 = p_m1_end_load_m2v1
                     p_c2_user_x_offset = p_m1_c2_user_x_offset
+                    p_c4_user_x_offset = p_m1_c4_user_x_offset
                     p_load_daotool_wait = p_m1_load_daotool_wait
                     p_load_daotool = p_m1_load_daotool
                     p_load_daotool_segment_min = p_m1_load_daotool_segment_min
@@ -2315,6 +2319,7 @@ while(1):
                                 p_load_c2 = p_m2_load_c2
                                 p_end_load_m2v1 = p_m2_end_load_m2v1
                                 p_c2_user_x_offset = p_m2_c2_user_x_offset
+                                p_c4_user_x_offset = p_m2_c4_user_x_offset
                                 p_load_daotool_wait = p_m2_load_daotool_wait
                                 p_load_daotool = p_m2_load_daotool
                                 p_load_daotool_segment_min = p_m2_load_daotool_segment_min
@@ -2327,6 +2332,7 @@ while(1):
                                 p_load_c2 = p_m1_load_c2
                                 p_end_load_m2v1 = p_m1_end_load_m2v1
                                 p_c2_user_x_offset = p_m1_c2_user_x_offset
+                                p_c4_user_x_offset = p_m1_c4_user_x_offset
                                 p_load_daotool_wait = p_m1_load_daotool_wait
                                 p_load_daotool = p_m1_load_daotool
                                 p_load_daotool_segment_min = p_m1_load_daotool_segment_min
