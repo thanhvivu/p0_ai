@@ -41,6 +41,10 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
   load_m2_wait, load_c2, end_load_m2v1, c2_user_x_offset, load_daotool_wait/load, load_daotool_segment_min/max.
   **Máy lẻ 1/3/5 chỉ có 1 bộ điểm cho cả 2 model** (người dùng chốt 2026-12-11). Còn lại (Unload, Air, Door, P7,
   unload_daotool, Home, CNC3..6) dùng chung.
+- **Offset Load (2026-12-11):** `p_c1..c6_user_x_offset` và `p_m1/p_m2_c2_user_x_offset` = [dX,dY,dZ,0,0,0] mm theo
+  **usrfr_thanh**, 1 offset dời chung Wait/Load/EndLoad (+ rút lui Home) của máy đó. Code đổi sang Base ngay sau khối
+  nạp bộ điểm ở Home và đầu Case (biến `off_u`, `off_bx/by/bz`). Hiện **tất cả = 0**. Gán phần tử `a[0] = biến`
+  chưa test riêng → kiểm tra ở lần chạy thật đầu tiên.
 - 2026-12-11 (Doc1): teach lại Load CNC1 (`p_c1_load_wait/_load/_load_end`, chung) và Load CNC2 model 1 (`p_m1_*`).
 - Khối áp dụng model chạy ở đầu mỗi Case (trước khi nạp bộ điểm theo `cnc_pair`) và trong DI90 Home.
 - Chặn: Home dùng model 1 + cảnh báo khi AI18 sai.
