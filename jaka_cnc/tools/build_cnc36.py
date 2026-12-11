@@ -1,3 +1,6 @@
+# RETIRED 2026-12-11: jamaguchi_cnc36.txt is now edited directly (user's jamaguchi_1112 version).
+# Do NOT run this script: it rebuilds from jamaguchi_goc.txt and would overwrite those edits.
+# Kept only as a record of the CNC36 changes applied up to 2026-11-26.
 import re, sys
 src, dst = sys.argv[1], sys.argv[2]
 L = open(src).read().split('\n')   # LF-normalized original
