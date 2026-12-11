@@ -109,3 +109,11 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 3. Vẽ WorldZone DO56/57/58 trên bộ điều khiển; PLC map DO56–58.
 4. CNC3..6 đã teach (bản 1112) → test P3/P4 trên máy thật.
 5. Khi được đồng ý: rút gọn cnc36; thêm nhận diện Pick cho Home.
+
+## Đối chiếu skill jaka-syntax (2026-12-11)
+- Gán scalar vào phần tử mảng (`p_even_user_x_offset[0] = off_bx`): skill ghi `door_j[0] = p_odd_door[0]` là [CODE] -> dạng hợp lệ.
+- `kine_forward` trả pose theo tool + user frame đang active; `get_atl_tcp_pose` theo user frame active (frame 0 = Base) -> khớp giả định hiện tại.
+- `tol`: manual chỉ nói tol>0 blend với đoạn sau; lệnh IO immed=1 tự ngắt blend. tol=0 trước IO/wait_input là cách an toàn, giữ nguyên.
+- Rà cnc36: movj/movl đều 5 tham số (96 lệnh); không mảng literal trong tham số hàm; không `!`, `elseif`, nháy đơn; log không có ngoặc; DI đọc dùng index literal.
+- Lệch nhẹ so skill: `set_digital_output(4,active_case,v,1)` (5 chỗ) dùng biến làm index ghi DO. Bản gốc ref/ (1112, LM2) cũng viết vậy và đã chạy -> KHÔNG sửa; chỉ đổi sang chuỗi `if` literal nếu firmware báo lỗi.
+- Không có mâu thuẫn giữa skill và mục "Cú pháp đã kiểm chứng" trong CLAUDE.md.
