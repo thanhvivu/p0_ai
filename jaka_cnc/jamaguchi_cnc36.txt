@@ -1,6 +1,6 @@
 # [LCLM1 + LM2] One program for both workpiece models, selected by PLC D5018 = AI18 (idx17):
 #   1 = LM1&LC (1 square + 1 round Load head) -> p_m1_* points; 2 = LM2 (2 round Load heads) -> p_m2_* points.
-# Points are taught with usrfr_thanh / tool_thanh. Only the points in the MODEL POINT SETS block differ per model.
+# Points are taught with usrfr_thanh / tool_thanh. Only the points in the MODEL POINT SETS block differ per model. Odd CNC 1/3/5: one set.
 # [CNC36] 2026-11: extended for CNC3..CNC6 (P3 = CNC3/CNC4, P4 = CNC5/CNC6).
 #   Search "[CNC36]" for every change. Motion code is shared; only the point set changes.
 #   CNC3..CNC6 points (incl. Door) are PLACEHOLDER copies of CNC1/CNC2 and must be re-taught.
@@ -73,7 +73,7 @@ cnc36_enabled = 1
 model_ai18 = 0
 model_head = 1
 model_block_load = 0
-# [MODEL] LM2 has no taught points for CNC3..CNC6 yet: 0 blocks model 2 Load on CNC3..CNC6 (Unload still runs).
+# [MODEL] LM2 has no taught Load points for CNC4/CNC6 yet: 0 blocks model 2 Load even on CNC4/CNC6.
 m2_c36_enabled = 0
 speed_movej = 40
 speed_movel = 30
@@ -133,20 +133,21 @@ p_air_c2 = [55.659,126.993,65.379,166.557,-258.042,-47.170]
 p_air_c2v1 = [56.198,122.439,71.850,164.637,-257.503,-47.180]
 # Updated taught positions for CNC1 Load. - [CNC36] re-taught 2026-11-26 with TCP Load_Tron (round head)
 # LM2 CNC1 taught with usrfr_thanh / tool_thanh.
-p_c1_load = [-133.892,139.441,40.681,179.405,-269.705,42.507]
-p_c1_load_wait = [-138.293,141.571,36.617,181.337,-274.106,42.543]
-p_c1_load_end = [-133.733,139.384,40.791,179.353,-269.546,42.506]
+# [2026-12-11] CNC1 Load re-taught (Doc1). Odd CNC 1/3/5 have ONE point set for both models.
+p_c1_load = [-133.893,139.550,40.476,179.501,-269.706,42.507]
+p_c1_load_wait = [-138.291,141.689,36.392,181.445,-274.103,42.543]
+p_c1_load_end = [-133.734,139.492,40.586,179.449,-269.547,42.505]
 
 # Process 2 Case 2 - Unload CNC1, J6 = original J6 + 180 degrees
 p_c1_unload_wait = [-137.970,142.491,35.279,181.522,-275.254,-135.973]
 p_c1_unload = [-134.034,140.537,39.031,179.726,-271.319,-136.022]
 
 # Process 2 Case 3 - Load CNC2 (model 2 taught positions) - [CNC36] 2026-11-26: LoadM2_Wait/LoadC2/EndLoadM2v1 = SQUARE head set (TCP Load_vuong)
-p_load_m2_wait = [50.784,126.902,63.576,170.523,-262.904,44.192]
+p_load_m2_wait = [50.784,126.899,63.566,170.535,-262.902,44.193]
 # LoadC2: release Tool Load before entering EndLoadM2v1
-p_load_c2 = [57.508,126.612,64.053,170.358,-256.180,44.313]
+p_load_c2 = [57.517,126.610,64.042,170.370,-256.171,44.313]
 # EndLoadM2v1 - updated from the latest taught position.
-p_end_load_m2v1 = [57.707,126.623,64.034,170.367,-255.982,44.317]
+p_end_load_m2v1 = [57.707,126.620,64.024,170.379,-255.981,44.317]
 p_end_load_m2v2 = [57.088,126.289,65.170,169.400,-256.938,44.672]
 # EndLoadM2v1/v2 are retained for Home recognition only while Case 3 is simplified.
 # Relative Cartesian retreat after loading even-numbered CNC: X -20 mm in user frame
@@ -332,12 +333,10 @@ p_load_daotool_segment_max = [-0.350,99.350,109.402,173.409,-135.130,-38.350]
 # by the AI18 block. Re-teach here, not in the shared names.
 p_m1_pick_true_axis = [-62.469,146.838,16.444,195.857,-198.055,-47.133]
 p_m1_pick = [-62.471,144.983,23.216,190.939,-198.057,-47.133]
-p_m1_c1_load_wait = [-138.293,141.571,36.617,181.337,-274.106,42.543]
-p_m1_c1_load = [-133.892,139.441,40.681,179.405,-269.705,42.507]
-p_m1_c1_load_end = [-133.733,139.384,40.791,179.353,-269.546,42.506]
-p_m1_load_m2_wait = [50.784,126.902,63.576,170.523,-262.904,44.192]
-p_m1_load_c2 = [57.508,126.612,64.053,170.358,-256.180,44.313]
-p_m1_end_load_m2v1 = [57.707,126.623,64.034,170.367,-255.982,44.317]
+# [2026-12-11] Model 1 LCLM1 CNC2 Load re-taught (Doc1).
+p_m1_load_m2_wait = [50.784,126.899,63.566,170.535,-262.902,44.193]
+p_m1_load_c2 = [57.517,126.610,64.042,170.370,-256.171,44.313]
+p_m1_end_load_m2v1 = [57.707,126.620,64.024,170.379,-255.981,44.317]
 p_m1_c2_user_x_offset = [-0.2,0,0.0,0,0,0]
 p_m1_load_daotool_wait = [-5.440,93.207,102.278,166.242,-140.239,-44.172]
 p_m1_load_daotool = [-5.439,93.897,104.380,163.449,-140.239,-44.172]
@@ -345,9 +344,6 @@ p_m1_load_daotool_segment_min = [-10.350,88.289,96.097,159.043,-145.130,-48.350]
 p_m1_load_daotool_segment_max = [-0.350,99.350,109.402,173.409,-135.130,-38.350]
 p_m2_pick_true_axis = [-62.401,150.756,5.576,202.804,-197.987,-47.136]
 p_m2_pick = [-62.405,145.030,22.878,191.227,-197.991,-47.136]
-p_m2_c1_load_wait = [-138.295,141.520,36.717,181.290,-274.108,42.544]
-p_m2_c1_load = [-133.883,139.389,40.780,179.358,-269.696,42.507]
-p_m2_c1_load_end = [-133.786,139.354,40.847,179.326,-269.598,42.507]
 p_m2_load_m2_wait = [51.862,125.756,66.480,168.169,-261.836,46.375]
 p_m2_load_c2 = [57.687,125.590,66.745,168.078,-256.011,46.417]
 p_m2_end_load_m2v1 = [57.810,125.597,66.733,168.083,-255.888,46.418]
@@ -754,9 +750,6 @@ while(1):
                 if(model_head == 2):
                     p_pick_true_axis = p_m2_pick_true_axis
                     p_pick = p_m2_pick
-                    p_c1_load_wait = p_m2_c1_load_wait
-                    p_c1_load = p_m2_c1_load
-                    p_c1_load_end = p_m2_c1_load_end
                     p_load_m2_wait = p_m2_load_m2_wait
                     p_load_c2 = p_m2_load_c2
                     p_end_load_m2v1 = p_m2_end_load_m2v1
@@ -769,9 +762,6 @@ while(1):
                 else:
                     p_pick_true_axis = p_m1_pick_true_axis
                     p_pick = p_m1_pick
-                    p_c1_load_wait = p_m1_c1_load_wait
-                    p_c1_load = p_m1_c1_load
-                    p_c1_load_end = p_m1_c1_load_end
                     p_load_m2_wait = p_m1_load_m2_wait
                     p_load_c2 = p_m1_load_c2
                     p_end_load_m2v1 = p_m1_end_load_m2v1
@@ -2303,9 +2293,6 @@ while(1):
                             if(model_head == 2):
                                 p_pick_true_axis = p_m2_pick_true_axis
                                 p_pick = p_m2_pick
-                                p_c1_load_wait = p_m2_c1_load_wait
-                                p_c1_load = p_m2_c1_load
-                                p_c1_load_end = p_m2_c1_load_end
                                 p_load_m2_wait = p_m2_load_m2_wait
                                 p_load_c2 = p_m2_load_c2
                                 p_end_load_m2v1 = p_m2_end_load_m2v1
@@ -2318,9 +2305,6 @@ while(1):
                             else:
                                 p_pick_true_axis = p_m1_pick_true_axis
                                 p_pick = p_m1_pick
-                                p_c1_load_wait = p_m1_c1_load_wait
-                                p_c1_load = p_m1_c1_load
-                                p_c1_load_end = p_m1_c1_load_end
                                 p_load_m2_wait = p_m1_load_m2_wait
                                 p_load_c2 = p_m1_load_c2
                                 p_end_load_m2v1 = p_m1_end_load_m2v1
@@ -2447,11 +2431,9 @@ while(1):
                                     p_even_unload = p_c6_unload
                                     log_message(1,"ACTIVE POINT SET CNC5 CNC6")
                                 end
-                                # [MODEL] Block Load odd/even when AI18 is invalid, or for model 2 on CNC3..CNC6 (no LM2 points yet).
+                                # [MODEL] Odd CNC 1/3/5 have one point set: only Load even (31) depends on the model.
+                                # Block it when AI18 is invalid, or for model 2 on CNC4/CNC6 (no LM2 points yet).
                                 model_block_load = 0
-                                if(cnc_motion_case == 29):
-                                    model_block_load = 1
-                                end
                                 if(cnc_motion_case == 31):
                                     model_block_load = 1
                                 end
@@ -2459,14 +2441,14 @@ while(1):
                                     if(model_head == 0):
                                         cnc_motion_case = 0
                                         case_motion_ok = 0
-                                        log_message(2,"LOAD CNC BLOCKED - AI18 MODEL INVALID")
+                                        log_message(2,"LOAD EVEN CNC BLOCKED - AI18 MODEL INVALID")
                                     end
                                     if(model_head == 2):
                                         if(cnc_pair != 1):
                                             if(m2_c36_enabled == 0):
                                                 cnc_motion_case = 0
                                                 case_motion_ok = 0
-                                                log_message(2,"LOAD CNC3-CNC6 BLOCKED - MODEL 2 LM2 POINTS NOT TAUGHT")
+                                                log_message(2,"LOAD CNC4 CNC6 BLOCKED - MODEL 2 LM2 POINTS NOT TAUGHT")
                                             end
                                         end
                                     end

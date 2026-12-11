@@ -38,11 +38,14 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Gộp `ref/LCLM1_jamaguchi_1112.txt` (model 1) và `ref/LM2_Dedicated_program_for_LM2_YMG.txt` (model 2) vào
   `jamaguchi_cnc36.txt`. Logic 2 file giống nhau; chỉ khác điểm. AI18 idx17 = PLC D5018: 1 = LM1&LC, 2 = LM2.
 - Điểm theo model (khối "MODEL POINT SETS", tên `p_m1_*` / `p_m2_*`; teach lại ở đây): pick_true_axis, pick,
-  c1_load_wait/load/load_end, load_m2_wait, load_c2, end_load_m2v1, c2_user_x_offset, load_daotool_wait/load,
-  load_daotool_segment_min/max. Còn lại (Unload, Air, Door, P7, unload_daotool, Home, CNC3..6) dùng chung.
+  load_m2_wait, load_c2, end_load_m2v1, c2_user_x_offset, load_daotool_wait/load, load_daotool_segment_min/max.
+  **Máy lẻ 1/3/5 chỉ có 1 bộ điểm cho cả 2 model** (người dùng chốt 2026-12-11). Còn lại (Unload, Air, Door, P7,
+  unload_daotool, Home, CNC3..6) dùng chung.
+- 2026-12-11 (Doc1): teach lại Load CNC1 (`p_c1_load_wait/_load/_load_end`, chung) và Load CNC2 model 1 (`p_m1_*`).
 - Khối áp dụng model chạy ở đầu mỗi Case (trước khi nạp bộ điểm theo `cnc_pair`) và trong DI90 Home.
-- Chặn: AI18 không phải 1/2 → P1, Load lẻ (29), Load chẵn (31), P8 không chạy (Home dùng model 1 + cảnh báo).
-  Model 2 ở CNC3..6 → chặn Load (29/31) khi `m2_c36_enabled = 0`; Unload vẫn chạy.
+- Chặn: Home dùng model 1 + cảnh báo khi AI18 sai.
+  Model 2 ở CNC4/CNC6 → chặn Load chẵn (31) khi `m2_c36_enabled = 0`; Load lẻ và Unload vẫn chạy.
+  AI18 sai → chặn P1, Load chẵn (31), P8 (Load lẻ không phụ thuộc model).
 - Bỏ AI4 ở P8 (theo người dùng) và các điểm P8 riêng CNC3/CNC5; bỏ bộ `p_c2_tron_*` (26/11).
 - Script gộp lưu ở `tools/merge_models.py` (chỉ để tham khảo).
 

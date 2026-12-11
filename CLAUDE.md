@@ -12,6 +12,7 @@ Branch làm việc: `claude/robot-cnc-code-analysis-ji9l5h` (PR #1). Trả lời
 ## File
 - **Chương trình chính: `jaka_cnc/jamaguchi_cnc36.txt`** (CRLF). Sửa TRỰC TIẾP file này, giữ CRLF.
   Điểm khác nhau theo model nằm trong khối "MODEL POINT SETS" (`p_m1_*`, `p_m2_*`).
+  Theo model chỉ có: Pick/PickWait, Load CNC chẵn, P8 load_daotool. **Máy lẻ 1/3/5: 1 bộ điểm cho cả 2 model.**
 - `jaka_cnc/ref/`: 2 chương trình gốc của người dùng (LCLM1 1112, LM2) để đối chiếu, không sửa.
 - `jaka_cnc/tools/build_cnc36.py`, `tools/merge_models.py`: NGỪNG dùng, chỉ để tham khảo (chạy lại sẽ ghi đè).
 - `jaka_cnc/drop/tao_drop.py` → chương trình thả hàng (sinh lại từ cnc36 khi cần).
