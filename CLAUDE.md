@@ -2,6 +2,11 @@
 
 Trạng thái công việc, lịch sử thay đổi, việc đang làm dở: `PROGRESS.md`. Phân tích chi tiết: `jaka_cnc/PHAN_TICH.md`.
 Branch làm việc: `claude/robot-cnc-code-analysis-ji9l5h` (PR #1). Trả lời người dùng bằng tiếng Việt.
+Phiên mới: đọc `HANDOFF.md` trước (việc cần làm ngay).
+
+**BẮT BUỘC: luôn gọi skill `jaka-syntax` (JAKA Script Manual V3.3.0) trước khi lập kế hoạch, viết, sửa hoặc review
+bất kỳ lệnh JAKA nào.** Skill là nguồn chuẩn; mục "Cú pháp đã kiểm chứng" bên dưới là kết quả test thực tế trên
+bộ điều khiển này — nếu hai nguồn mâu thuẫn, báo người dùng, không tự chọn.
 
 ## Hệ thống
 - Robot JAKA A5 (A510003020, IP 10.5.5.100) chạy trên trục Axis1 (PLC điều khiển) giữa 2 dãy CNC:
@@ -29,7 +34,7 @@ Branch làm việc: `claude/robot-cnc-code-analysis-ji9l5h` (PR #1). Trả lời
 
 ## Quy tắc làm việc (người dùng đã chốt)
 - Chỉ tạo file test Simulation khi người dùng yêu cầu; test trực tiếp trên robot thật.
-- Chưa chắc cú pháp/lệnh JAKA → hỏi người dùng tài liệu, không đoán.
+- Chưa chắc cú pháp/lệnh JAKA → tra skill `jaka-syntax`; vẫn chưa rõ thì hỏi người dùng, không đoán.
 - Teach bằng góc khớp; không đổi tool/user frame trong code (`set_tool_id`/`set_user_frame_id` là thiết lập toàn robot).
 - Chưa rút gọn toàn bộ cnc36 khi chưa được đồng ý.
 - Mỗi lần sửa: kiểm tra khối `if/while/end` cân bằng, log không có `( )`, biến gán trước khi dùng; cập nhật PROGRESS.md.
