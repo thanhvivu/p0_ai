@@ -124,3 +124,10 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 
 ## 2026-12-11 teach lại CNC4 Load
 - Thay `p_c4_load_wait`, `p_c4_load`, `p_c4_load_end` bằng điểm LCLM1 vừa teach (Wait/Load/EndLoad C4). Offset CNC4 (`p_m1/p_m2_c4_user_x_offset`) = 0. Chưa teach lại Unload/Air/AirV1 CNC4. Chưa test thật; bộ CNC4 hiện là model 1, model 2 vẫn bị chặn.
+
+## 2026-12-15 cập nhật điểm từ bản 1512 + Doc1 (model 1)
+- Từ jamaguchi_1512 (chỉ đổi điểm, logic giống cnc36): `p_c1_load_end`, `p_c1_unload_wait`, `p_c1_unload`, `p_c3_load_wait/load/load_end`; Load CNC2 đưa vào `p_m1_load_m2_wait/load_c2/end_load_m2v1` (trong 1512 người dùng sửa nhầm biến gốc `p_load_*`, bị ghi đè lúc chạy; đã đồng bộ cả hai).
+- Từ Doc1: `p_c3_unload_wait/unload`, `p_c4_load_wait/load/load_end`, `p_load_daotool(_wait)` + `p_m1_load_daotool(_wait)`, `p_unload_daotool(_wait)` (Doc1 thay giá trị của 1512).
+- `p_unload_daotool*` dùng chung cả 2 model (không có bộ p_m2): teach LCLM1 nên model 2 cũng đi theo điểm này.
+- Tính lại box Home: `p_m1_load_daotool_segment_min/max` (+ bản gốc), `p_unload_daotool_segment_min/max` theo quy tắc min/max(wait, điểm) -/+ 5 deg mỗi khớp.
+- Chưa test thật. if/end cân bằng, CRLF giữ nguyên.

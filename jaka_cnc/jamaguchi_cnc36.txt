@@ -139,18 +139,18 @@ p_air_c2v1 = [56.198,122.439,71.850,164.637,-257.503,-47.180]
 # [2026-12-11] CNC1 Load re-taught (Doc1). Odd CNC 1/3/5 have ONE point set for both models.
 p_c1_load = [-133.893,139.550,40.476,179.501,-269.706,42.507]
 p_c1_load_wait = [-138.291,141.689,36.392,181.445,-274.103,42.543]
-p_c1_load_end = [-133.734,139.492,40.586,179.449,-269.547,42.505]
+p_c1_load_end = [-133.778,139.508,40.556,179.463,-269.501,42.506]
 
 # Process 2 Case 2 - Unload CNC1, J6 = original J6 + 180 degrees
-p_c1_unload_wait = [-137.970,142.491,35.279,181.522,-275.254,-135.973]
-p_c1_unload = [-134.034,140.537,39.031,179.726,-271.319,-136.022]
+p_c1_unload_wait = [-139.164,143.207,34.071,181.804,-276.446,-135.744]
+p_c1_unload = [-134.100,140.511,39.262,179.315,-271.383,-135.825]
 
 # Process 2 Case 3 - Load CNC2 (model 2 taught positions) - [CNC36] 2026-11-26: LoadM2_Wait/LoadC2/EndLoadM2v1 = SQUARE head set (TCP Load_vuong)
-p_load_m2_wait = [50.784,126.899,63.566,170.535,-262.902,44.193]
+p_load_m2_wait = [51.824,126.877,64.457,169.071,-261.874,46.375]
 # LoadC2: release Tool Load before entering EndLoadM2v1
-p_load_c2 = [57.517,126.610,64.042,170.370,-256.171,44.313]
+p_load_c2 = [57.428,126.711,64.726,168.976,-256.270,46.415]
 # EndLoadM2v1 - updated from the latest taught position.
-p_end_load_m2v1 = [57.707,126.620,64.024,170.379,-255.981,44.317]
+p_end_load_m2v1 = [57.654,126.723,64.705,168.985,-256.044,46.417]
 p_end_load_m2v2 = [57.088,126.289,65.170,169.400,-256.938,44.672]
 # EndLoadM2v1/v2 are retained for Home recognition only while Case 3 is simplified.
 # Relative Cartesian retreat after loading even-numbered CNC: X -20 mm in user frame
@@ -182,15 +182,15 @@ p_c3_air_v1 = [-134.051,136.425,45.610,178.666,-269.213,-44.836]
 # copy of p_air_switch_tool
 p_c3_air_switch_tool = [-134.750,141.702,35.665,183.297,-269.251,-44.837]
 # copy of p_c1_load_wait
-p_c3_load_wait = [-139.564,139.327,41.022,178.192,-275.365,44.363]
+p_c3_load_wait = [-139.578,139.322,41.007,178.207,-275.378,44.363]
 # copy of p_c1_load
-p_c3_load = [-132.540,136.282,46.726,175.539,-268.342,44.184]
+p_c3_load = [-132.746,136.327,46.618,175.598,-268.548,44.189]
 # copy of p_c1_load_end
-p_c3_load_end = [-132.423,136.249,46.786,175.512,-268.226,44.181]
+p_c3_load_end = [-132.486,136.253,46.754,175.535,-268.288,44.183]
 # copy of p_c1_unload_wait
-p_c3_unload_wait = [-138.527,139.806,39.713,179.447,-275.808,-135.693]
+p_c3_unload_wait = [-138.525,139.749,40.030,178.886,-275.807,-135.674]
 # copy of p_c1_unload
-p_c3_unload = [-132.683,137.294,44.442,177.235,-269.965,-135.798]
+p_c3_unload = [-132.767,137.278,44.681,176.713,-270.050,-135.808]
 
 # CNC4 (P3 Case3/Case4, even side like CNC2) - PLACEHOLDER
 # copy of p_air_c2v1
@@ -198,11 +198,11 @@ p_c4_air_v1 = [47.426,123.694,66.697,171.296,-266.490,-45.723]
 # copy of p_air_c2
 p_c4_air = [47.659,126.908,63.428,169.998,-267.403,-45.733]
 # copy of p_load_m2_wait
-p_c4_load_wait = [45.852,124.770,65.165,171.243,-268.387,44.564]
+p_c4_load_wait = [45.830,124.802,65.157,171.221,-268.409,44.564]
 # copy of p_load_c2
-p_c4_load = [51.156,123.863,66.760,170.562,-263.084,44.673]
+p_c4_load = [51.052,123.822,66.778,170.587,-263.188,44.672]
 # copy of p_end_load_m2v1
-p_c4_load_end = [51.346,123.844,66.795,170.548,-262.894,44.677]
+p_c4_load_end = [51.337,123.786,66.837,170.565,-262.904,44.678]
 # copy of p_unload_m2_wait
 p_c4_unload_wait = [45.617,123.572,69.748,164.138,-268.110,-135.417]
 # copy of p_unload_m2
@@ -322,30 +322,30 @@ p_process7_unload_segment_min = [153.978,78.810,116.159,100.473,-247.504,-232.42
 p_process7_unload_segment_max = [163.997,122.419,143.463,161.387,-237.485,-222.419]
 
 # Process 8 Case 1 - Change Tool - [CNC36] 2026-11-26: Load_daotool* taught with TCP Load_vuong (62.4 mm descent), unload_daotool re-taught
-p_load_daotool_wait = [-5.440,93.207,102.278,166.242,-140.239,-44.172]
-p_load_daotool = [-5.439,93.897,104.380,163.449,-140.239,-44.172]
+p_load_daotool_wait = [-5.520,93.690,101.295,167.791,-139.795,-43.374]
+p_load_daotool = [-5.530,94.518,104.188,164.071,-139.805,-43.373]
 p_trunggian_unload = [-13.614,106.581,53.951,195.463,-148.333,-48.906]
-p_unload_daotool_wait = [-53.532,76.977,99.047,93.892,-89.465,-323.538]
-p_unload_daotool = [-53.545,77.119,108.841,83.956,-89.465,-323.551]
+p_unload_daotool_wait = [-53.736,76.195,102.571,89.890,-89.088,-323.738]
+p_unload_daotool = [-53.745,76.470,109.712,82.474,-89.088,-323.748]
 # Joint envelopes for DI90 Home recognition along each tool-change segment.
 # Each envelope covers both endpoints plus the same +/-5 degree tolerance.
-p_load_daotool_segment_min = [-10.350,88.289,96.097,159.043,-145.130,-48.350]
-p_load_daotool_segment_max = [-0.350,99.350,109.402,173.409,-135.130,-38.350]
+p_load_daotool_segment_min = [-10.530,88.690,96.295,159.071,-144.805,-48.374]
+p_load_daotool_segment_max = [-0.520,99.518,109.188,172.791,-134.795,-38.373]
 # ===== [MODEL] MODEL POINT SETS (m1 = LM1&LC from program 1112, m2 = LM2 from LM2_Dedicated_program_for_LM2_YMG) =====
 # The shared names above (p_pick, p_c1_load, p_load_c2, p_load_daotool ...) are overwritten from these sets
 # by the AI18 block. Re-teach here, not in the shared names.
 p_m1_pick_true_axis = [-62.469,146.838,16.444,195.857,-198.055,-47.133]
 p_m1_pick = [-62.471,144.983,23.216,190.939,-198.057,-47.133]
 # [2026-12-11] Model 1 LCLM1 CNC2 Load re-taught (Doc1).
-p_m1_load_m2_wait = [50.784,126.899,63.566,170.535,-262.902,44.193]
-p_m1_load_c2 = [57.517,126.610,64.042,170.370,-256.171,44.313]
-p_m1_end_load_m2v1 = [57.707,126.620,64.024,170.379,-255.981,44.317]
+p_m1_load_m2_wait = [51.824,126.877,64.457,169.071,-261.874,46.375]
+p_m1_load_c2 = [57.428,126.711,64.726,168.976,-256.270,46.415]
+p_m1_end_load_m2v1 = [57.654,126.723,64.705,168.985,-256.044,46.417]
 p_m1_c2_user_x_offset = [-0.9,0,0,0,0,0]
 p_m1_c4_user_x_offset = [0,0,0,0,0,0]
-p_m1_load_daotool_wait = [-5.440,93.207,102.278,166.242,-140.239,-44.172]
-p_m1_load_daotool = [-5.439,93.897,104.380,163.449,-140.239,-44.172]
-p_m1_load_daotool_segment_min = [-10.350,88.289,96.097,159.043,-145.130,-48.350]
-p_m1_load_daotool_segment_max = [-0.350,99.350,109.402,173.409,-135.130,-38.350]
+p_m1_load_daotool_wait = [-5.520,93.690,101.295,167.791,-139.795,-43.374]
+p_m1_load_daotool = [-5.530,94.518,104.188,164.071,-139.805,-43.373]
+p_m1_load_daotool_segment_min = [-10.530,88.690,96.295,159.071,-144.805,-48.374]
+p_m1_load_daotool_segment_max = [-0.520,99.518,109.188,172.791,-134.795,-38.373]
 p_m2_pick_true_axis = [-62.401,150.756,5.576,202.804,-197.987,-47.136]
 p_m2_pick = [-62.405,145.030,22.878,191.227,-197.991,-47.136]
 p_m2_load_m2_wait = [51.862,125.756,66.480,168.169,-261.836,46.375]
@@ -357,8 +357,8 @@ p_m2_load_daotool_wait = [-4.528,93.283,99.187,170.278,-139.310,-43.411]
 p_m2_load_daotool = [-4.527,94.704,103.982,164.062,-139.308,-43.411]
 p_m2_load_daotool_segment_min = [-9.528,88.283,94.187,159.062,-144.310,-48.411]
 p_m2_load_daotool_segment_max = [0.473,99.704,108.982,175.278,-134.308,-38.411]
-p_unload_daotool_segment_min = [-58.545,71.977,94.047,78.956,-94.465,-328.551]
-p_unload_daotool_segment_max = [-48.532,82.119,113.841,98.892,-84.465,-318.538]
+p_unload_daotool_segment_min = [-58.745,71.195,97.571,77.474,-94.088,-328.748]
+p_unload_daotool_segment_max = [-48.736,81.470,114.712,94.890,-84.088,-318.738]
 
 # Precomputed joint limits for Home route recognition.
 # These literal arrays avoid arithmetic assignments, which this controller rejects.
