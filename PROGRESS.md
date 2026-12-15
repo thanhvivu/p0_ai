@@ -135,3 +135,5 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Thêm bộ `p_m2_unload_daotool_wait/unload/segment_min/segment_max` (bản sao điểm model 1, để sẵn, CHƯA nối vào khối chọn model; code vẫn dùng `p_unload_daotool*` chung). Khi teach LM2: sửa giá trị, tính lại segment, rồi thêm gán trong 2 khối chọn model (và nhánh model 1).
 
 - 2026-12-15: teach lại `p_c3_load_wait/load/load_end` (LCLM1 C3, model 1; thay giá trị từ bản 1512). Offset CNC3 = 0. Chưa test thật.
+
+- 2026-12-15: teach lại `p_c4_load_wait/load/load_end` (LCLM1 C4 bộ mới, thay bộ Doc1). Offset CNC4 giữ 0. Chưa test thật.
