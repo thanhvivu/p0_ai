@@ -137,3 +137,5 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - 2026-12-15: teach lại `p_c3_load_wait/load/load_end` (LCLM1 C3, model 1; thay giá trị từ bản 1512). Offset CNC3 = 0. Chưa test thật.
 
 - 2026-12-15: teach lại `p_c4_load_wait/load/load_end` (LCLM1 C4 bộ mới, thay bộ Doc1). Offset CNC4 giữ 0. Chưa test thật.
+
+- 2026-12-15: `p_c3_load_end` = [-132.439,136.222,46.812,175.509,-268.241,44.182] (teach lại LCLM1EndLoadC3, Y=642.200). Chưa test thật.
