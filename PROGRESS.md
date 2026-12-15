@@ -131,3 +131,5 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - `p_unload_daotool*` dùng chung cả 2 model (không có bộ p_m2): teach LCLM1 nên model 2 cũng đi theo điểm này.
 - Tính lại box Home: `p_m1_load_daotool_segment_min/max` (+ bản gốc), `p_unload_daotool_segment_min/max` theo quy tắc min/max(wait, điểm) -/+ 5 deg mỗi khớp.
 - Chưa test thật. if/end cân bằng, CRLF giữ nguyên.
+
+- Thêm bộ `p_m2_unload_daotool_wait/unload/segment_min/segment_max` (bản sao điểm model 1, để sẵn, CHƯA nối vào khối chọn model; code vẫn dùng `p_unload_daotool*` chung). Khi teach LM2: sửa giá trị, tính lại segment, rồi thêm gán trong 2 khối chọn model (và nhánh model 1).

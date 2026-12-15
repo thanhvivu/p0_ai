@@ -359,6 +359,12 @@ p_m2_load_daotool_segment_min = [-9.528,88.283,94.187,159.062,-144.310,-48.411]
 p_m2_load_daotool_segment_max = [0.473,99.704,108.982,175.278,-134.308,-38.411]
 p_unload_daotool_segment_min = [-58.745,71.195,97.571,77.474,-94.088,-328.748]
 p_unload_daotool_segment_max = [-48.736,81.470,114.712,94.890,-84.088,-318.738]
+# [MODEL] Unload daotool set for model 2 - RESERVED, NOT USED yet (code still uses the shared p_unload_daotool*).
+# Copied from the model 1 teach; re-teach for LM2 and wire it into the model block before use.
+p_m2_unload_daotool_wait = [-53.736,76.195,102.571,89.890,-89.088,-323.738]
+p_m2_unload_daotool = [-53.745,76.470,109.712,82.474,-89.088,-323.748]
+p_m2_unload_daotool_segment_min = [-58.745,71.195,97.571,77.474,-94.088,-328.748]
+p_m2_unload_daotool_segment_max = [-48.736,81.470,114.712,94.890,-84.088,-318.738]
 
 # Precomputed joint limits for Home route recognition.
 # These literal arrays avoid arithmetic assignments, which this controller rejects.
