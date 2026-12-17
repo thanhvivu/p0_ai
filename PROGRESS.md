@@ -146,3 +146,7 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Chọn bằng khối "[DAOTOOL PAIR] select" (2 chỗ: Home sau khi chọn cnc_pair từ AI16; Case ngay sau khối model). P8 dùng `cnc_pair` của P2/P3/P4 gần nhất; AI18 sai -> bộ model 1. Hạn chế: P8 chạy khi chưa có P2/3/4 nào thì cnc_pair mặc định = 1.
 - Giá trị ban đầu của cả 3 cặp = cùng một bộ (teach tại C3): hành vi không đổi cho tới khi teach lại từng cặp. Segment m1 tính lại theo điểm mới.
 - Bản người dùng gửi còn sửa 3 dòng gốc `p_load_m2_wait/c2/end_load_m2v1` (dòng 149-153, J6 ~46.5 giống model 2): các dòng này bị ghi đè lúc chạy nên KHÔNG có tác dụng; chưa đưa vào `p_m1_*`/`p_m2_*`.
+
+## 2026-12-17 teach daotool model 1 theo từng cặp (Doc1)
+- c12 <- LCLM1LoadDaoToolWaitC1/LoadDaoToolC1 và `unload_daotool(_wait)` (không hậu tố, coi là CNC1-2); c34 <- ...C3; c56 <- C5LoadDaoTool(Wait)/C5UnLoadDaoTool(Wait). Segment tính lại theo quy tắc min/max(wait, điểm) -/+ 5 deg. `trunggianunload` trùng `p_trunggian_unload` hiện tại, không đổi.
+- Chỉ model 1; bộ `p_m2_*` giữ bản sao cũ. Chưa test thật.
