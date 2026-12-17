@@ -139,3 +139,10 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - 2026-12-15: teach lại `p_c4_load_wait/load/load_end` (LCLM1 C4 bộ mới, thay bộ Doc1). Offset CNC4 giữ 0. Chưa test thật.
 
 - 2026-12-15: `p_c3_load_end` = [-132.439,136.222,46.812,175.509,-268.241,44.182] (teach lại LCLM1EndLoadC3, Y=642.200). Chưa test thật.
+
+## 2026-12-17 điểm daotool theo cặp máy x model
+- Lấy bản người dùng gửi (LCLM1 & LM2 One program for bot YMG; khác cnc36 chỉ ở p_m1_load_daotool(_wait) mới teach và vài dòng gốc p_load_m2_*) làm nền, bổ sung rồi lưu thành `jamaguchi_cnc36.txt`.
+- Thêm 48 biến `p_m{1,2}_{c12,c34,c56}_{load,unload}_daotool{,_wait,_segment_min,_segment_max}` (khối "[DAOTOOL PAIR]" cạnh MODEL POINT SETS). Thay cho `p_m1/p_m2_load_daotool*` và `p_m2_unload_daotool*` (đã xóa).
+- Chọn bằng khối "[DAOTOOL PAIR] select" (2 chỗ: Home sau khi chọn cnc_pair từ AI16; Case ngay sau khối model). P8 dùng `cnc_pair` của P2/P3/P4 gần nhất; AI18 sai -> bộ model 1. Hạn chế: P8 chạy khi chưa có P2/3/4 nào thì cnc_pair mặc định = 1.
+- Giá trị ban đầu của cả 3 cặp = cùng một bộ (teach tại C3): hành vi không đổi cho tới khi teach lại từng cặp. Segment m1 tính lại theo điểm mới.
+- Bản người dùng gửi còn sửa 3 dòng gốc `p_load_m2_wait/c2/end_load_m2v1` (dòng 149-153, J6 ~46.5 giống model 2): các dòng này bị ghi đè lúc chạy nên KHÔNG có tác dụng; chưa đưa vào `p_m1_*`/`p_m2_*`.

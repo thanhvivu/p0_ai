@@ -20,6 +20,7 @@ bộ điều khiển này — nếu hai nguồn mâu thuẫn, báo người dùn
   Theo model chỉ có: Pick/PickWait, Load CNC chẵn, P8 load_daotool. **Máy lẻ 1/3/5: 1 bộ điểm cho cả 2 model.**
   Offset Load từng máy: `p_cN_user_x_offset` (CNC2/CNC4 theo model: `p_m1/p_m2_c2/c4_user_x_offset`) = [dX,dY,dZ,0,0,0] mm
   theo usrfr_thanh, dời chung cả bộ Wait/Load/EndLoad; code tự đổi sang Base.
+  Điểm daotool P8 theo model và cặp máy: `p_m{1,2}_{c12,c34,c56}_{load,unload}_daotool*` (chọn theo `cnc_pair` của P2/3/4 gần nhất).
 - `jaka_cnc/ref/`: 2 chương trình gốc của người dùng (LCLM1 1112, LM2) để đối chiếu, không sửa.
 - `jaka_cnc/tools/build_cnc36.py`, `tools/merge_models.py`: NGỪNG dùng, chỉ để tham khảo (chạy lại sẽ ghi đè).
 - `jaka_cnc/drop/tao_drop.py` → chương trình thả hàng (sinh lại từ cnc36 khi cần).
