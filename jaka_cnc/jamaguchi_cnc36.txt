@@ -146,11 +146,11 @@ LCLM1UnloadWaitC1 = [-139.164,143.207,34.071,181.804,-276.446,-135.744]
 LCLM1UnloadC1 = [-134.100,140.511,39.262,179.315,-271.383,-135.825]
 
 # Process 2 Case 3 - Load CNC2 (model 2 taught positions) - [CNC36] 2026-11-26: LoadM2_Wait/LoadC2/EndLoadM2v1 = SQUARE head set (TCP Load_vuong)
-CurWaitLoadC2 = [50.796,126.958,64.382,169.067,-262.903,46.494]
+CurWaitLoadC2 = [50.695,127.108,63.234,170.723,-263.260,44.653]
 # LoadC2: release Tool Load before entering EndLoadM2v1
-CurLoadC2 = [57.452,126.667,64.862,168.887,-256.246,46.543]
+CurLoadC2 = [57.403,126.803,63.737,170.546,-256.554,44.781]
 # EndLoadM2v1 - updated from the latest taught position.
-CurEndLoadC2 = [57.679,126.679,64.841,168.897,-256.020,46.544]
+CurEndLoadC2 = [57.584,126.813,63.721,170.554,-256.373,44.784]
 LCLM1EndLoadV2C2 = [57.088,126.289,65.170,169.400,-256.938,44.672]
 # EndLoadM2v1/v2 are retained for Home recognition only while Case 3 is simplified.
 # Relative Cartesian retreat after loading even-numbered CNC: X -20 mm in user frame
@@ -337,9 +337,9 @@ CurLoadDaoTool_Max = [-0.520,99.518,109.188,172.791,-134.795,-38.373]
 LCLM1PickTrueAxis = [-62.469,146.838,16.444,195.857,-198.055,-47.133]
 LCLM1Pick = [-62.471,144.983,23.216,190.939,-198.057,-47.133]
 # [2026-12-11] Model 1 LCLM1 CNC2 Load re-taught (Doc1).
-LCLM1WaitLoadC2 = [51.824,126.877,64.457,169.071,-261.874,46.375]
-LCLM1LoadC2 = [57.428,126.711,64.726,168.976,-256.270,46.415]
-LCLM1EndLoadC2 = [57.654,126.723,64.705,168.985,-256.044,46.417]
+LCLM1WaitLoadC2 = [50.695,127.108,63.234,170.723,-263.260,44.653]
+LCLM1LoadC2 = [57.403,126.803,63.737,170.546,-256.554,44.781]
+LCLM1EndLoadC2 = [57.584,126.813,63.721,170.554,-256.373,44.784]
 p_m1_c2_user_x_offset = [-0.9,0,0,0,0,0]
 p_m1_c4_user_x_offset = [0,0,0,0,0,0]
 LM2PickTrueAxis = [-62.401,150.756,5.576,202.804,-197.987,-47.136]
