@@ -158,3 +158,6 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - 158 biến điểm đổi sang `<Model><Hành động><Điểm>C<n>` (xem `jaka_cnc/DOI_TEN_DIEM.md`): LCLM1/LM2, bản chạy = `Cur…`, vùng Home = `_Min/_Max`; offset `p_cN_user_x_offset` giữ nguyên; `p_odd_*`/`p_even_*` (bí danh theo cặp) giữ nguyên. 702 chỗ thay, if/end cân bằng, không còn tên cũ, mọi tên mới đều đã khai báo. Điểm dùng chung 2 model cũng mang tiền tố LCLM1. Các tên cũ trong PROGRESS.md/PHAN_TICH.md/tools/*.py là lịch sử, không đổi. Chưa test thật.
 
 - 2026-12-18: `LCLM1WaitLoadC2/LoadC2/EndLoadC2` teach lại (Wait->Load Y 73.4 mm, Load->End 2.0 mm); đồng bộ `CurWaitLoadC2/LoadC2/EndLoadC2`. `LM2*C2` giữ bản LM2 cũ. `p_m1_c2_user_x_offset` giữ -0.9 (chưa được xác nhận có về 0 không). Chưa test thật.
+
+## 2026-12-18 teach C5/C6 + reset offset
+- Cập nhật `LCLM1WaitLoad/Load/EndLoad C5, C6`, `LCLM1UnloadWait/Unload C5, C6`, và daotool model 1 cặp C5 (`LCLM1LoadDaoToolWaitC5/LoadDaoToolC5/UnLoadDaoToolWaitC5/UnLoadDaoToolC5`, segment tính lại). Tất cả offset (`p_cN_user_x_offset`, `p_m1/p_m2_c2/c4_user_x_offset`) = 0. Chưa test thật. CNC6 model 2 vẫn bị chặn.
