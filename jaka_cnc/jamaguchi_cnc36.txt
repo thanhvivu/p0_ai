@@ -101,9 +101,7 @@ p_c6_user_x_offset = [0,0,0,0,0,0]
 
 # ===== TAUGHT JOINT POINTS =====
 # LM2WaitPick - usrfr_thanh / tool_thanh, taught from CobotStudio.
-CurPickTrueAxis = [-62.469,146.838,16.444,195.857,-198.055,-47.133]
 # LM2Pick - usrfr_thanh / tool_thanh, taught from CobotStudio.
-CurPick = [-62.471,144.983,23.216,190.939,-198.057,-47.133]
 # HomeLocation - copied from CobotStudio Position Variable
 LCLM1HomeLocation = [-45.000,56.711,106.885,194.140,-264.961,-45.000]
 
@@ -116,7 +114,7 @@ LCLM1P6Put1 = [-19.220,129.251,53.818,176.378,-244.126,-226.929]
 LCLM1P6Put1Safe = [-19.260,129.153,49.955,180.339,-244.165,-226.929]
 
 # Process 2 Case 1 - Load CNC1
-LCLM1DoorC1 = [-126.687,83.807,112.098,163.645,-261.426,-44.917]
+LCLM1DoorC135 = [-126.687,83.807,112.098,163.645,-261.426,-44.917]
 LCLM1DoorC2 = [82.806,67.797,128.293,165.476,-230.174,-49.001]
 # Only DI90 Home routes preserve current J6 when moving to a Door.
 # Normal Process entry and DI16 Process exit still use the fully taught Door joint point.
@@ -166,13 +164,8 @@ LCLM1UnloadC2 = [57.810,125.711,67.362,165.435,-255.918,-135.373]
 # !!! PLACEHOLDER: every value below is a COPY of CNC1 (odd side) or CNC2 (even side). !!!
 # !!! Re-teach / verify each point on the real machine before running at normal speed. !!!
 # Door points (robot posture in the aisle in front of each CNC pair) - PLACEHOLDER
-# DoorC3/DoorC5 copy DoorC1 (odd side), DoorC4/DoorC6 copy DoorC2 (even side).
-# copy of LCLM1DoorC1
-LCLM1DoorC3 = [-126.687,83.807,112.098,163.645,-261.426,-44.917]
-# copy of LCLM1DoorC2
+# [DOOR] LCLM1DoorC135 = one shared odd-side door point for CNC1/3/5. DoorC2/DoorC4/DoorC6 are separate even-side points.
 LCLM1DoorC4 = [61.771,71.981,126.453,162.026,-251.769,-46.291]
-# copy of LCLM1DoorC1
-LCLM1DoorC5 = [-126.687,83.807,112.098,163.645,-261.426,-44.917]
 # CNC6 door (independent from CNC2/CNC4)
 LCLM1DoorC6 = [60.643,74.190,123.531,160.430,-250.906,-45.996]
 
@@ -249,7 +242,7 @@ cnc_pos_pair = 0
 cnc_pos_mismatch = 0
 # [CNC36] Load the active CNC point set (p_odd_* / p_even_*) from cnc_pair.
 if(cnc_pair == 1):
-    p_odd_door = LCLM1DoorC1
+    p_odd_door = LCLM1DoorC135
     p_even_door = LCLM1DoorC2
     p_odd_user_x_offset = p_c1_user_x_offset
     p_odd_air_v1 = LCLM1AirV1C1
@@ -269,7 +262,7 @@ if(cnc_pair == 1):
     p_even_unload = LCLM1UnloadC2
 end
 if(cnc_pair == 2):
-    p_odd_door = LCLM1DoorC3
+    p_odd_door = LCLM1DoorC135
     p_even_door = LCLM1DoorC4
     p_odd_user_x_offset = p_c3_user_x_offset
     p_odd_air_v1 = LCLM1AirV1C3
@@ -289,7 +282,7 @@ if(cnc_pair == 2):
     p_even_unload = LCLM1UnloadC4
 end
 if(cnc_pair == 3):
-    p_odd_door = LCLM1DoorC5
+    p_odd_door = LCLM1DoorC135
     p_even_door = LCLM1DoorC6
     p_odd_user_x_offset = p_c5_user_x_offset
     p_odd_air_v1 = LCLM1AirV1C5
@@ -322,17 +315,11 @@ LCLM1P7Unload_Min = [153.978,78.810,116.159,100.473,-247.504,-232.420]
 LCLM1P7Unload_Max = [163.997,122.419,143.463,161.387,-237.485,-222.419]
 
 # Process 8 Case 1 - Change Tool - [CNC36] 2026-11-26: Load_daotool* taught with TCP Load_vuong (62.4 mm descent), unload_daotool re-taught
-CurLoadDaoToolWait = [-5.520,93.690,101.295,167.791,-139.795,-43.374]
-CurLoadDaoTool = [-5.530,94.518,104.188,164.071,-139.805,-43.373]
 LCLM1TrungGianUnload = [-13.614,106.581,53.951,195.463,-148.333,-48.906]
-CurUnLoadDaoToolWait = [-53.736,76.195,102.571,89.890,-89.088,-323.738]
-CurUnLoadDaoTool = [-53.745,76.470,109.712,82.474,-89.088,-323.748]
 # Joint envelopes for DI90 Home recognition along each tool-change segment.
 # Each envelope covers both endpoints plus the same +/-5 degree tolerance.
-CurLoadDaoTool_Min = [-10.530,88.690,96.295,159.071,-144.805,-48.374]
-CurLoadDaoTool_Max = [-0.520,99.518,109.188,172.791,-134.795,-38.373]
 # ===== [MODEL] MODEL POINT SETS (m1 = LM1&LC from program 1112, m2 = LM2 from LM2_Dedicated_program_for_LM2_YMG) =====
-# The shared names above (CurPick, LCLM1LoadC1, CurLoadC2, CurLoadDaoTool ...) are overwritten from these sets
+# The Cur* names (CurPick, CurLoadC2, CurLoadDaoTool ...) are assigned from these sets
 # by the AI18 block. Re-teach here, not in the shared names.
 LCLM1PickTrueAxis = [-62.469,146.838,16.444,195.857,-198.055,-47.133]
 LCLM1Pick = [-62.471,144.983,23.216,190.939,-198.057,-47.133]
@@ -349,10 +336,8 @@ LM2LoadC2 = [57.687,125.590,66.745,168.078,-256.011,46.417]
 LM2EndLoadC2 = [57.810,125.597,66.733,168.083,-255.888,46.418]
 p_m2_c2_user_x_offset = [0,0,0,0,0,0]
 p_m2_c4_user_x_offset = [0,0,0,0,0,0]
-CurUnLoadDaoTool_Min = [-58.745,71.195,97.571,77.474,-94.088,-328.748]
-CurUnLoadDaoTool_Max = [-48.736,81.470,114.712,94.890,-84.088,-318.738]
 # [DAOTOOL PAIR] P8 tool-change points per model (m1/m2) and per CNC pair (c12 = CNC1/2, c34 = CNC3/4, c56 = CNC5/6).
-# Selected by the model block + cnc_pair (see [DAOTOOL PAIR] select). Edit ONLY these names; CurLoadDaoTool*/CurUnLoadDaoTool* above are the active copies.
+# Selected by the model block + cnc_pair (see [DAOTOOL PAIR] select). Edit ONLY these names; CurLoadDaoTool*/CurUnLoadDaoTool* are assigned from them at run time (no literal declaration).
 # Initial values: every pair = the same model 1 / model 2 teach (taught at C3). Re-teach each pair, then recompute its segments (min/max of Wait and point -/+ 5 deg).
 LCLM1LoadDaoToolWaitC1 = [-5.446,92.737,102.035,166.178,-140.253,-44.772]
 LCLM1LoadDaoToolC1 = [-5.446,93.501,104.458,162.991,-140.253,-44.772]
@@ -406,36 +391,6 @@ LM2UnLoadDaoToolC5_Max = [-48.736,81.470,114.712,94.890,-84.088,-318.738]
 # Precomputed joint limits for Home route recognition.
 # These literal arrays avoid arithmetic assignments, which this controller rejects.
 # Each lower/upper pair is the taught joint point minus/plus 5 degrees.
-LCLM1EndLoadC1_Min = [-138.786,134.354,35.847,174.326,-274.598,37.507]
-LCLM1EndLoadC1_Max = [-128.786,144.354,45.847,184.326,-264.598,47.507]
-LCLM1LoadC1_Min = [-138.883,134.389,35.780,174.358,-274.696,37.507]
-LCLM1LoadC1_Max = [-128.883,144.389,45.780,184.358,-264.696,47.507]
-LCLM1WaitLoadC1_Min = [-143.295,136.520,31.717,176.290,-279.108,37.544]
-LCLM1WaitLoadC1_Max = [-133.295,146.520,41.717,186.290,-269.108,47.544]
-LCLM1UnloadC1_Min = [-139.034,135.537,34.031,174.726,-276.319,-141.022]
-LCLM1UnloadC1_Max = [-129.034,145.537,44.031,184.726,-266.319,-131.022]
-LCLM1UnloadWaitC1_Min = [-142.970,137.491,30.279,176.522,-280.254,-140.973]
-LCLM1UnloadWaitC1_Max = [-132.970,147.491,40.279,186.522,-270.254,-130.973]
-LCLM1EndLoadV2C2_Min = [52.088,121.289,60.170,164.400,-261.938,39.672]
-LCLM1EndLoadV2C2_Max = [62.088,131.289,70.170,174.400,-251.938,49.672]
-CurEndLoadC2_Min = [52.686,121.581,59.961,163.871,-261.012,41.418]
-CurEndLoadC2_Max = [62.686,131.581,69.961,173.871,-251.012,51.418]
-CurWaitLoadC2_Min = [48.302,121.607,59.930,163.871,-265.396,41.386]
-CurWaitLoadC2_Max = [58.302,131.607,69.930,173.871,-255.396,51.386]
-CurLoadC2_Min = [52.566,121.574,59.973,163.866,-261.132,41.417]
-CurLoadC2_Max = [62.566,131.574,69.973,173.866,-251.132,51.417]
-LCLM1UnloadC2_Min = [45.557,120.711,61.835,160.435,-268.168,-140.373]
-LCLM1UnloadC2_Max = [62.810,131.032,72.362,170.675,-250.918,-130.184]
-LCLM1UnloadWaitC2_Min = [45.557,120.711,61.835,160.435,-268.168,-140.373]
-LCLM1UnloadWaitC2_Max = [62.810,131.032,72.362,170.675,-250.918,-130.184]
-LCLM1AirC2_Min = [50.659,121.993,60.379,161.557,-263.042,-52.170]
-LCLM1AirC2_Max = [60.659,131.993,70.379,171.557,-253.042,-42.170]
-LCLM1DoorC1_Min = [-131.687,78.807,107.098,158.645,-266.426,-49.917]
-LCLM1DoorC1_Max = [-121.687,88.807,117.098,168.645,-256.426,-39.917]
-LCLM1DoorC2_Min = [77.806,62.797,123.293,160.476,-235.174,-54.001]
-LCLM1DoorC2_Max = [87.806,72.797,133.293,170.476,-225.174,-44.001]
-LCLM1HomeLocation_Min = [-48.100,51.711,101.885,189.140,-269.961,43.660]
-LCLM1HomeLocation_Max = [-38.100,61.711,111.885,199.140,-259.961,53.660]
 
 # Reset common and Process interlock outputs
 # DO16 idx15 = Robot Home status
@@ -838,7 +793,7 @@ while(1):
                 end
                 # [CNC36] Load the active CNC point set (p_odd_* / p_even_*) from cnc_pair.
                 if(cnc_pair == 1):
-                    p_odd_door = LCLM1DoorC1
+                    p_odd_door = LCLM1DoorC135
                     p_even_door = LCLM1DoorC2
                     p_odd_user_x_offset = p_c1_user_x_offset
                     p_odd_air_v1 = LCLM1AirV1C1
@@ -859,7 +814,7 @@ while(1):
                     log_message(1,"ACTIVE POINT SET CNC1 CNC2")
                 end
                 if(cnc_pair == 2):
-                    p_odd_door = LCLM1DoorC3
+                    p_odd_door = LCLM1DoorC135
                     p_even_door = LCLM1DoorC4
                     p_odd_user_x_offset = p_c3_user_x_offset
                     p_odd_air_v1 = LCLM1AirV1C3
@@ -880,7 +835,7 @@ while(1):
                     log_message(1,"ACTIVE POINT SET CNC3 CNC4")
                 end
                 if(cnc_pair == 3):
-                    p_odd_door = LCLM1DoorC5
+                    p_odd_door = LCLM1DoorC135
                     p_even_door = LCLM1DoorC6
                     p_odd_user_x_offset = p_c5_user_x_offset
                     p_odd_air_v1 = LCLM1AirV1C5
@@ -2022,7 +1977,7 @@ while(1):
                 if(door_select == 0):
                     # [CNC36] Load the active CNC point set (p_odd_* / p_even_*) from cnc_pair.
                     if(cnc_pair == 1):
-                        p_odd_door = LCLM1DoorC1
+                        p_odd_door = LCLM1DoorC135
                         p_even_door = LCLM1DoorC2
                         p_odd_user_x_offset = p_c1_user_x_offset
                         p_odd_air_v1 = LCLM1AirV1C1
@@ -2043,7 +1998,7 @@ while(1):
                         log_message(1,"ACTIVE POINT SET CNC1 CNC2")
                     end
                     if(cnc_pair == 2):
-                        p_odd_door = LCLM1DoorC3
+                        p_odd_door = LCLM1DoorC135
                         p_even_door = LCLM1DoorC4
                         p_odd_user_x_offset = p_c3_user_x_offset
                         p_odd_air_v1 = LCLM1AirV1C3
@@ -2064,7 +2019,7 @@ while(1):
                         log_message(1,"ACTIVE POINT SET CNC3 CNC4")
                     end
                     if(cnc_pair == 3):
-                        p_odd_door = LCLM1DoorC5
+                        p_odd_door = LCLM1DoorC135
                         p_even_door = LCLM1DoorC6
                         p_odd_user_x_offset = p_c5_user_x_offset
                         p_odd_air_v1 = LCLM1AirV1C5
@@ -2550,7 +2505,7 @@ while(1):
                             if(cnc_motion_case > 0):
                                 # [CNC36] Load the active CNC point set (p_odd_* / p_even_*) from cnc_pair.
                                 if(cnc_pair == 1):
-                                    p_odd_door = LCLM1DoorC1
+                                    p_odd_door = LCLM1DoorC135
                                     p_even_door = LCLM1DoorC2
                                     p_odd_user_x_offset = p_c1_user_x_offset
                                     p_odd_air_v1 = LCLM1AirV1C1
@@ -2571,7 +2526,7 @@ while(1):
                                     log_message(1,"ACTIVE POINT SET CNC1 CNC2")
                                 end
                                 if(cnc_pair == 2):
-                                    p_odd_door = LCLM1DoorC3
+                                    p_odd_door = LCLM1DoorC135
                                     p_even_door = LCLM1DoorC4
                                     p_odd_user_x_offset = p_c3_user_x_offset
                                     p_odd_air_v1 = LCLM1AirV1C3
@@ -2592,7 +2547,7 @@ while(1):
                                     log_message(1,"ACTIVE POINT SET CNC3 CNC4")
                                 end
                                 if(cnc_pair == 3):
-                                    p_odd_door = LCLM1DoorC5
+                                    p_odd_door = LCLM1DoorC135
                                     p_even_door = LCLM1DoorC6
                                     p_odd_user_x_offset = p_c5_user_x_offset
                                     p_odd_air_v1 = LCLM1AirV1C5

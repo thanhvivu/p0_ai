@@ -161,3 +161,9 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 
 ## 2026-12-18 teach C5/C6 + reset offset
 - Cập nhật `LCLM1WaitLoad/Load/EndLoad C5, C6`, `LCLM1UnloadWait/Unload C5, C6`, và daotool model 1 cặp C5 (`LCLM1LoadDaoToolWaitC5/LoadDaoToolC5/UnLoadDaoToolWaitC5/UnLoadDaoToolC5`, segment tính lại). Tất cả offset (`p_cN_user_x_offset`, `p_m1/p_m2_c2/c4_user_x_offset`) = 0. Chưa test thật. CNC6 model 2 vẫn bị chặn.
+
+## 2026-12-18 bỏ bớt biến điểm
+- Xóa 30 vùng `_Min/_Max` khai báo nhưng không dùng (CNC1/2, cửa, HomeLocation, EndLoadV2, các Cur*C2). Còn lại 26: daotool theo cặp x model và `LCLM1P7Unload_Min/_Max`.
+- Gộp cửa lẻ `LCLM1DoorC1/C3/C5` (giá trị giống hệt) thành 1 điểm `LCLM1DoorC135`; cửa chẵn C2/C4/C6 giữ riêng.
+- Xóa khai báo literal của `CurPick`, `CurPickTrueAxis`, `CurLoadDaoTool(Wait)`, `CurUnLoadDaoTool(Wait)` và `_Min/_Max` của chúng: luôn được gán trong khối chọn model/cặp trước khi dùng (đã kiểm từng chỗ dùng). GIỮ `CurWaitLoadC2/LoadC2/EndLoadC2`: được đọc lúc khởi động và ở bước vào Process trước khi khối model chạy.
+- Kiểm: if/end cân bằng (kiểm lại bằng cách tách dòng CRLF đúng; các lần kiểm cũ trong phiên dùng cách đọc sai nên chỉ có giá trị tham khảo), không có tên LCLM1/LM2/Cur nào dùng mà chưa gán. Chưa test thật.

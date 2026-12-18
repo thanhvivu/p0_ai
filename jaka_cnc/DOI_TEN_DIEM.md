@@ -167,3 +167,6 @@ Quy tắc: `<Model><Hành động><Điểm>C<n>`; Model = `LCLM1` / `LM2`; bản
 | `p_door_c2_max` | `LCLM1DoorC2_Max` |
 | `p_home_location_min` | `LCLM1HomeLocation_Min` |
 | `p_home_location_max` | `LCLM1HomeLocation_Max` |
+
+
+> 2026-12-18: đã xóa các biến `_Min/_Max` không dùng, các khai báo `Cur*` không có tác dụng; cửa lẻ gộp `LCLM1DoorC1/C3/C5` -> `LCLM1DoorC135`. Bảng trên là tên lúc đổi, một số dòng không còn trong chương trình.
