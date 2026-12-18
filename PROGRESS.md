@@ -167,3 +167,7 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Gộp cửa lẻ `LCLM1DoorC1/C3/C5` (giá trị giống hệt) thành 1 điểm `LCLM1DoorC135`; cửa chẵn C2/C4/C6 giữ riêng.
 - Xóa khai báo literal của `CurPick`, `CurPickTrueAxis`, `CurLoadDaoTool(Wait)`, `CurUnLoadDaoTool(Wait)` và `_Min/_Max` của chúng: luôn được gán trong khối chọn model/cặp trước khi dùng (đã kiểm từng chỗ dùng). GIỮ `CurWaitLoadC2/LoadC2/EndLoadC2`: được đọc lúc khởi động và ở bước vào Process trước khi khối model chạy.
 - Kiểm: if/end cân bằng (kiểm lại bằng cách tách dòng CRLF đúng; các lần kiểm cũ trong phiên dùng cách đọc sai nên chỉ có giá trị tham khảo), không có tên LCLM1/LM2/Cur nào dùng mà chưa gán. Chưa test thật.
+
+## 2026-12-18 bỏ kiểm tra "đã ở Home" trong DI90
+- Người dùng xác nhận robot tự nhận biết vị trí hiện tại đã đúng điểm Home chưa và tự xuất tín hiệu. Đã xóa trong chương trình: phép so sánh vị trí với `LCLM1HomeLocation` (match code 14) và nhánh xử lý "MATCH HOMELOCATION". Nếu robot đang ở Home, DI90 rơi vào nhánh "vị trí không rõ" -> `movj` về chính Home (không dịch chuyển) rồi bật DO16.
+- Giữ nguyên: nhận diện các điểm CNC/cửa/daotool/P7 và đường rút (cần để rút khỏi chuck), `home_already_home` (chỉ tránh movj Home lần 2 ở nhánh vị trí không rõ), ghi DO16 cuối DI90 (chưa rõ tín hiệu tự động của robot có phải DO16 không).

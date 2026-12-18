@@ -1051,12 +1051,6 @@ while(1):
                     home_best_joint_error = home_test_error
                     home_match_code = 13
                 end
-                home_test_tcp = kine_forward(LCLM1HomeLocation)
-                home_test_error = pose_dist(home_actual_tcp,home_test_tcp)
-                if(home_test_error < home_best_joint_error):
-                    home_best_joint_error = home_test_error
-                    home_match_code = 14
-                end
 
                 home_match_joint = LCLM1HomeLocation
                 if(home_match_code == 1):
@@ -1359,11 +1353,6 @@ while(1):
                     if(home_match_code == 13):
                         home_route_door_done = 1
                         log_message(1,"HOME ACTUAL POSITION MATCH DOORC2")
-                    end
-                    if(home_match_code == 14):
-                        home_route_door_done = 1
-                        home_already_home = 1
-                        log_message(1,"HOME ACTUAL POSITION MATCH HOMELOCATION")
                     end
                     if(home_match_code == 15):
                         log_message(1,"HOME ACTUAL POSITION MATCH LOADC2")
