@@ -150,3 +150,6 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 ## 2026-12-17 teach daotool model 1 theo từng cặp (Doc1)
 - c12 <- LCLM1LoadDaoToolWaitC1/LoadDaoToolC1 và `unload_daotool(_wait)` (không hậu tố, coi là CNC1-2); c34 <- ...C3; c56 <- C5LoadDaoTool(Wait)/C5UnLoadDaoTool(Wait). Segment tính lại theo quy tắc min/max(wait, điểm) -/+ 5 deg. `trunggianunload` trùng `p_trunggian_unload` hiện tại, không đổi.
 - Chỉ model 1; bộ `p_m2_*` giữ bản sao cũ. Chưa test thật.
+
+## 2026-12-18 CNC4 Load v3
+- `p_c4_load_wait/load/load_end` = LCLM1WaitLoadC4/LoadC4/EndLoadC4 v3 (EndLoad Y=508.800, Wait->Load 54.5 mm, Load->End 3.0 mm). Offset CNC4 = 0. Chưa test thật. Đang chờ người dùng chốt quy tắc đổi tên điểm theo dạng LCLM1...C<n>.
