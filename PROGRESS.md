@@ -177,3 +177,9 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - 2026-12-18: teach lại `LCLM1LoadC6`, `LCLM1EndLoadC6` (từ ảnh); `LCLM1WaitLoadC6` giữ nguyên (ảnh trùng giá trị cũ). Load->End Y 3.8 mm. Offset CNC6 = 0. Chưa test thật.
 
 - 2026-12-18: teach lại `LCLM1WaitLoadC6` = [44.460,126.671,63.078,173.038,-271.439,45.159] (Cartesian cùng hướng với Load: Rx 93.856, Ry -45.070, Rz -91.951; Wait->Load Y 64.2 mm). Chưa test thật.
+
+## 2026-12-18 đổi đường đi Process 7 (thả hàng)
+- Điểm mới (từ ảnh): `LCLM1P7PlaceWait` = [-3.340,127.925,51.937,180.763,-249.089,134.417], `LCLM1P7Place` = [-3.337,133.602,70.700,156.323,-249.085,134.417] (Wait->Place thẳng xuống Z 617.2 -> 436.5, 180.7 mm, cùng hướng). Thay `LCLM1P7UnloadWait/Unload` (đã xóa) và `LCLM1P7Place_Min/_Max` (=min/max -/+ 5 deg).
+- Case 52 (P7): `MoveJ DoorC2` (blend 100) -> `MoveJ HomeLocation` (tol 0, dừng hẳn) -> `MoveJ PlaceWait` -> `MoveL Place` (30 mm/s) -> xử lý DO65/DI65 như cũ -> rút ngược: `MoveL PlaceWait` -> `MoveJ HomeLocation` -> `MoveJ DoorC2` (tol 0).
+- DI90 khi dừng giữa Place và PlaceWait (match code 19): `MoveL` lên PlaceWait rồi `MoveJ` Home (không qua DoorC2 nữa).
+- Lưu ý: robot dừng hẳn tại Home 2 lần mỗi chu kỳ P7 nên robot tự xuất DO16 mỗi lần; vòng chờ DI65 vẫn không có giới hạn thời gian. Chưa test thật.

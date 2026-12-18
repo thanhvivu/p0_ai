@@ -307,12 +307,12 @@ end
 LCLM1CleanPositionWait = [93.491,37.630,-55.238,18.328,-133.815,135.255]
 LCLM1CleanPosition = [93.726,34.536,-64.383,29.319,-133.809,135.219]
 
-# Process 7 Case 1 - Put Down Inspection Unit
-LCLM1P7UnloadWait = [158.978,83.810,121.159,156.387,-242.504,-227.420]
-LCLM1P7Unload = [158.997,117.419,138.463,105.473,-242.485,-227.419]
-# Joint envelope between Process7Unload and Process7UnloadWait, including +/-5 degrees.
-LCLM1P7Unload_Min = [153.978,78.810,116.159,100.473,-247.504,-232.420]
-LCLM1P7Unload_Max = [163.997,122.419,143.463,161.387,-237.485,-222.419]
+# Process 7 Case 1 - Put Down Inspection Unit: Door -> Home -> MoveJ PlaceWait -> MoveL Place, then back the same way.
+LCLM1P7PlaceWait = [-3.340,127.925,51.937,180.763,-249.089,134.417]
+LCLM1P7Place = [-3.337,133.602,70.700,156.323,-249.085,134.417]
+# Joint envelope between Place and PlaceWait, including +/-5 degrees (DI90 Home recognition).
+LCLM1P7Place_Min = [-8.340,122.925,46.937,151.323,-254.089,129.417]
+LCLM1P7Place_Max = [1.663,138.602,75.700,185.763,-244.085,139.417]
 
 # Process 8 Case 1 - Change Tool - [CNC36] 2026-11-26: Load_daotool* taught with TCP Load_vuong (62.4 mm descent), unload_daotool re-taught
 LCLM1TrungGianUnload = [-13.614,106.581,53.951,195.463,-148.333,-48.906]
@@ -1235,45 +1235,45 @@ while(1):
                     home_match_valid = 1
                 end
 
-                # Recognize any stopped position between Process7Unload and its Wait point.
-                home_process7_unload_segment = 1
-                if(home_actual_joint[0] < LCLM1P7Unload_Min[0]):
-                    home_process7_unload_segment = 0
+                # Recognize any stopped position between Process7 Place and its PlaceWait point.
+                home_process7_place_segment = 1
+                if(home_actual_joint[0] < LCLM1P7Place_Min[0]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[0] > LCLM1P7Unload_Max[0]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[0] > LCLM1P7Place_Max[0]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[1] < LCLM1P7Unload_Min[1]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[1] < LCLM1P7Place_Min[1]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[1] > LCLM1P7Unload_Max[1]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[1] > LCLM1P7Place_Max[1]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[2] < LCLM1P7Unload_Min[2]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[2] < LCLM1P7Place_Min[2]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[2] > LCLM1P7Unload_Max[2]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[2] > LCLM1P7Place_Max[2]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[3] < LCLM1P7Unload_Min[3]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[3] < LCLM1P7Place_Min[3]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[3] > LCLM1P7Unload_Max[3]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[3] > LCLM1P7Place_Max[3]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[4] < LCLM1P7Unload_Min[4]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[4] < LCLM1P7Place_Min[4]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[4] > LCLM1P7Unload_Max[4]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[4] > LCLM1P7Place_Max[4]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[5] < LCLM1P7Unload_Min[5]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[5] < LCLM1P7Place_Min[5]):
+                    home_process7_place_segment = 0
                 end
-                if(home_actual_joint[5] > LCLM1P7Unload_Max[5]):
-                    home_process7_unload_segment = 0
+                if(home_actual_joint[5] > LCLM1P7Place_Max[5]):
+                    home_process7_place_segment = 0
                 end
-                if(home_process7_unload_segment == 1):
+                if(home_process7_place_segment == 1):
                     home_match_code = 19
                     home_match_valid = 1
                 end
@@ -1352,7 +1352,7 @@ while(1):
                         log_message(1,"HOME ACTUAL POSITION IN UNLOAD_DAOTOOL SEGMENT")
                     end
                     if(home_match_code == 19):
-                        log_message(1,"HOME ACTUAL POSITION IN PROCESS7UNLOAD SEGMENT")
+                        log_message(1,"HOME ACTUAL POSITION IN PROCESS7PLACE SEGMENT")
                     end
                 else:
                     home_match_code = 0
@@ -1649,14 +1649,15 @@ while(1):
                     log_message(1,"HOME ROUTE UNLOAD_DAOTOOL_WAIT COMPLETE")
                 end
                 if(home_match_code == 19):
-                    log_message(1,"HOME ROUTE PROCESS7UNLOAD SEGMENT TO PROCESS7UNLOADWAIT")
-                    movj(LCLM1P7UnloadWait,0,speed_movej_fast,720,0)
-                    # [FIX1] Leave P7 the same way Process 7 does: P7Wait -> DoorC2 -> Home.
-                    log_message(1,"HOME ROUTE PROCESS7UNLOADWAIT TO DOORC2 START")
-                    movj(LCLM1DoorC2,0,speed_movej_fast,720,0)
-                    log_message(1,"HOME ROUTE DOORC2 COMPLETE")
+                    log_message(1,"HOME ROUTE PROCESS7PLACE SEGMENT MOVEL TO PLACEWAIT START")
+                    # Leave P7 the same way Process 7 does: straight up to PlaceWait, then MoveJ Home.
+                    home_p7_wait_pose = kine_forward(LCLM1P7PlaceWait)
+                    movl(home_p7_wait_pose,0,speed_movel_fast,3500,0)
+                    log_message(1,"HOME ROUTE PROCESS7 PLACEWAIT COMPLETE")
+                    movj(LCLM1HomeLocation,0,speed_movej_fast,720,0)
+                    home_already_home = 1
                     home_route_door_done = 1
-                    log_message(1,"HOME ROUTE PROCESS7UNLOADWAIT COMPLETE")
+                    log_message(1,"HOME ROUTE PROCESS7 HOMELOCATION COMPLETE")
                 end
                 # AI16 is lower priority than all recognized points and danger regions.
                 # It is used only when no route above has already reached a safe point/door.
@@ -3232,14 +3233,17 @@ while(1):
                                     log_message(1,"P7C1 MOVEJ DOORC2 START")
                                     movj(LCLM1DoorC2,0,speed_movej_fast,720,100)
                                     log_message(1,"P7C1 DOORC2 COMPLETE")
-                                    log_message(1,"P7C1 MOVEJ PROOCESS7UNLOADWAIT START")
-                                    # Pass through the wait point toward the exact unload point.
-                                    movj(LCLM1P7UnloadWait,0,speed_movej_fast,720,10)
-                                    log_message(1,"P7C1 PROOCESS7UNLOADWAIT COMPLETE")
+                                    log_message(1,"P7C1 MOVEJ HOMELOCATION START")
+                                    movj(LCLM1HomeLocation,0,speed_movej_fast,720,0)
+                                    log_message(1,"P7C1 HOMELOCATION COMPLETE")
+                                    log_message(1,"P7C1 MOVEJ PLACEWAIT START")
+                                    movj(LCLM1P7PlaceWait,0,speed_movej_fast,720,0)
+                                    log_message(1,"P7C1 PLACEWAIT COMPLETE")
 
-                                    log_message(1,"P7C1 MOVEJ PROOCESS7UNLOAD START")
-                                    movj(LCLM1P7Unload,0,speed_movej,200,0)
-                                    log_message(1,"P7C1 PROOCESS7UNLOAD COMPLETE")
+                                    log_message(1,"P7C1 MOVEL PLACE START")
+                                    p7_place_pose = kine_forward(LCLM1P7Place)
+                                    movl(p7_place_pose,0,speed_movel,200,0)
+                                    log_message(1,"P7C1 PLACE COMPLETE")
 
                                     set_digital_output(4,71,0,1)
                                     log_message(1,"P7C1 DO72 DI72 SKIPPED")
@@ -3254,9 +3258,13 @@ while(1):
 
                                     if(case_motion_ok == 1):
                                         log_message(1,"P7C1 DI65 ON DO65 OFF UNCLAMP COMPLETE")
-                                        log_message(1,"P7C1 RETURN PROOCESS7UNLOADWAIT START")
-                                        movj(LCLM1P7UnloadWait,0,speed_movej_fast,720,0)
-                                        log_message(1,"P7C1 RETURN PROOCESS7UNLOADWAIT COMPLETE")
+                                        log_message(1,"P7C1 MOVEL RETURN PLACEWAIT START")
+                                        p7_place_wait_pose = kine_forward(LCLM1P7PlaceWait)
+                                        movl(p7_place_wait_pose,0,speed_movel_fast,3500,0)
+                                        log_message(1,"P7C1 RETURN PLACEWAIT COMPLETE")
+                                        log_message(1,"P7C1 RETURN MOVEJ HOMELOCATION START")
+                                        movj(LCLM1HomeLocation,0,speed_movej_fast,720,0)
+                                        log_message(1,"P7C1 RETURN HOMELOCATION COMPLETE")
                                         log_message(1,"P7C1 MOVEJ DOORC2 START")
                                         movj(LCLM1DoorC2,0,speed_movej_fast,720,0)
                                         log_message(1,"P7C1 DOORC2 COMPLETE")
