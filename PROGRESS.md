@@ -173,3 +173,5 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Giữ nguyên: nhận diện các điểm CNC/cửa/daotool/P7 và đường rút (cần để rút khỏi chuck), `home_already_home` (chỉ tránh movj Home lần 2 ở nhánh vị trí không rõ), ghi DO16 cuối DI90 (chưa rõ tín hiệu tự động của robot có phải DO16 không).
 
 - 2026-12-18: người dùng xác nhận khi robot đứng đúng điểm Home thì robot tự trả DO16. Đã xóa mọi lệnh ghi DO16 (idx 15) trong script: reset đầu chương trình, reset ở DI90, bật khi về Home (DI90 và thoát Process), tắt khi rời Home / bắt đầu Process. Không còn `set_digital_output(4,15,...)`. Chưa test thật: cần xem PLC vẫn nhận DO16 đúng lúc (đặc biệt sau DI16 thoát P2/3/4 và sau DI90).
+
+- 2026-12-18: teach lại `LCLM1LoadC6`, `LCLM1EndLoadC6` (từ ảnh); `LCLM1WaitLoadC6` giữ nguyên (ảnh trùng giá trị cũ). Load->End Y 3.8 mm. Offset CNC6 = 0. Chưa test thật.
