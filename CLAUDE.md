@@ -28,7 +28,7 @@ bộ điều khiển này — nếu hai nguồn mâu thuẫn, báo người dùn
 - `jaka_cnc/zone/`: zone_monitor (Sub-thread ghi DO56–58) – **NGỪNG dùng**, xem mục IO.
 
 ## IO (Modbus type 4, chỉ số = số DO/DI/AI − 1)
-- DI16 thoát Process, DI17 trả Case, DI90 Home, DI18..27 chọn P1..P10. DO16 Robot Home.
+- DI16 thoát Process, DI17 trả Case, DI90 Home, DI18..27 chọn P1..P10. DO16 Robot Home = robot TỰ xuất khi đứng đúng điểm Home; script KHÔNG ghi DO16 (idx 15).
 - AI3 mức tốc độ, AI16 số CNC 1..6 (dự phòng chọn cửa khi Home), AI18 model.
 - **DO56 = WorldZone CNC 1/3/5, DO57 = WorldZone CNC 2/4/6, DO58 = WorldZone Clean (phía Pick):**
   do **bộ điều khiển JAKA tự bật** theo vùng vẽ trong cấu hình (safety zone), báo PLC robot đang ở vùng nguy hiểm.

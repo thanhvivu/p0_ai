@@ -17,7 +17,7 @@
 # DI17 idx16 = Complete Return / leave current Case
 # DI90 idx89 = Home Process Request / MoveHomePosition
 # AI16 idx15 = CNC number used as the fallback Home door selector
-# DO16 idx15 = Robot Home
+# DO16 idx15 = Robot Home: set by the robot itself when it stands exactly on HomeLocation. The script must NOT write DO16.
 # AI18 idx17 = Model from PLC D5018: 1 = LM1&LC (1 square + 1 round head), 2 = LM2 (2 round heads)
 # DO17 idx16 = Process Exit Complete
 #
@@ -393,8 +393,6 @@ LM2UnLoadDaoToolC5_Max = [-48.736,81.470,114.712,94.890,-84.088,-318.738]
 # Each lower/upper pair is the taught joint point minus/plus 5 degrees.
 
 # Reset common and Process interlock outputs
-# DO16 idx15 = Robot Home status
-set_digital_output(4,15,0,1)
 set_digital_output(4,16,0,1)
 # AO2 idx1 = current Process number, 0 means no numbered Process
 set_analog_output(4,1,0,1)
@@ -583,7 +581,7 @@ while(1):
                 end
                 if(exit_at_home == 1):
                     movj(LCLM1HomeLocation,0,speed_movej_fast,720,0)
-                    log_message(1,"DI16 HOMELOCATION COMPLETE DO16 ON")
+                    log_message(1,"DI16 HOMELOCATION COMPLETE")
                 else:
                     log_message(1,"P2 P3 P4 EXIT COMPLETE AT SELECTED DOOR NO HOME MOVE")
                 end
@@ -628,15 +626,6 @@ while(1):
             case_completed = 0
             exit_latched = 1
             set_analog_output(4,1,0,1)
-            if(exit_home_allowed == 1):
-                if(exit_at_home == 1):
-                    set_digital_output(4,15,1,1)
-                else:
-                    set_digital_output(4,15,0,1)
-                end
-            else:
-                set_digital_output(4,15,0,1)
-            end
             set_digital_output(4,16,1,1)
             log_message(2,"DI16 ON EXIT CURRENT PROCESS")
             log_message(1,"AO2 0 NO ACTIVE PROCESS")
@@ -685,7 +674,6 @@ while(1):
                 set_digital_output(4,74,0,1)
                 set_digital_output(4,77,0,1)
                 set_digital_output(4,79,0,1)
-                set_digital_output(4,15,0,1)
                 active_case = 0
                 last_completed_case = 0
                 case_completed = 0
@@ -1753,8 +1741,6 @@ while(1):
                     at_unload_m2 = 0
                     at_air_c2 = 0
                     home_route_hint = 0
-                    set_digital_output(4,15,1,1)
-                    log_message(1,"DO16 ON ROBOT AT HOME WAIT DI90 OFF")
                 end
             end
         else:
@@ -1887,8 +1873,6 @@ while(1):
             end
 
             if(active_process > 0):
-                set_digital_output(4,15,0,1)
-                log_message(1,"DO16 OFF ROBOT LEAVING HOME")
                 if(active_process == 1):
                     set_analog_output(4,1,1,1)
                     set_digital_output(4,17,1,1)
