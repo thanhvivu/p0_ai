@@ -3230,12 +3230,7 @@ while(1):
                             if(active_process == 7):
                                 if(active_case == 52):
                                     log_message(1,"CURRENT P7 CASE1 PUT INSPECTION RUN")
-                                    log_message(1,"P7C1 MOVEJ DOORC2 START")
-                                    movj(LCLM1DoorC2,0,speed_movej_fast,720,100)
-                                    log_message(1,"P7C1 DOORC2 COMPLETE")
-                                    log_message(1,"P7C1 MOVEJ HOMELOCATION START")
-                                    movj(LCLM1HomeLocation,0,speed_movej_fast,720,0)
-                                    log_message(1,"P7C1 HOMELOCATION COMPLETE")
+                                    # The previous Process ends at HomeLocation: go straight to PlaceWait, no Door.
                                     log_message(1,"P7C1 MOVEJ PLACEWAIT START")
                                     movj(LCLM1P7PlaceWait,0,speed_movej_fast,720,0)
                                     log_message(1,"P7C1 PLACEWAIT COMPLETE")
@@ -3265,9 +3260,6 @@ while(1):
                                         log_message(1,"P7C1 RETURN MOVEJ HOMELOCATION START")
                                         movj(LCLM1HomeLocation,0,speed_movej_fast,720,0)
                                         log_message(1,"P7C1 RETURN HOMELOCATION COMPLETE")
-                                        log_message(1,"P7C1 MOVEJ DOORC2 START")
-                                        movj(LCLM1DoorC2,0,speed_movej_fast,720,0)
-                                        log_message(1,"P7C1 DOORC2 COMPLETE")
                                     else:
                                         set_digital_output(4,64,0,1)
                                         set_digital_output(4,71,0,1)

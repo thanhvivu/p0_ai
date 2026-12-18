@@ -183,3 +183,5 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Case 52 (P7): `MoveJ DoorC2` (blend 100) -> `MoveJ HomeLocation` (tol 0, dừng hẳn) -> `MoveJ PlaceWait` -> `MoveL Place` (30 mm/s) -> xử lý DO65/DI65 như cũ -> rút ngược: `MoveL PlaceWait` -> `MoveJ HomeLocation` -> `MoveJ DoorC2` (tol 0).
 - DI90 khi dừng giữa Place và PlaceWait (match code 19): `MoveL` lên PlaceWait rồi `MoveJ` Home (không qua DoorC2 nữa).
 - Lưu ý: robot dừng hẳn tại Home 2 lần mỗi chu kỳ P7 nên robot tự xuất DO16 mỗi lần; vòng chờ DI65 vẫn không có giới hạn thời gian. Chưa test thật.
+
+- 2026-12-18 (sửa lại P7 theo người dùng): KHÔNG qua Door nữa. Case 52: từ Home (Process trước kết thúc ở Home) `MoveJ` thẳng `LCLM1P7PlaceWait` -> `MoveL` `LCLM1P7Place` -> thả hàng -> `MoveL` lên PlaceWait -> `MoveJ` `LCLM1HomeLocation` (kết thúc tại Home). Đoạn Home route DI90 (giữa Place và PlaceWait) giữ nguyên: lên PlaceWait rồi Home. Robot chỉ dừng Home 1 lần/chu kỳ P7 (lúc về). Chưa test thật.
