@@ -185,3 +185,5 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - Lưu ý: robot dừng hẳn tại Home 2 lần mỗi chu kỳ P7 nên robot tự xuất DO16 mỗi lần; vòng chờ DI65 vẫn không có giới hạn thời gian. Chưa test thật.
 
 - 2026-12-18 (sửa lại P7 theo người dùng): KHÔNG qua Door nữa. Case 52: từ Home (Process trước kết thúc ở Home) `MoveJ` thẳng `LCLM1P7PlaceWait` -> `MoveL` `LCLM1P7Place` -> thả hàng -> `MoveL` lên PlaceWait -> `MoveJ` `LCLM1HomeLocation` (kết thúc tại Home). Đoạn Home route DI90 (giữa Place và PlaceWait) giữ nguyên: lên PlaceWait rồi Home. Robot chỉ dừng Home 1 lần/chu kỳ P7 (lúc về). Chưa test thật.
+
+- 2026-12-24: thêm sub-agent `.claude/agents/so-sanh-code.md` (model Haiku, chỉ đọc) để so sánh hai bản chương trình JAKA và báo cáo độ lệch theo tên điểm.
