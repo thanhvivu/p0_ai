@@ -512,9 +512,6 @@ while(1):
                 jkt_chk = jkt_res[7]
             end
             jkt_chk = jkt_res[31]
-            while(jkt_ok == 0):
-                sleep(1)
-            end
             if(jkt_group == 1):
                 AirC2 = jkt_res[1:7:1]
                 AirC4 = jkt_res[7:13:1]
