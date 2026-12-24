@@ -22,6 +22,7 @@ bộ điều khiển này — nếu hai nguồn mâu thuẫn, báo người dùn
   theo usrfr_thanh, dời chung cả bộ Wait/Load/EndLoad; code tự đổi sang Base.
   **Tên điểm (đổi 2026-12-18)**: `<Model><Hành động><Điểm>C<n>` — Model = `LCLM1`/`LM2`, ví dụ `LCLM1WaitLoadC4`, `LCLM1UnloadC3`, `LM2LoadC2`, `LCLM1LoadDaoToolWaitC1`; bản đang chạy (chương trình tự nạp theo AI18/cặp máy) = tiền tố `Cur` (CurPick, CurLoadC2, CurLoadDaoTool...) — KHÔNG teach/sửa điểm `Cur`; vùng nhận diện Home = hậu tố `_Min`/`_Max`. Bảng đối chiếu tên cũ → mới: `jaka_cnc/DOI_TEN_DIEM.md`.
   Điểm daotool P8 theo model và cặp máy: `<LCLM1|LM2>{Load,UnLoad}DaoTool[Wait]C{1,3,5}` (C1 = cặp CNC1-2, C3 = CNC3-4, C5 = CNC5-6; chọn theo `cnc_pair` của P2/3/4 gần nhất).
+- `jaka_cnc/jamaguchi_cnc36_jk.txt` + `jaka_cnc/jk_teach/`: bản THỬ nạp điểm từ AddOn JK_Teach theo AI18 (1 LCLM1, 2 LM2, 3 THANH), tên điểm không tiền tố; chưa thay bản chính. Xem `jk_teach/README.md`.
 - `jaka_cnc/ref/`: 2 chương trình gốc của người dùng (LCLM1 1112, LM2) để đối chiếu, không sửa.
 - `jaka_cnc/tools/build_cnc36.py`, `tools/merge_models.py`: NGỪNG dùng, chỉ để tham khảo (chạy lại sẽ ghi đè).
 - `jaka_cnc/drop/tao_drop.py` → chương trình thả hàng (sinh lại từ cnc36 khi cần).
