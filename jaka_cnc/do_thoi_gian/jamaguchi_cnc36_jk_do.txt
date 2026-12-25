@@ -2536,7 +2536,7 @@ while(1):
                                 last_door_select = 2
                             end
                         end
-                        sleep(0.1)
+                        sleep(0.01)
                     end
                     if(door_select == 1):
                         log_message(1,"DI83 ON ENTRY MOVEJ DOORC1")
@@ -3238,7 +3238,7 @@ while(1):
                                 log_message(1,"P1C1 DO60 ON WAIT DI60 ON")
                                 di60 = get_digital_input(4,59)
                                 while(di60 == 0):
-                                    sleep(0.1)
+                                    sleep(0.01)
                                     di60 = get_digital_input(4,59)
                                 end
                                 tm_now = get_system_clock()
@@ -3490,7 +3490,7 @@ while(1):
                                             log_message(1,"P2C2 DO64 ON WAIT DI64 ON CLAMP UNLOAD")
                                             di64 = get_digital_input(4,63)
                                             while(di64 == 0):
-                                                sleep(0.1)
+                                                sleep(0.01)
                                                 di64 = get_digital_input(4,63)
                                             end
                                             tm_now = get_system_clock()
@@ -3600,7 +3600,7 @@ while(1):
                                                 log_message(1,"P2C3 AT LOADC2 DO61 ON WAIT DI61 ON RELEASE CLAMP")
                                                 di61 = get_digital_input(4,60)
                                                 while(di61 == 0):
-                                                    sleep(0.1)
+                                                    sleep(0.01)
                                                     di61 = get_digital_input(4,60)
                                                 end
                                                 tm_now = get_system_clock()
@@ -3629,7 +3629,7 @@ while(1):
                                                 log_message(1,"P2C3 AT ENDLOADM2V1 DO78 ON WAIT DI78 ON")
                                                 di78 = get_digital_input(4,77)
                                                 while(di78 == 0):
-                                                    sleep(0.1)
+                                                    sleep(0.01)
                                                     di78 = get_digital_input(4,77)
                                                 end
                                                 tm_now = get_system_clock()
@@ -3743,7 +3743,7 @@ while(1):
                                                 log_message(1,"P2C4 DO64 ON WAIT DI64 ON CLAMP UNLOAD")
                                                 di64 = get_digital_input(4,63)
                                                 while(di64 == 0):
-                                                    sleep(0.1)
+                                                    sleep(0.01)
                                                     di64 = get_digital_input(4,63)
                                                 end
                                                 tm_now = get_system_clock()
@@ -3810,7 +3810,7 @@ while(1):
                                     log_message(1,"P5C1 DO65 ON WAIT DI65 ON UNCLAMP TOOL UNLOAD")
                                     di65 = get_digital_input(4,64)
                                     while(di65 == 0):
-                                        sleep(0.1)
+                                        sleep(0.01)
                                         di65 = get_digital_input(4,64)
                                     end
                                     tm_now = get_system_clock()
@@ -3826,7 +3826,7 @@ while(1):
                                         log_message(1,"P5C1 DO68 ON WAIT DI68 ON CLAMP CLEAN UNIT")
                                         di68 = get_digital_input(4,67)
                                         while(di68 == 0):
-                                            sleep(0.1)
+                                            sleep(0.01)
                                             di68 = get_digital_input(4,67)
                                         end
                                         tm_now = get_system_clock()
@@ -3885,7 +3885,7 @@ while(1):
                                         log_message(1,"P5C2 DO64 ON WAIT DI64 ON CLAMP TOOL UNLOAD")
                                         di64 = get_digital_input(4,63)
                                         while(di64 == 0):
-                                            sleep(0.1)
+                                            sleep(0.01)
                                             di64 = get_digital_input(4,63)
                                         end
                                         tm_now = get_system_clock()
@@ -3901,7 +3901,7 @@ while(1):
                                             log_message(1,"P5C2 DO69 ON WAIT DI69 ON UNCLAMP CLEAN UNIT")
                                             di69 = get_digital_input(4,68)
                                             while(di69 == 0):
-                                                sleep(0.1)
+                                                sleep(0.01)
                                                 di69 = get_digital_input(4,68)
                                             end
                                             tm_now = get_system_clock()
@@ -3956,7 +3956,7 @@ while(1):
                                     log_message(1,"P6C1 DO70 ON WAIT DI70 ON CLAMP BAVIA UNIT")
                                     di70 = get_digital_input(4,69)
                                     while(di70 == 0):
-                                        sleep(0.05)
+                                        sleep(0.01)
                                         di70 = get_digital_input(4,69)
                                     end
                                     tm_now = get_system_clock()
@@ -3972,7 +3972,7 @@ while(1):
                                         log_message(1,"P6C1 DO65 ON WAIT DI65 ON UNCLAMP TOOL UNLOAD")
                                         di65 = get_digital_input(4,64)
                                         while(di65 == 0):
-                                            sleep(0.05)
+                                            sleep(0.01)
                                             di65 = get_digital_input(4,64)
                                         end
                                         tm_now = get_system_clock()
@@ -4021,7 +4021,7 @@ while(1):
                                         log_message(1,"P6C2 DO64 ON WAIT DI64 ON CLAMP TOOL UNLOAD")
                                         di64 = get_digital_input(4,63)
                                         while(di64 == 0):
-                                            sleep(0.05)
+                                            sleep(0.01)
                                             di64 = get_digital_input(4,63)
                                         end
                                         tm_now = get_system_clock()
@@ -4036,7 +4036,7 @@ while(1):
                                             log_message(1,"P6C2 DO71 ON WAIT DI71 ON UNCLAMP BAVIA UNIT")
                                             di71 = get_digital_input(4,70)
                                             while(di71 == 0):
-                                                sleep(0.05)
+                                                sleep(0.01)
                                                 di71 = get_digital_input(4,70)
                                             end
                                             tm_now = get_system_clock()
@@ -4194,7 +4194,7 @@ while(1):
                                     log_message(1,"P7C1 DO65 ON WAIT DI65 ON UNCLAMP TOOL UNLOAD")
                                     di65 = get_digital_input(4,64)
                                     while(di65 == 0):
-                                        sleep(0.1)
+                                        sleep(0.01)
                                         di65 = get_digital_input(4,64)
                                     end
                                     tm_now = get_system_clock()
@@ -4249,7 +4249,7 @@ while(1):
                                     log_message(1,"P8C1 DO66 ON WAIT DI66 ON CLAMP CHANGE TOOL")
                                     di66 = get_digital_input(4,65)
                                     while(di66 == 0):
-                                        sleep(0.1)
+                                        sleep(0.01)
                                         di66 = get_digital_input(4,65)
                                     end
                                     tm_now = get_system_clock()
@@ -4265,7 +4265,7 @@ while(1):
                                         log_message(1,"P8C1 DO65 ON WAIT DI65 ON UNCLAMP TOOL UNLOAD")
                                         di65 = get_digital_input(4,64)
                                         while(di65 == 0):
-                                            sleep(0.1)
+                                            sleep(0.01)
                                             di65 = get_digital_input(4,64)
                                         end
                                         tm_now = get_system_clock()
@@ -4304,7 +4304,7 @@ while(1):
                                         log_message(1,"P8C1 DO60 ON WAIT DI60 ON CLAMP TOOL LOAD")
                                         di60 = get_digital_input(4,59)
                                         while(di60 == 0):
-                                            sleep(0.1)
+                                            sleep(0.01)
                                             di60 = get_digital_input(4,59)
                                         end
                                         tm_now = get_system_clock()
@@ -4321,7 +4321,7 @@ while(1):
                                         log_message(1,"P8C1 DO67 ON WAIT DI67 ON UNCLAMP CHANGE TOOL")
                                         di67 = get_digital_input(4,66)
                                         while(di67 == 0):
-                                            sleep(0.1)
+                                            sleep(0.01)
                                             di67 = get_digital_input(4,66)
                                         end
                                         tm_now = get_system_clock()
@@ -4551,10 +4551,10 @@ while(1):
         end
     end
 
-    # Skip the idle sleep when the scan state changed: next scan runs at once
+    # Short poll sleep 0.01 (about 50 ms real) so DI changes are seen quickly; skip it when the scan state changed
     scan_sig = ((active_process * 1000) + (active_case * 10) + case_completed)
     if(scan_sig == scan_sig_prev):
-        sleep(0.1)
+        sleep(0.01)
     end
     scan_sig_prev = scan_sig
 end
