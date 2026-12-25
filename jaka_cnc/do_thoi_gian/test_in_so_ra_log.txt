@@ -1,4 +1,4 @@
-# TEST 0 - khong chuyen dong. Muc dich: tim cach in so ms ra log va do chi phi lenh
+# TEST 0 - khong chuyen dong. Cu phap V1.1 App 1.7.2. Muc dich: tim cach in so ms ra log
 log_message(1,"TD0 START")
 t0 = get_system_clock()
 sleep(0.1)
@@ -7,6 +7,11 @@ dt = (t1 - t0)
 log_message(1,"TD0 A LOG SO TRUC TIEP")
 log_message(1,dt)
 log_message(1,"TD0 A OK")
+fmt = "TD0 C DT %f"
+buf = ""
+n = sprintf(buf,fmt,dt)
+log_message(1,buf)
+log_message(1,"TD0 C OK")
 s = string_concat("TD0 B DT ",dt)
 log_message(1,s)
 log_message(1,"TD0 B OK")

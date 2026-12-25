@@ -1,13 +1,15 @@
 # Đo thời gian các khâu (kế hoạch)
+Cú pháp theo manual V1.1 (App 1.7.2), không dùng V3.3.
 
 Mục tiêu: biết thời gian thật của từng khâu để chọn phương án rút ngắn chu kỳ. Chưa sửa chương trình chính.
 
 ## Bước 0 – chọn cách in số ra log (không chuyển động, 1 phút)
 Dán `test_in_so_ra_log.txt` vào chương trình `test` trên robot, chạy, chụp System Log.
 - Khối A: `log_message(1,dt)` in số trực tiếp. Mong đợi: dt khoảng 150-170 ms.
+- Khối C: `sprintf` dạng V1.1 (tham số ra: `n = sprintf(buf,fmt,dt)`, fmt khai báo trước).
 - Khối B: `string_concat` (editor từng gạch đỏ; chỉ để xác nhận).
 - Chương trình dừng ở dòng nào thì cách đó không dùng được. Báo lại kết quả.
-- Nếu cả A và B đều lỗi: phương án dự phòng là ghi mốc vào mảng rồi in từng phần tử, hoặc quy đổi ra nhóm literal. Mình sẽ làm sau khi biết kết quả.
+- Nếu A, B, C đều lỗi: phương án dự phòng là ghi mốc vào mảng rồi in từng phần tử, hoặc quy đổi ra nhóm literal. Mình sẽ làm sau khi biết kết quả.
 
 Sau đó chạy `test_chi_phi_lenh.txt` để biết `sleep(0.1)` thực tế dài bao nhiêu trên robot này.
 

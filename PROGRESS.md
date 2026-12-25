@@ -201,3 +201,4 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - 2026-12-25: người dùng báo chương trình đã chạy đúng yêu cầu, không còn lỗi (chưa nói rõ file nào chạy: jamaguchi_cnc36_jk.txt hay bản khác; log lúc va chạm 2026-12-24 là bản có chuỗi PICKWAIT, không phải bản trong repo). Chưa có log chạy thật của jamaguchi_cnc36_jk.txt trong repo. Việc còn mở: _Min/_Max cho model THANH, đường thoát DI16 riêng cho P1/P7/P8, xác nhận cặp C1 cho daotool không hậu tố.
 
 - 2026-12-25: Thêm `jaka_cnc/do_thoi_gian/` (kế hoạch đo thời gian các khâu, test 0 in số ra log, test chi phí sleep). Chưa chạy trên robot. Bước kế: người dùng chạy test 0 rồi tạo bản đo từ jamaguchi_cnc36_jk.txt.
+- 2026-12-25: Người dùng chốt: dùng cú pháp manual V1.1 (App 1.7.2) khi tra jaka-syntax; ghi vào CLAUDE.md. Test in số ra log sửa theo V1.1 (thêm khối sprintf).

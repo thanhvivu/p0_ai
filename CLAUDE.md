@@ -8,6 +8,8 @@ Phiên mới: đọc `HANDOFF.md` trước (việc cần làm ngay).
 bất kỳ lệnh JAKA nào.** Skill là nguồn chuẩn; mục "Cú pháp đã kiểm chứng" bên dưới là kết quả test thực tế trên
 bộ điều khiển này — nếu hai nguồn mâu thuẫn, báo người dùng, không tự chọn.
 
+**Controller hiện tại là App 1.7.2: khi dùng `jaka-syntax` ưu tiên manual V1.1 (`references/manual-v1.1-app1.7.md`); lệnh chỉ có ở V3.3 (nhiều giá trị trả về, `function`, `execute_script`, `thread_create`...) có thể lỗi cú pháp.**
+
 ## Hệ thống
 - Robot JAKA A5 (A510003020, IP 10.5.5.100) chạy trên trục Axis1 (PLC điều khiển) giữa 2 dãy CNC:
   lẻ 1/3/5 = công đoạn 1, chẵn 2/4/6 = công đoạn 2. P2/P3/P4 = cặp CNC1-2 / CNC3-4 / CNC5-6.
