@@ -1,0 +1,13 @@
+# TEST 0b - khong chuyen dong. Do sleep 0.1 va ghi DO thuc te. Chay SAU khi biet cach in so (xem README)
+log_message(1,"TD0B START")
+t0 = get_system_clock()
+i = 0
+while(i < 10):
+    sleep(0.1)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+dt = (t1 - t0)
+log_message(1,"TD0B 10 SLEEP 0.1 MS")
+log_message(1,dt)
+log_message(1,"TD0B END")

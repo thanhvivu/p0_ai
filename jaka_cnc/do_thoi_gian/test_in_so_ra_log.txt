@@ -1,0 +1,13 @@
+# TEST 0 - khong chuyen dong. Muc dich: tim cach in so ms ra log va do chi phi lenh
+log_message(1,"TD0 START")
+t0 = get_system_clock()
+sleep(0.1)
+t1 = get_system_clock()
+dt = (t1 - t0)
+log_message(1,"TD0 A LOG SO TRUC TIEP")
+log_message(1,dt)
+log_message(1,"TD0 A OK")
+s = string_concat("TD0 B DT ",dt)
+log_message(1,s)
+log_message(1,"TD0 B OK")
+log_message(1,"TD0 END")
