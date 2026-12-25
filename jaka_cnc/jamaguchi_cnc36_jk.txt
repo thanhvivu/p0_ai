@@ -319,6 +319,8 @@ set_digital_output(4,79,0,1)
 log_message(1,"FULL PROCESS START MODBUS HIGH")
 log_message(1,"WAIT DI90 HOME OR DI18-DI27 PROCESS ON")
 
+scan_sig = 0
+scan_sig_prev = -1
 while(1):
     # [JK_TEACH] AI18 (D5018) selects the point set on the JK_Teach page: 1 = LCLM1, 2 = LM2, 3 = THANH.
     # All sets have the same point names. The set is (re)loaded at the first scan and whenever the model changes.
@@ -3624,5 +3626,10 @@ while(1):
         end
     end
 
-    sleep(0.1)
+    # Skip the idle sleep when the scan state changed: next scan runs at once
+    scan_sig = ((active_process * 1000) + (active_case * 10) + case_completed)
+    if(scan_sig == scan_sig_prev):
+        sleep(0.1)
+    end
+    scan_sig_prev = scan_sig
 end
