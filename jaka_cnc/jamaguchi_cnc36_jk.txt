@@ -324,6 +324,8 @@ scan_sig_prev = -1
 exit_do_chk = 0
 # MoveJ fast acceleration deg/s2. Must stay <= Joint and Posture Acceleration Limit in Maintenance (now 1000)
 acc_movej_fast = 1000
+# MoveL fast acceleration mm/s2. Must stay <= Position Acceleration Limit in Maintenance (now 5000)
+acc_movel_fast = 5000
 while(1):
     # [JK_TEACH] AI18 (D5018) selects the point set on the JK_Teach page: 1 = LCLM1, 2 = LM2, 3 = THANH.
     # All sets have the same point names. The set is (re)loaded at the first scan and whenever the model changes.
@@ -1781,7 +1783,7 @@ while(1):
                     log_message(1,"HOME ROUTE MOVEL C1LOADWAIT START")
                     p_c1_load_wait_pose = kine_forward(p_odd_load_wait)
                     p_c1_load_wait_pose = pose_add(p_c1_load_wait_pose,p_odd_user_x_offset)
-                    movl(p_c1_load_wait_pose,0,speed_movel_fast,3500,0)
+                    movl(p_c1_load_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                     at_c1_load = 0
                     at_c1_load_wait = 1
                     home_route_hint = 1
@@ -1804,7 +1806,7 @@ while(1):
                     log_message(1,"HOME ROUTE CURRENT AT C1UNLOAD")
                     log_message(1,"HOME ROUTE MOVEL C1UNLOADWAIT START")
                     p_c1_unload_wait_pose = kine_forward(p_odd_unload_wait)
-                    movl(p_c1_unload_wait_pose,0,speed_movel_fast,3500,0)
+                    movl(p_c1_unload_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                     at_c1_unload = 0
                     at_c1_unload_wait = 1
                     home_route_hint = 1
@@ -1839,7 +1841,7 @@ while(1):
                     log_message(1,"HOME ROUTE MOVEL LOADM2_WAIT START")
                     p_load_m2_wait_pose = kine_forward(p_even_load_wait)
                     p_load_m2_wait_pose = pose_add(p_load_m2_wait_pose,p_even_user_x_offset)
-                    movl(p_load_m2_wait_pose,0,speed_movel_fast,3500,0)
+                    movl(p_load_m2_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                     at_load_m2 = 0
                     at_load_m2_wait = 1
                     home_route_hint = 2
@@ -1850,7 +1852,7 @@ while(1):
                     log_message(1,"HOME ROUTE MOVEL LOADC2 TO LOADM2_WAIT START")
                     p_load_m2_wait_pose = kine_forward(p_even_load_wait)
                     p_load_m2_wait_pose = pose_add(p_load_m2_wait_pose,p_even_user_x_offset)
-                    movl(p_load_m2_wait_pose,0,speed_movel_fast,3500,0)
+                    movl(p_load_m2_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                     at_load_m2_wait = 1
                     home_route_hint = 2
                     log_message(1,"HOME ROUTE LOADM2_WAIT COMPLETE")
@@ -1872,7 +1874,7 @@ while(1):
                     log_message(1,"HOME ROUTE CURRENT AT UNLOADM2")
                     log_message(1,"HOME ROUTE MOVEL UNLOADM2_WAIT START")
                     p_unload_m2_wait_pose = kine_forward(p_even_unload_wait)
-                    movl(p_unload_m2_wait_pose,0,speed_movel_fast,3500,0)
+                    movl(p_unload_m2_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                     at_unload_m2 = 0
                     at_unload_m2_wait = 1
                     home_route_hint = 2
@@ -1926,7 +1928,7 @@ while(1):
                     log_message(1,"HOME ROUTE PROCESS7PLACE SEGMENT MOVEL TO PLACEWAIT START")
                     # Leave P7 the same way Process 7 does: straight up to PlaceWait, then MoveJ Home.
                     home_p7_wait_pose = kine_forward(P7PlaceWait)
-                    movl(home_p7_wait_pose,0,speed_movel_fast,3500,0)
+                    movl(home_p7_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                     log_message(1,"HOME ROUTE PROCESS7 PLACEWAIT COMPLETE")
                     movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                     home_already_home = 1
@@ -2883,7 +2885,7 @@ while(1):
                                     log_message(1,"DI60 ON DO60 OFF CLAMP COMPLETE")
                                     log_message(1,"P1C1 MOVEL RETURN PICKWWAIT START")
                                     p_pick_true_axis_pose = kine_forward(PickTrueAxis)
-                                movl(p_pick_true_axis_pose,0,speed_movel_fast,3500,0)
+                                movl(p_pick_true_axis_pose,0,speed_movel_fast,acc_movel_fast,0)
                                     log_message(1,"P1C1 RETURN PICKWWAIT COMPLETE")
                                 else:
                                     log_message(2,"P1C1 ABORTED DO60 OFF")
@@ -2985,7 +2987,7 @@ while(1):
                                             at_c1_load = 0
                                             p_c1_load_wait_pose = kine_forward(p_odd_load_wait)
                                             p_c1_load_wait_pose = pose_add(p_c1_load_wait_pose,p_odd_user_x_offset)
-                                            movl(p_c1_load_wait_pose,0,speed_movel_fast,3500,0)
+                                            movl(p_c1_load_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                                             at_c1_load_wait = 1
                                             home_route_hint = 1
                                             log_message(1,"P2C1 MOVEL RETURN C1LOADWAIT COMPLETE")
@@ -3056,7 +3058,7 @@ while(1):
                                                 log_message(1,"P2C2 RETURN C1UNLOADWAIT START")
                                                 at_c1_unload = 0
                                                 p_c1_unload_wait_pose = kine_forward(p_odd_unload_wait)
-                                                movl(p_c1_unload_wait_pose,0,speed_movel_fast,3500,0)
+                                                movl(p_c1_unload_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                                                 at_c1_unload_wait = 1
                                                 home_route_hint = 1
                                                 log_message(1,"P2C2 RETURN C1UNLOADWAIT COMPLETE")
@@ -3156,7 +3158,7 @@ while(1):
                                                 log_message(1,"P2C3 MOVEL LOADC2 TO LOADM2_WAIT START")
                                                 p_load_m2_wait_pose = kine_forward(p_even_load_wait)
                                                 p_load_m2_wait_pose = pose_add(p_load_m2_wait_pose,p_even_user_x_offset)
-                                                movl(p_load_m2_wait_pose,0,speed_movel_fast,3500,0)
+                                                movl(p_load_m2_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                                                 at_load_m2_wait = 1
                                                 home_route_hint = 2
                                                 log_message(1,"P2C3 RETURN LOADM2_WAIT COMPLETE")
@@ -3229,7 +3231,7 @@ while(1):
                                                     log_message(1,"CNC CASE4 MOVEL UNLOADM2 TO UNLOADM2_WAIT START")
                                                     at_unload_m2 = 0
                                                     p_unload_m2_wait_pose = kine_forward(p_even_unload_wait)
-                                                    movl(p_unload_m2_wait_pose,0,speed_movel_fast,3500,0)
+                                                    movl(p_unload_m2_wait_pose,0,speed_movel_fast,acc_movel_fast,0)
                                                     at_unload_m2_wait = 1
                                                     home_route_hint = 2
                                                     log_message(1,"P2C4 RETURN UNLOADM2_WAIT COMPLETE")
@@ -3509,7 +3511,7 @@ while(1):
                                         log_message(1,"P7C1 DI65 ON DO65 OFF UNCLAMP COMPLETE")
                                         log_message(1,"P7C1 MOVEL RETURN PLACEWAIT START")
                                         p7_place_wait_pose = kine_forward(P7PlaceWait)
-                                        movl(p7_place_wait_pose,0,speed_movel_fast,3500,20)
+                                        movl(p7_place_wait_pose,0,speed_movel_fast,acc_movel_fast,20)
                                         log_message(1,"P7C1 RETURN PLACEWAIT COMPLETE")
                                         log_message(1,"P7C1 RETURN MOVEJ HOMELOCATION START")
                                         movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
@@ -3562,7 +3564,7 @@ while(1):
                                         log_message(1,"P8C1 MOVEL RETURN UNLOAD_DAOTOOL_WAIT START")
                                         # [CNC36] Straight 36.2 mm lift: MoveL (was MoveJ).
                                         p_unload_daotool_wait_pose = kine_forward(CurUnLoadDaoToolWait)
-                                        movl(p_unload_daotool_wait_pose,0,speed_movel_fast,3500,20)
+                                        movl(p_unload_daotool_wait_pose,0,speed_movel_fast,acc_movel_fast,20)
                                         log_message(1,"P8C1 RETURN WAIT COMPLETE")
                                         log_message(1,"P8C1 MOVEJ TRUNGGIAN_UNLOAD START")
                                         movj(TrungGianUnload,0,speed_movej_fast,acc_movej_fast,100)
@@ -3603,7 +3605,7 @@ while(1):
                                         log_message(1,"P8C1 MOVEL RETURN LOAD_DAOTOOL_WAIT START")
                                         # [CNC36] Straight 62.4 mm lift: MoveL (was MoveJ).
                                         p_load_daotool_wait_pose = kine_forward(CurLoadDaoToolWait)
-                                        movl(p_load_daotool_wait_pose,0,speed_movel_fast,3500,20)
+                                        movl(p_load_daotool_wait_pose,0,speed_movel_fast,acc_movel_fast,20)
                                         log_message(1,"P8C1 RETURN LOAD_DAOTOOL_WAIT COMPLETE")
                                         log_message(1,"P8C1 MOVEJ HOMELOCATION START")
                                         movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
