@@ -321,6 +321,7 @@ log_message(1,"WAIT DI90 HOME OR DI18-DI27 PROCESS ON")
 
 scan_sig = 0
 scan_sig_prev = -1
+exit_do_chk = 0
 tm_prev = get_system_clock()
 tm_now = tm_prev
 tm_dt = 0
@@ -770,7 +771,7 @@ while(1):
                     movj(p_odd_door,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ p_odd_door L765 ",tm_dt)
+                    tm_s = string_concat("TM MVJ p_odd_door L766 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_hint = 0
@@ -791,7 +792,7 @@ while(1):
                     movj(p_even_door,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ p_even_door L781 ",tm_dt)
+                    tm_s = string_concat("TM MVJ p_even_door L782 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_hint = 0
@@ -811,7 +812,7 @@ while(1):
                     movj(HomeLocation,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ HomeLocation L796 ",tm_dt)
+                    tm_s = string_concat("TM MVJ HomeLocation L797 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     log_message(1,"DI16 HOMELOCATION COMPLETE")
@@ -825,32 +826,110 @@ while(1):
             if(active_case > 0):
                 set_digital_output(4,active_case,0,1)
             end
-            set_digital_output(4,17,0,1)
-            set_digital_output(4,18,0,1)
-            set_digital_output(4,19,0,1)
-            set_digital_output(4,20,0,1)
-            set_digital_output(4,21,0,1)
-            set_digital_output(4,22,0,1)
-            set_digital_output(4,23,0,1)
-            set_digital_output(4,24,0,1)
-            set_digital_output(4,25,0,1)
-            set_digital_output(4,26,0,1)
-            set_digital_output(4,59,0,1)
-            set_digital_output(4,60,0,1)
-            set_digital_output(4,61,0,1)
-            set_digital_output(4,62,0,1)
-            set_digital_output(4,63,0,1)
-            set_digital_output(4,64,0,1)
-            set_digital_output(4,65,0,1)
-            set_digital_output(4,66,0,1)
-            set_digital_output(4,67,0,1)
-            set_digital_output(4,68,0,1)
-            set_digital_output(4,69,0,1)
-            set_digital_output(4,70,0,1)
-            set_digital_output(4,71,0,1)
-            set_digital_output(4,74,0,1)
-            set_digital_output(4,77,0,1)
-            set_digital_output(4,79,0,1)
+            exit_do_chk = get_digital_output(4,17)
+            if(exit_do_chk == 1):
+                set_digital_output(4,17,0,1)
+            end
+            exit_do_chk = get_digital_output(4,18)
+            if(exit_do_chk == 1):
+                set_digital_output(4,18,0,1)
+            end
+            exit_do_chk = get_digital_output(4,19)
+            if(exit_do_chk == 1):
+                set_digital_output(4,19,0,1)
+            end
+            exit_do_chk = get_digital_output(4,20)
+            if(exit_do_chk == 1):
+                set_digital_output(4,20,0,1)
+            end
+            exit_do_chk = get_digital_output(4,21)
+            if(exit_do_chk == 1):
+                set_digital_output(4,21,0,1)
+            end
+            exit_do_chk = get_digital_output(4,22)
+            if(exit_do_chk == 1):
+                set_digital_output(4,22,0,1)
+            end
+            exit_do_chk = get_digital_output(4,23)
+            if(exit_do_chk == 1):
+                set_digital_output(4,23,0,1)
+            end
+            exit_do_chk = get_digital_output(4,24)
+            if(exit_do_chk == 1):
+                set_digital_output(4,24,0,1)
+            end
+            exit_do_chk = get_digital_output(4,25)
+            if(exit_do_chk == 1):
+                set_digital_output(4,25,0,1)
+            end
+            exit_do_chk = get_digital_output(4,26)
+            if(exit_do_chk == 1):
+                set_digital_output(4,26,0,1)
+            end
+            exit_do_chk = get_digital_output(4,59)
+            if(exit_do_chk == 1):
+                set_digital_output(4,59,0,1)
+            end
+            exit_do_chk = get_digital_output(4,60)
+            if(exit_do_chk == 1):
+                set_digital_output(4,60,0,1)
+            end
+            exit_do_chk = get_digital_output(4,61)
+            if(exit_do_chk == 1):
+                set_digital_output(4,61,0,1)
+            end
+            exit_do_chk = get_digital_output(4,62)
+            if(exit_do_chk == 1):
+                set_digital_output(4,62,0,1)
+            end
+            exit_do_chk = get_digital_output(4,63)
+            if(exit_do_chk == 1):
+                set_digital_output(4,63,0,1)
+            end
+            exit_do_chk = get_digital_output(4,64)
+            if(exit_do_chk == 1):
+                set_digital_output(4,64,0,1)
+            end
+            exit_do_chk = get_digital_output(4,65)
+            if(exit_do_chk == 1):
+                set_digital_output(4,65,0,1)
+            end
+            exit_do_chk = get_digital_output(4,66)
+            if(exit_do_chk == 1):
+                set_digital_output(4,66,0,1)
+            end
+            exit_do_chk = get_digital_output(4,67)
+            if(exit_do_chk == 1):
+                set_digital_output(4,67,0,1)
+            end
+            exit_do_chk = get_digital_output(4,68)
+            if(exit_do_chk == 1):
+                set_digital_output(4,68,0,1)
+            end
+            exit_do_chk = get_digital_output(4,69)
+            if(exit_do_chk == 1):
+                set_digital_output(4,69,0,1)
+            end
+            exit_do_chk = get_digital_output(4,70)
+            if(exit_do_chk == 1):
+                set_digital_output(4,70,0,1)
+            end
+            exit_do_chk = get_digital_output(4,71)
+            if(exit_do_chk == 1):
+                set_digital_output(4,71,0,1)
+            end
+            exit_do_chk = get_digital_output(4,74)
+            if(exit_do_chk == 1):
+                set_digital_output(4,74,0,1)
+            end
+            exit_do_chk = get_digital_output(4,77)
+            if(exit_do_chk == 1):
+                set_digital_output(4,77,0,1)
+            end
+            exit_do_chk = get_digital_output(4,79)
+            if(exit_do_chk == 1):
+                set_digital_output(4,79,0,1)
+            end
             active_case = 0
             active_process = 0
             door_select = -1
@@ -1593,7 +1672,7 @@ while(1):
                             movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL home_wait_pose L1573 ",tm_dt)
+                            tm_s = string_concat("TM MVL home_wait_pose L1652 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             at_c1_load_wait = 1
@@ -1606,7 +1685,7 @@ while(1):
                             movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL home_wait_pose L1581 ",tm_dt)
+                            tm_s = string_concat("TM MVL home_wait_pose L1660 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             at_c1_unload_wait = 1
@@ -1620,7 +1699,7 @@ while(1):
                             movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL home_wait_pose L1590 ",tm_dt)
+                            tm_s = string_concat("TM MVL home_wait_pose L1669 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             log_message(1,"HOME ROUTE AIRC1V1 COMPLETE")
@@ -1635,7 +1714,7 @@ while(1):
                             movl(door_c1_keep_j6_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL door_c1_keep_j6_pose L1600 ",tm_dt)
+                            tm_s = string_concat("TM MVL door_c1_keep_j6_pose L1679 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             log_message(1,"AT DOORC1 KEEP CURRENT J6 NO ROTATION")
@@ -1680,7 +1759,7 @@ while(1):
                             movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL home_wait_pose L1640 ",tm_dt)
+                            tm_s = string_concat("TM MVL home_wait_pose L1719 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             at_load_m2_wait = 1
@@ -1693,7 +1772,7 @@ while(1):
                             movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL home_wait_pose L1648 ",tm_dt)
+                            tm_s = string_concat("TM MVL home_wait_pose L1727 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             at_unload_m2_wait = 1
@@ -1707,7 +1786,7 @@ while(1):
                             movl(home_wait_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL home_wait_pose L1657 ",tm_dt)
+                            tm_s = string_concat("TM MVL home_wait_pose L1736 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             log_message(1,"HOME ROUTE AIRC2V1 COMPLETE")
@@ -1722,7 +1801,7 @@ while(1):
                             movl(door_c2_keep_j6_pose,0,speed_movel_chuck,200,0)
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM MVL door_c2_keep_j6_pose L1667 ",tm_dt)
+                            tm_s = string_concat("TM MVL door_c2_keep_j6_pose L1746 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                             log_message(1,"AT DOORC2 KEEP CURRENT J6 NO ROTATION")
@@ -1752,7 +1831,7 @@ while(1):
                     movl(p_c1_load_pose,0,speed_movel_chuck,200,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_c1_load_pose L1692 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_c1_load_pose L1771 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_c1_load_end = 0
@@ -1768,7 +1847,7 @@ while(1):
                     movl(p_c1_load_wait_pose,0,speed_movel_fast,3500,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_c1_load_wait_pose L1703 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_c1_load_wait_pose L1782 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_c1_load = 0
@@ -1788,7 +1867,7 @@ while(1):
                     movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1718 ",tm_dt)
+                    tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1797 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1801,7 +1880,7 @@ while(1):
                     movl(p_c1_unload_wait_pose,0,speed_movel_fast,3500,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_c1_unload_wait_pose L1726 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_c1_unload_wait_pose L1805 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_c1_unload = 0
@@ -1821,7 +1900,7 @@ while(1):
                     movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1741 ",tm_dt)
+                    tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1820 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1835,7 +1914,7 @@ while(1):
                     movl(p_end_load_m2v1_pose,0,speed_movel_chuck,200,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_end_load_m2v1_pose L1750 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_end_load_m2v1_pose L1829 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_end_load_m2 = 0
@@ -1851,7 +1930,7 @@ while(1):
                     movl(p_load_m2_wait_pose,0,speed_movel_fast,3500,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_load_m2_wait_pose L1761 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_load_m2_wait_pose L1840 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_load_m2 = 0
@@ -1867,7 +1946,7 @@ while(1):
                     movl(p_load_m2_wait_pose,0,speed_movel_fast,3500,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_load_m2_wait_pose L1772 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_load_m2_wait_pose L1851 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_load_m2_wait = 1
@@ -1886,7 +1965,7 @@ while(1):
                     movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1786 ",tm_dt)
+                    tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1865 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1899,7 +1978,7 @@ while(1):
                     movl(p_unload_m2_wait_pose,0,speed_movel_fast,3500,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL p_unload_m2_wait_pose L1794 ",tm_dt)
+                    tm_s = string_concat("TM MVL p_unload_m2_wait_pose L1873 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     at_unload_m2 = 0
@@ -1919,7 +1998,7 @@ while(1):
                     movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1809 ",tm_dt)
+                    tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1888 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1933,7 +2012,7 @@ while(1):
                     movl(home_wait_pose,0,speed_movel_chuck,200,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL home_wait_pose L1818 ",tm_dt)
+                    tm_s = string_concat("TM MVL home_wait_pose L1897 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     log_message(1,"HOME ROUTE AIRC2V1 COMPLETE")
@@ -1947,7 +2026,7 @@ while(1):
                     movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1827 ",tm_dt)
+                    tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1906 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1959,7 +2038,7 @@ while(1):
                     movj(CurLoadDaoToolWait,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ CurLoadDaoToolWait L1834 ",tm_dt)
+                    tm_s = string_concat("TM MVJ CurLoadDaoToolWait L1913 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1970,7 +2049,7 @@ while(1):
                     movj(CurUnLoadDaoToolWait,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ CurUnLoadDaoToolWait L1840 ",tm_dt)
+                    tm_s = string_concat("TM MVJ CurUnLoadDaoToolWait L1919 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -1983,14 +2062,14 @@ while(1):
                     movl(home_p7_wait_pose,0,speed_movel_fast,3500,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVL home_p7_wait_pose L1848 ",tm_dt)
+                    tm_s = string_concat("TM MVL home_p7_wait_pose L1927 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     log_message(1,"HOME ROUTE PROCESS7 PLACEWAIT COMPLETE")
                     movj(HomeLocation,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ HomeLocation L1850 ",tm_dt)
+                    tm_s = string_concat("TM MVJ HomeLocation L1929 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_already_home = 1
@@ -2011,7 +2090,7 @@ while(1):
                         movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1866 ",tm_dt)
+                        tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1945 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                         home_route_door_done = 1
@@ -2027,7 +2106,7 @@ while(1):
                         movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1877 ",tm_dt)
+                        tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1956 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                         home_route_door_done = 1
@@ -2047,7 +2126,7 @@ while(1):
                         movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1892 ",tm_dt)
+                        tm_s = string_concat("TM MVJ door_c1_keep_j6_joint L1971 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                         home_route_door_done = 1
@@ -2063,7 +2142,7 @@ while(1):
                         movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1903 ",tm_dt)
+                        tm_s = string_concat("TM MVJ door_c2_keep_j6_joint L1982 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                         home_route_door_done = 1
@@ -2078,7 +2157,7 @@ while(1):
                     movj(HomeLocation,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ HomeLocation L1913 ",tm_dt)
+                    tm_s = string_concat("TM MVJ HomeLocation L1992 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     home_route_door_done = 1
@@ -2091,7 +2170,7 @@ while(1):
                         movj(HomeLocation,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ HomeLocation L1921 ",tm_dt)
+                        tm_s = string_concat("TM MVJ HomeLocation L2000 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                         log_message(1,"HOME PROCESS HOMELOCATION COMPLETE")
@@ -2179,7 +2258,7 @@ while(1):
                 log_message(1,"DI18 ON ENTER P1 GET SUPPLY")
                 tm_now = get_system_clock()
                 tm_dt = (tm_now - tm_prev)
-                tm_s = string_concat("TM SELECT L2004 ",tm_dt)
+                tm_s = string_concat("TM SELECT L2083 ",tm_dt)
                 log_message(1,tm_s)
                 tm_prev = get_system_clock()
             else:
@@ -2189,7 +2268,7 @@ while(1):
                     log_message(1,"DI19 ON ENTER P2 CNC1 CNC2")
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM SELECT L2009 ",tm_dt)
+                    tm_s = string_concat("TM SELECT L2088 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                 else:
@@ -2200,7 +2279,7 @@ while(1):
                             log_message(1,"DI20 ON ENTER P3 CNC3 CNC4")
                             tm_now = get_system_clock()
                             tm_dt = (tm_now - tm_prev)
-                            tm_s = string_concat("TM SELECT L2015 ",tm_dt)
+                            tm_s = string_concat("TM SELECT L2094 ",tm_dt)
                             log_message(1,tm_s)
                             tm_prev = get_system_clock()
                         else:
@@ -2214,7 +2293,7 @@ while(1):
                                 log_message(1,"DI21 ON ENTER P4 CNC5 CNC6")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2024 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2103 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2227,7 +2306,7 @@ while(1):
                                 log_message(1,"DI22 ON ENTER P5 CLEAN UNIT")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2032 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2111 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2237,7 +2316,7 @@ while(1):
                                     log_message(1,"DI23 ON ENTER P6 BAVIA")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM SELECT L2037 ",tm_dt)
+                                    tm_s = string_concat("TM SELECT L2116 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 else:
@@ -2247,7 +2326,7 @@ while(1):
                                         log_message(1,"DI24 ON ENTER P7 INSPECTION")
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM SELECT L2042 ",tm_dt)
+                                        tm_s = string_concat("TM SELECT L2121 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                     else:
@@ -2257,7 +2336,7 @@ while(1):
                                             log_message(1,"DI25 ON ENTER P8 CHANGE TOOL")
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM SELECT L2047 ",tm_dt)
+                                            tm_s = string_concat("TM SELECT L2126 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                         else:
@@ -2267,7 +2346,7 @@ while(1):
                                                 log_message(1,"DI26 ON ENTER P9")
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM SELECT L2052 ",tm_dt)
+                                                tm_s = string_concat("TM SELECT L2131 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                             else:
@@ -2277,7 +2356,7 @@ while(1):
                                                     log_message(1,"DI27 ON ENTER P10")
                                                     tm_now = get_system_clock()
                                                     tm_dt = (tm_now - tm_prev)
-                                                    tm_s = string_concat("TM SELECT L2057 ",tm_dt)
+                                                    tm_s = string_concat("TM SELECT L2136 ",tm_dt)
                                                     log_message(1,tm_s)
                                                     tm_prev = get_system_clock()
                                                 end
@@ -2325,7 +2404,7 @@ while(1):
                     movj(P6Safe,0,speed_movej_fast,720,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM MVJ P6Safe L2100 ",tm_dt)
+                    tm_s = string_concat("TM MVJ P6Safe L2179 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     log_message(1,"P6 PROCESS6SAFE TEMP COMPLETE")
@@ -2458,7 +2537,7 @@ while(1):
                         movj(p_odd_door,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ p_odd_door L2228 ",tm_dt)
+                        tm_s = string_concat("TM MVJ p_odd_door L2307 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                     else:
@@ -2466,7 +2545,7 @@ while(1):
                         movj(p_even_door,0,speed_movej_fast,720,0)
                         tm_now = get_system_clock()
                         tm_dt = (tm_now - tm_prev)
-                        tm_s = string_concat("TM MVJ p_even_door L2231 ",tm_dt)
+                        tm_s = string_concat("TM MVJ p_even_door L2310 ",tm_dt)
                         log_message(1,tm_s)
                         tm_prev = get_system_clock()
                     end
@@ -2586,14 +2665,14 @@ while(1):
                     log_message(1,"DI17 ON RETURN TO PROCESS SCAN")
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM DI17_ON L2346 ",tm_dt)
+                    tm_s = string_concat("TM DI17_ON L2425 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     log_message(1,"WAIT DI17 OFF")
                     wait_input(4,16,0,0)
                     tm_now = get_system_clock()
                     tm_dt = (tm_now - tm_prev)
-                    tm_s = string_concat("TM WAIT_INPUT di16 L2348 ",tm_dt)
+                    tm_s = string_concat("TM WAIT_INPUT di16 L2427 ",tm_dt)
                     log_message(1,tm_s)
                     tm_prev = get_system_clock()
                     if(active_process == 1):
@@ -2651,7 +2730,7 @@ while(1):
                                 log_message(1,"DI28 ON P1 CASE1 GET NEW PD")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2401 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2480 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -2663,7 +2742,7 @@ while(1):
                                 log_message(1,"DI30 ON P2 CASE1 LOAD CNC1")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2408 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2487 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2672,7 +2751,7 @@ while(1):
                                     log_message(1,"DI31 ON P2 CASE2 UNLOAD CNC1")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM SELECT L2412 ",tm_dt)
+                                    tm_s = string_concat("TM SELECT L2491 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 else:
@@ -2681,7 +2760,7 @@ while(1):
                                         log_message(1,"DI32 ON P2 CASE3 LOAD CNC2")
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM SELECT L2416 ",tm_dt)
+                                        tm_s = string_concat("TM SELECT L2495 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                     else:
@@ -2690,7 +2769,7 @@ while(1):
                                             log_message(1,"DI33 ON P2 CASE4 UNLOAD CNC2")
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM SELECT L2420 ",tm_dt)
+                                            tm_s = string_concat("TM SELECT L2499 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                         end
@@ -2705,7 +2784,7 @@ while(1):
                                 log_message(1,"DI35 ON P3 CASE1 LOAD CNC3")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2430 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2509 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2714,7 +2793,7 @@ while(1):
                                     log_message(1,"DI36 ON P3 CASE2 UNLOAD CNC3")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM SELECT L2434 ",tm_dt)
+                                    tm_s = string_concat("TM SELECT L2513 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 else:
@@ -2723,7 +2802,7 @@ while(1):
                                         log_message(1,"DI37 ON P3 CASE3 LOAD CNC4")
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM SELECT L2438 ",tm_dt)
+                                        tm_s = string_concat("TM SELECT L2517 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                     else:
@@ -2732,7 +2811,7 @@ while(1):
                                             log_message(1,"DI38 ON P3 CASE4 UNLOAD CNC4")
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM SELECT L2442 ",tm_dt)
+                                            tm_s = string_concat("TM SELECT L2521 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                         end
@@ -2747,7 +2826,7 @@ while(1):
                                 log_message(1,"DI40 ON P4 CASE1 LOAD CNC5")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2452 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2531 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2756,7 +2835,7 @@ while(1):
                                     log_message(1,"DI41 ON P4 CASE2 UNLOAD CNC5")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM SELECT L2456 ",tm_dt)
+                                    tm_s = string_concat("TM SELECT L2535 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 else:
@@ -2765,7 +2844,7 @@ while(1):
                                         log_message(1,"DI42 ON P4 CASE3 LOAD CNC6")
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM SELECT L2460 ",tm_dt)
+                                        tm_s = string_concat("TM SELECT L2539 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                     else:
@@ -2774,7 +2853,7 @@ while(1):
                                             log_message(1,"DI43 ON P4 CASE4 UNLOAD CNC6")
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM SELECT L2464 ",tm_dt)
+                                            tm_s = string_concat("TM SELECT L2543 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                         end
@@ -2789,7 +2868,7 @@ while(1):
                                 log_message(1,"DI45 ON P5 CASE1 PUT CLEAN UNIT")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2474 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2553 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2798,7 +2877,7 @@ while(1):
                                     log_message(1,"DI46 ON P5 CASE2 GET CLEAN UNIT")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM SELECT L2478 ",tm_dt)
+                                    tm_s = string_concat("TM SELECT L2557 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 end
@@ -2811,7 +2890,7 @@ while(1):
                                 log_message(1,"DI48 ON P6 CASE1 PUT BAVIA")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2486 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2565 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             else:
@@ -2820,7 +2899,7 @@ while(1):
                                     log_message(1,"DI49 ON P6 CASE2 GET BAVIA")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM SELECT L2490 ",tm_dt)
+                                    tm_s = string_concat("TM SELECT L2569 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 else:
@@ -2829,7 +2908,7 @@ while(1):
                                         log_message(1,"DI50 ON P6 CASE3 PUT ROTARY")
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM SELECT L2494 ",tm_dt)
+                                        tm_s = string_concat("TM SELECT L2573 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                     else:
@@ -2838,7 +2917,7 @@ while(1):
                                             log_message(1,"DI51 ON P6 CASE4 GET ROTARY")
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM SELECT L2498 ",tm_dt)
+                                            tm_s = string_concat("TM SELECT L2577 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                         end
@@ -2853,7 +2932,7 @@ while(1):
                                 log_message(1,"DI53 ON P7 CASE1 PUT INSPECTION")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2508 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2587 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -2865,7 +2944,7 @@ while(1):
                                 log_message(1,"DI55 ON P8 CASE1 CHANGE TOOL")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM SELECT L2515 ",tm_dt)
+                                tm_s = string_concat("TM SELECT L2594 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -3144,7 +3223,7 @@ while(1):
                                 movl(p_pick_pose,0,speed_movel,200,0)
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM MVL p_pick_pose L2789 ",tm_dt)
+                                tm_s = string_concat("TM MVL p_pick_pose L2868 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                                 log_message(1,"P1C1 PICK COMPLETE")
@@ -3158,7 +3237,7 @@ while(1):
                                 end
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM WAIT di60 L2795 ",tm_dt)
+                                tm_s = string_concat("TM WAIT di60 L2874 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
 
@@ -3170,7 +3249,7 @@ while(1):
                                 movl(p_pick_true_axis_pose,0,speed_movel_fast,3500,0)
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM MVL p_pick_true_axis_pose L2805 ",tm_dt)
+                                tm_s = string_concat("TM MVL p_pick_true_axis_pose L2884 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                                     log_message(1,"P1C1 RETURN PICKWWAIT COMPLETE")
@@ -3197,7 +3276,7 @@ while(1):
                                         movj(p_odd_air_v1,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ p_odd_air_v1 L2827 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ p_odd_air_v1 L2906 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P2C1 AIRC1V1 COMPLETE")
@@ -3207,7 +3286,7 @@ while(1):
                                         wait_input(4,73,1,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT_INPUT di73 L2832 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT_INPUT di73 L2911 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         # DI74 ON: turn DO74 OFF (index 73).
@@ -3220,7 +3299,7 @@ while(1):
                                         movl(p_air_switch_tool_pose,0,speed_movel_air,200,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p_air_switch_tool_pose L2840 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p_air_switch_tool_pose L2919 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P2C1 AIRSWITCHTOOL COMPLETE")
@@ -3230,7 +3309,7 @@ while(1):
                                         wait_input(4,74,1,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT_INPUT di74 L2845 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT_INPUT di74 L2924 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         # DI75 ON: turn DO75 OFF (index 74).
@@ -3255,7 +3334,7 @@ while(1):
                                         movl(p_c1_load_pose,0,speed_movel_chuck,200,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p_c1_load_pose L2865 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p_c1_load_pose L2944 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         at_c1_load = 1
@@ -3267,7 +3346,7 @@ while(1):
                                         wait_input(4,60,1,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT_INPUT di60 L2872 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT_INPUT di60 L2951 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,60,0,1)
@@ -3280,7 +3359,7 @@ while(1):
                                         movl(p_c1_load_end_pose,0,speed_movel_chuck,200,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p_c1_load_end_pose L2880 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p_c1_load_end_pose L2959 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         at_c1_load_end = 1
@@ -3295,7 +3374,7 @@ while(1):
                                             wait_input(4,78,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di78 L2890 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di78 L2969 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,78,0,1)
@@ -3308,7 +3387,7 @@ while(1):
                                             movl(p_c1_load_pose,0,speed_movel_chuck,200,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVL p_c1_load_pose L2898 ",tm_dt)
+                                            tm_s = string_concat("TM MVL p_c1_load_pose L2977 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             at_c1_load = 1
@@ -3322,7 +3401,7 @@ while(1):
                                             movl(p_c1_load_wait_pose,0,speed_movel_fast,3500,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVL p_c1_load_wait_pose L2907 ",tm_dt)
+                                            tm_s = string_concat("TM MVL p_c1_load_wait_pose L2986 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             at_c1_load_wait = 1
@@ -3345,7 +3424,7 @@ while(1):
                                             movj(p_odd_air_v1,0,speed_movej_fast,720,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVJ p_odd_air_v1 L2925 ",tm_dt)
+                                            tm_s = string_concat("TM MVJ p_odd_air_v1 L3004 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P2C2 AIRC1V1 COMPLETE")
@@ -3355,7 +3434,7 @@ while(1):
                                             wait_input(4,73,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di73 L2930 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di73 L3009 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             # DI74 ON: turn DO74 OFF (index 73).
@@ -3368,7 +3447,7 @@ while(1):
                                             movl(p_air_switch_tool_pose,0,speed_movel_air,200,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVL p_air_switch_tool_pose L2938 ",tm_dt)
+                                            tm_s = string_concat("TM MVL p_air_switch_tool_pose L3017 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P2C2 AIRSWITCHTOOL COMPLETE")
@@ -3378,7 +3457,7 @@ while(1):
                                             wait_input(4,74,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di74 L2943 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di74 L3022 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             # DI75 ON: turn DO75 OFF (index 74).
@@ -3399,7 +3478,7 @@ while(1):
                                             movl(p_c1_unload_pose,0,speed_movel,200,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVL p_c1_unload_pose L2959 ",tm_dt)
+                                            tm_s = string_concat("TM MVL p_c1_unload_pose L3038 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             at_c1_unload = 1
@@ -3415,7 +3494,7 @@ while(1):
                                             end
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT di64 L2967 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT di64 L3046 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
 
@@ -3428,7 +3507,7 @@ while(1):
                                                 movl(p_c1_unload_wait_pose,0,speed_movel_fast,3500,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_c1_unload_wait_pose L2978 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_c1_unload_wait_pose L3057 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 at_c1_unload_wait = 1
@@ -3451,7 +3530,7 @@ while(1):
                                             movj(p_even_air_v1,0,speed_movej_fast,720,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVJ p_even_air_v1 L2996 ",tm_dt)
+                                            tm_s = string_concat("TM MVJ p_even_air_v1 L3075 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P2C3 AIRC2V1 COMPLETE")
@@ -3461,7 +3540,7 @@ while(1):
                                             wait_input(4,73,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di73 L3001 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di73 L3080 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,73,0,1)
@@ -3473,7 +3552,7 @@ while(1):
                                             movl(p_air_c2_pose,0,speed_movel_air,200,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVL p_air_c2_pose L3008 ",tm_dt)
+                                            tm_s = string_concat("TM MVL p_air_c2_pose L3087 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             at_air_c2 = 1
@@ -3485,7 +3564,7 @@ while(1):
                                             wait_input(4,74,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di74 L3015 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di74 L3094 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,74,0,1)
@@ -3510,7 +3589,7 @@ while(1):
                                                 movl(p_load_c2_pose,0,speed_movel_chuck,200,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_load_c2_pose L3035 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_load_c2_pose L3114 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 home_route_hint = 2
@@ -3525,7 +3604,7 @@ while(1):
                                                 end
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT di61 L3042 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT di61 L3121 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 set_digital_output(4,60,0,1)
@@ -3537,7 +3616,7 @@ while(1):
                                                 movl(p_end_load_m2v1_pose,0,speed_movel_chuck,200,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_end_load_m2v1_pose L3052 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_end_load_m2v1_pose L3131 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 home_route_hint = 2
@@ -3554,7 +3633,7 @@ while(1):
                                                 end
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT di78 L3061 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT di78 L3140 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 set_digital_output(4,77,0,1)
@@ -3566,7 +3645,7 @@ while(1):
                                                 movl(p_load_c2_pose,0,speed_movel_chuck,200,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_load_c2_pose L3071 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_load_c2_pose L3150 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 home_route_hint = 2
@@ -3578,7 +3657,7 @@ while(1):
                                                 movl(p_load_m2_wait_pose,0,speed_movel_fast,3500,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_load_m2_wait_pose L3078 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_load_m2_wait_pose L3157 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 at_load_m2_wait = 1
@@ -3602,7 +3681,7 @@ while(1):
                                                 movj(p_even_air_v1,0,speed_movej_fast,720,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVJ p_even_air_v1 L3097 ",tm_dt)
+                                                tm_s = string_concat("TM MVJ p_even_air_v1 L3176 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 log_message(1,"P2C4 AIRC2V1 COMPLETE")
@@ -3612,7 +3691,7 @@ while(1):
                                                 wait_input(4,73,1,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT_INPUT di73 L3102 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT_INPUT di73 L3181 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 set_digital_output(4,73,0,1)
@@ -3624,7 +3703,7 @@ while(1):
                                                 movl(p_air_c2_pose,0,speed_movel_air,200,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_air_c2_pose L3109 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_air_c2_pose L3188 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 at_air_c2 = 1
@@ -3636,7 +3715,7 @@ while(1):
                                                 wait_input(4,74,1,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT_INPUT di74 L3116 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT_INPUT di74 L3195 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 set_digital_output(4,74,0,1)
@@ -3657,7 +3736,7 @@ while(1):
                                                 movl(p_unload_m2_pose,0,speed_movel,200,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVL p_unload_m2_pose L3132 ",tm_dt)
+                                                tm_s = string_concat("TM MVL p_unload_m2_pose L3211 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 at_unload_m2 = 1
@@ -3673,7 +3752,7 @@ while(1):
                                                 end
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT di64 L3140 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT di64 L3219 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
 
@@ -3686,7 +3765,7 @@ while(1):
                                                     movl(p_unload_m2_wait_pose,0,speed_movel_fast,3500,0)
                                                     tm_now = get_system_clock()
                                                     tm_dt = (tm_now - tm_prev)
-                                                    tm_s = string_concat("TM MVL p_unload_m2_wait_pose L3151 ",tm_dt)
+                                                    tm_s = string_concat("TM MVL p_unload_m2_wait_pose L3230 ",tm_dt)
                                                     log_message(1,tm_s)
                                                     tm_prev = get_system_clock()
                                                     at_unload_m2_wait = 1
@@ -3717,7 +3796,7 @@ while(1):
                                     movj(CleanPositionWait,0,speed_movej_fast,720,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVJ CleanPositionWait L3177 ",tm_dt)
+                                    tm_s = string_concat("TM MVJ CleanPositionWait L3256 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P5C1 CLEANPOSITIONWAIT COMPLETE")
@@ -3726,7 +3805,7 @@ while(1):
                                     movj(CleanPosition,0,speed_movej,200,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVJ CleanPosition L3181 ",tm_dt)
+                                    tm_s = string_concat("TM MVJ CleanPosition L3260 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P5C1 CLEANPOSITION COMPLETE")
@@ -3740,7 +3819,7 @@ while(1):
                                     end
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM WAIT di65 L3187 ",tm_dt)
+                                    tm_s = string_concat("TM WAIT di65 L3266 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     set_digital_output(4,64,0,1)
@@ -3756,7 +3835,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di68 L3198 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di68 L3277 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,67,0,1)
@@ -3768,7 +3847,7 @@ while(1):
                                         movj(CleanPositionWait,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ CleanPositionWait L3208 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ CleanPositionWait L3287 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P5C1 RETURN CLEANPOSITIONWAIT COMPLETE")
@@ -3777,7 +3856,7 @@ while(1):
                                         movj(HomeLocation,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ HomeLocation L3212 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ HomeLocation L3291 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P5C1 HOMELOCATION COMPLETE")
@@ -3793,7 +3872,7 @@ while(1):
                                         movj(CleanPositionWait,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ CleanPositionWait L3223 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ CleanPositionWait L3302 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P5C2 CLEANPOSITIONWAIT COMPLETE")
@@ -3801,7 +3880,7 @@ while(1):
                                         movj(CleanPosition,0,speed_movej,200,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ CleanPosition L3226 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ CleanPosition L3305 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P5C2 CLEANPOSITION COMPLETE")
@@ -3815,7 +3894,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di64 L3232 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di64 L3311 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,63,0,1)
@@ -3831,7 +3910,7 @@ while(1):
                                             end
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT di69 L3243 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT di69 L3322 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,68,0,1)
@@ -3843,7 +3922,7 @@ while(1):
                                             movj(CleanPositionWait,0,speed_movej_fast,720,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVJ CleanPositionWait L3253 ",tm_dt)
+                                            tm_s = string_concat("TM MVJ CleanPositionWait L3332 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P5C2 RETURN CLEANPOSITIONWAIT COMPLETE")
@@ -3864,7 +3943,7 @@ while(1):
                                     movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVJ P6Put1Safe L3269 ",tm_dt)
+                                    tm_s = string_concat("TM MVJ P6Put1Safe L3348 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P6C1 PROCESS6PUT1SAFE TEMP COMPLETE")
@@ -3872,7 +3951,7 @@ while(1):
                                     movj(P6Put1,0,speed_movej,200,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVJ P6Put1 L3272 ",tm_dt)
+                                    tm_s = string_concat("TM MVJ P6Put1 L3351 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P6C1 PROCESS6PUT1 TEMP COMPLETE")
@@ -3886,7 +3965,7 @@ while(1):
                                     end
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM WAIT di70 L3278 ",tm_dt)
+                                    tm_s = string_concat("TM WAIT di70 L3357 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     set_digital_output(4,69,0,1)
@@ -3902,7 +3981,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di65 L3289 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di65 L3368 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,64,0,1)
@@ -3914,7 +3993,7 @@ while(1):
                                         movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ P6Put1Safe L3299 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ P6Put1Safe L3378 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P6C1 RETURN PROCESS6PUT1SAFE COMPLETE")
@@ -3930,7 +4009,7 @@ while(1):
                                         movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ P6Put1Safe L3310 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ P6Put1Safe L3389 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P6C2 PROCESS6PUT1SAFE TEMP COMPLETE")
@@ -3938,7 +4017,7 @@ while(1):
                                         movj(P6Put1,0,speed_movej,200,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ P6Put1 L3313 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ P6Put1 L3392 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P6C2 PROCESS6PUT1 TEMP COMPLETE")
@@ -3951,7 +4030,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di64 L3318 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di64 L3397 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,63,0,1)
@@ -3966,7 +4045,7 @@ while(1):
                                             end
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT di71 L3328 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT di71 L3407 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,70,0,1)
@@ -3976,7 +4055,7 @@ while(1):
                                                 movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVJ P6Put1Safe L3336 ",tm_dt)
+                                                tm_s = string_concat("TM MVJ P6Put1Safe L3415 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 log_message(1,"P6C2 RETURN PROCESS6PUT1SAFE COMPLETE")
@@ -3994,7 +4073,7 @@ while(1):
                                             movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVJ P6Put1Safe L3349 ",tm_dt)
+                                            tm_s = string_concat("TM MVJ P6Put1Safe L3428 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P6C3 BAVIA_WAIT COMPLETE")
@@ -4002,7 +4081,7 @@ while(1):
                                             movj(P6Put1,0,speed_movej,200,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVJ P6Put1 L3352 ",tm_dt)
+                                            tm_s = string_concat("TM MVJ P6Put1 L3431 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P6C3 BAVIA COMPLETE")
@@ -4012,7 +4091,7 @@ while(1):
                                             wait_input(4,69,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di69 L3357 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di69 L3436 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,69,0,1)
@@ -4023,7 +4102,7 @@ while(1):
                                             wait_input(4,64,1,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM WAIT_INPUT di64 L3363 ",tm_dt)
+                                            tm_s = string_concat("TM WAIT_INPUT di64 L3442 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             set_digital_output(4,64,0,1)
@@ -4033,7 +4112,7 @@ while(1):
                                             movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                             tm_now = get_system_clock()
                                             tm_dt = (tm_now - tm_prev)
-                                            tm_s = string_concat("TM MVJ P6Put1Safe L3368 ",tm_dt)
+                                            tm_s = string_concat("TM MVJ P6Put1Safe L3447 ",tm_dt)
                                             log_message(1,tm_s)
                                             tm_prev = get_system_clock()
                                             log_message(1,"P6C3 RETURN BAVIA_WAIT COMPLETE")
@@ -4044,7 +4123,7 @@ while(1):
                                                 movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVJ P6Put1Safe L3374 ",tm_dt)
+                                                tm_s = string_concat("TM MVJ P6Put1Safe L3453 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 log_message(1,"P6C4 BAVIA_WAIT COMPLETE")
@@ -4052,7 +4131,7 @@ while(1):
                                                 movj(P6Put1,0,speed_movej,200,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVJ P6Put1 L3377 ",tm_dt)
+                                                tm_s = string_concat("TM MVJ P6Put1 L3456 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 log_message(1,"P6C4 BAVIA COMPLETE")
@@ -4062,7 +4141,7 @@ while(1):
                                                 wait_input(4,63,1,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT_INPUT di63 L3382 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT_INPUT di63 L3461 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 set_digital_output(4,63,0,1)
@@ -4073,7 +4152,7 @@ while(1):
                                                 wait_input(4,70,1,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM WAIT_INPUT di70 L3388 ",tm_dt)
+                                                tm_s = string_concat("TM WAIT_INPUT di70 L3467 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 set_digital_output(4,70,0,1)
@@ -4083,7 +4162,7 @@ while(1):
                                                 movj(P6Put1Safe,0,speed_movej_fast,720,0)
                                                 tm_now = get_system_clock()
                                                 tm_dt = (tm_now - tm_prev)
-                                                tm_s = string_concat("TM MVJ P6Put1Safe L3393 ",tm_dt)
+                                                tm_s = string_concat("TM MVJ P6Put1Safe L3472 ",tm_dt)
                                                 log_message(1,tm_s)
                                                 tm_prev = get_system_clock()
                                                 log_message(1,"P6C4 RETURN BAVIA_WAIT COMPLETE")
@@ -4103,7 +4182,7 @@ while(1):
                                     movj(P7PlaceWait,0,speed_movej_fast,720,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVJ P7PlaceWait L3408 ",tm_dt)
+                                    tm_s = string_concat("TM MVJ P7PlaceWait L3487 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P7C1 PLACEWAIT COMPLETE")
@@ -4113,7 +4192,7 @@ while(1):
                                     movl(p7_place_pose,0,speed_movel,200,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVL p7_place_pose L3413 ",tm_dt)
+                                    tm_s = string_concat("TM MVL p7_place_pose L3492 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P7C1 PLACE COMPLETE")
@@ -4129,7 +4208,7 @@ while(1):
                                     end
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM WAIT di65 L3421 ",tm_dt)
+                                    tm_s = string_concat("TM WAIT di65 L3500 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     set_digital_output(4,64,0,1)
@@ -4141,7 +4220,7 @@ while(1):
                                         movl(p7_place_wait_pose,0,speed_movel_fast,3500,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p7_place_wait_pose L3431 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p7_place_wait_pose L3510 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P7C1 RETURN PLACEWAIT COMPLETE")
@@ -4149,7 +4228,7 @@ while(1):
                                         movj(HomeLocation,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ HomeLocation L3434 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ HomeLocation L3513 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P7C1 RETURN HOMELOCATION COMPLETE")
@@ -4175,7 +4254,7 @@ while(1):
                                     movl(p_unload_daotool_pose,0,speed_movel,200,0)
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM MVL p_unload_daotool_pose L3455 ",tm_dt)
+                                    tm_s = string_concat("TM MVL p_unload_daotool_pose L3534 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     log_message(1,"P8C1 UNLOAD_DAOTOOL COMPLETE")
@@ -4189,7 +4268,7 @@ while(1):
                                     end
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM WAIT di66 L3461 ",tm_dt)
+                                    tm_s = string_concat("TM WAIT di66 L3540 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                     set_digital_output(4,65,0,1)
@@ -4205,7 +4284,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di65 L3472 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di65 L3551 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,64,0,1)
@@ -4219,7 +4298,7 @@ while(1):
                                         movl(p_unload_daotool_wait_pose,0,speed_movel_fast,3500,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p_unload_daotool_wait_pose L3484 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p_unload_daotool_wait_pose L3563 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P8C1 RETURN WAIT COMPLETE")
@@ -4235,7 +4314,7 @@ while(1):
                                         movl(p_load_daotool_pose,0,speed_movel,200,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p_load_daotool_pose L3495 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p_load_daotool_pose L3574 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P8C1 LOAD_DAOTOOL COMPLETE")
@@ -4249,7 +4328,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di60 L3501 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di60 L3580 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,59,0,1)
@@ -4266,7 +4345,7 @@ while(1):
                                         end
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM WAIT di67 L3513 ",tm_dt)
+                                        tm_s = string_concat("TM WAIT di67 L3592 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         set_digital_output(4,66,0,1)
@@ -4280,7 +4359,7 @@ while(1):
                                         movl(p_load_daotool_wait_pose,0,speed_movel_fast,3500,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVL p_load_daotool_wait_pose L3525 ",tm_dt)
+                                        tm_s = string_concat("TM MVL p_load_daotool_wait_pose L3604 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P8C1 RETURN LOAD_DAOTOOL_WAIT COMPLETE")
@@ -4288,7 +4367,7 @@ while(1):
                                         movj(HomeLocation,0,speed_movej_fast,720,0)
                                         tm_now = get_system_clock()
                                         tm_dt = (tm_now - tm_prev)
-                                        tm_s = string_concat("TM MVJ HomeLocation L3528 ",tm_dt)
+                                        tm_s = string_concat("TM MVJ HomeLocation L3607 ",tm_dt)
                                         log_message(1,tm_s)
                                         tm_prev = get_system_clock()
                                         log_message(1,"P8C1 HOMELOCATION COMPLETE")
@@ -4318,7 +4397,7 @@ while(1):
                                 log_message(1,"P1 CASE1 DO28 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3553 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3632 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                                 end
@@ -4326,7 +4405,7 @@ while(1):
                                 log_message(1,"P2 CASE1 DO30 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3556 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3635 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4334,7 +4413,7 @@ while(1):
                                 log_message(1,"P2 CASE2 DO31 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3559 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3638 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4342,7 +4421,7 @@ while(1):
                                 log_message(1,"P2 CASE3 DO32 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3562 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3641 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4350,7 +4429,7 @@ while(1):
                                 log_message(1,"P2 CASE4 DO33 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3565 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3644 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4358,7 +4437,7 @@ while(1):
                                 log_message(1,"P3 CASE1 DO35 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3568 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3647 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4366,7 +4445,7 @@ while(1):
                                 log_message(1,"P3 CASE2 DO36 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3571 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3650 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4374,7 +4453,7 @@ while(1):
                                 log_message(1,"P3 CASE3 DO37 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3574 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3653 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4382,7 +4461,7 @@ while(1):
                                 log_message(1,"P3 CASE4 DO38 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3577 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3656 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4390,7 +4469,7 @@ while(1):
                                 log_message(1,"P4 CASE1 DO40 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3580 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3659 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4398,7 +4477,7 @@ while(1):
                                 log_message(1,"P4 CASE2 DO41 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3583 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3662 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4406,7 +4485,7 @@ while(1):
                                 log_message(1,"P4 CASE3 DO42 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3586 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3665 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4414,7 +4493,7 @@ while(1):
                                 log_message(1,"P4 CASE4 DO43 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3589 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3668 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4422,7 +4501,7 @@ while(1):
                                 log_message(1,"P5 CASE1 DO45 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3592 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3671 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4430,7 +4509,7 @@ while(1):
                                 log_message(1,"P5 CASE2 DO46 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3595 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3674 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4438,7 +4517,7 @@ while(1):
                                 log_message(1,"P6 CASE1 DO48 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3598 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3677 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4446,7 +4525,7 @@ while(1):
                                 log_message(1,"P6 CASE2 DO49 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3601 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3680 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4454,7 +4533,7 @@ while(1):
                                 log_message(1,"P6 CASE3 DO50 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3604 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3683 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4462,7 +4541,7 @@ while(1):
                                 log_message(1,"P6 CASE4 DO51 ON HOLD UNTIL DI17 ON")
                                 tm_now = get_system_clock()
                                 tm_dt = (tm_now - tm_prev)
-                                tm_s = string_concat("TM CASE_DONE L3607 ",tm_dt)
+                                tm_s = string_concat("TM CASE_DONE L3686 ",tm_dt)
                                 log_message(1,tm_s)
                                 tm_prev = get_system_clock()
                             end
@@ -4470,7 +4549,7 @@ while(1):
                                     log_message(1,"P7 CASE1 DO53 ON HOLD UNTIL DI17 ON")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM CASE_DONE L3610 ",tm_dt)
+                                    tm_s = string_concat("TM CASE_DONE L3689 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 end
@@ -4478,7 +4557,7 @@ while(1):
                                     log_message(1,"P8 CASE1 DO55 ON HOLD UNTIL DI17 ON")
                                     tm_now = get_system_clock()
                                     tm_dt = (tm_now - tm_prev)
-                                    tm_s = string_concat("TM CASE_DONE L3613 ",tm_dt)
+                                    tm_s = string_concat("TM CASE_DONE L3692 ",tm_dt)
                                     log_message(1,tm_s)
                                     tm_prev = get_system_clock()
                                 end

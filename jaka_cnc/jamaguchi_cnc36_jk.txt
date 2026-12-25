@@ -321,6 +321,7 @@ log_message(1,"WAIT DI90 HOME OR DI18-DI27 PROCESS ON")
 
 scan_sig = 0
 scan_sig_prev = -1
+exit_do_chk = 0
 while(1):
     # [JK_TEACH] AI18 (D5018) selects the point set on the JK_Teach page: 1 = LCLM1, 2 = LM2, 3 = THANH.
     # All sets have the same point names. The set is (re)loaded at the first scan and whenever the model changes.
@@ -805,32 +806,110 @@ while(1):
             if(active_case > 0):
                 set_digital_output(4,active_case,0,1)
             end
-            set_digital_output(4,17,0,1)
-            set_digital_output(4,18,0,1)
-            set_digital_output(4,19,0,1)
-            set_digital_output(4,20,0,1)
-            set_digital_output(4,21,0,1)
-            set_digital_output(4,22,0,1)
-            set_digital_output(4,23,0,1)
-            set_digital_output(4,24,0,1)
-            set_digital_output(4,25,0,1)
-            set_digital_output(4,26,0,1)
-            set_digital_output(4,59,0,1)
-            set_digital_output(4,60,0,1)
-            set_digital_output(4,61,0,1)
-            set_digital_output(4,62,0,1)
-            set_digital_output(4,63,0,1)
-            set_digital_output(4,64,0,1)
-            set_digital_output(4,65,0,1)
-            set_digital_output(4,66,0,1)
-            set_digital_output(4,67,0,1)
-            set_digital_output(4,68,0,1)
-            set_digital_output(4,69,0,1)
-            set_digital_output(4,70,0,1)
-            set_digital_output(4,71,0,1)
-            set_digital_output(4,74,0,1)
-            set_digital_output(4,77,0,1)
-            set_digital_output(4,79,0,1)
+            exit_do_chk = get_digital_output(4,17)
+            if(exit_do_chk == 1):
+                set_digital_output(4,17,0,1)
+            end
+            exit_do_chk = get_digital_output(4,18)
+            if(exit_do_chk == 1):
+                set_digital_output(4,18,0,1)
+            end
+            exit_do_chk = get_digital_output(4,19)
+            if(exit_do_chk == 1):
+                set_digital_output(4,19,0,1)
+            end
+            exit_do_chk = get_digital_output(4,20)
+            if(exit_do_chk == 1):
+                set_digital_output(4,20,0,1)
+            end
+            exit_do_chk = get_digital_output(4,21)
+            if(exit_do_chk == 1):
+                set_digital_output(4,21,0,1)
+            end
+            exit_do_chk = get_digital_output(4,22)
+            if(exit_do_chk == 1):
+                set_digital_output(4,22,0,1)
+            end
+            exit_do_chk = get_digital_output(4,23)
+            if(exit_do_chk == 1):
+                set_digital_output(4,23,0,1)
+            end
+            exit_do_chk = get_digital_output(4,24)
+            if(exit_do_chk == 1):
+                set_digital_output(4,24,0,1)
+            end
+            exit_do_chk = get_digital_output(4,25)
+            if(exit_do_chk == 1):
+                set_digital_output(4,25,0,1)
+            end
+            exit_do_chk = get_digital_output(4,26)
+            if(exit_do_chk == 1):
+                set_digital_output(4,26,0,1)
+            end
+            exit_do_chk = get_digital_output(4,59)
+            if(exit_do_chk == 1):
+                set_digital_output(4,59,0,1)
+            end
+            exit_do_chk = get_digital_output(4,60)
+            if(exit_do_chk == 1):
+                set_digital_output(4,60,0,1)
+            end
+            exit_do_chk = get_digital_output(4,61)
+            if(exit_do_chk == 1):
+                set_digital_output(4,61,0,1)
+            end
+            exit_do_chk = get_digital_output(4,62)
+            if(exit_do_chk == 1):
+                set_digital_output(4,62,0,1)
+            end
+            exit_do_chk = get_digital_output(4,63)
+            if(exit_do_chk == 1):
+                set_digital_output(4,63,0,1)
+            end
+            exit_do_chk = get_digital_output(4,64)
+            if(exit_do_chk == 1):
+                set_digital_output(4,64,0,1)
+            end
+            exit_do_chk = get_digital_output(4,65)
+            if(exit_do_chk == 1):
+                set_digital_output(4,65,0,1)
+            end
+            exit_do_chk = get_digital_output(4,66)
+            if(exit_do_chk == 1):
+                set_digital_output(4,66,0,1)
+            end
+            exit_do_chk = get_digital_output(4,67)
+            if(exit_do_chk == 1):
+                set_digital_output(4,67,0,1)
+            end
+            exit_do_chk = get_digital_output(4,68)
+            if(exit_do_chk == 1):
+                set_digital_output(4,68,0,1)
+            end
+            exit_do_chk = get_digital_output(4,69)
+            if(exit_do_chk == 1):
+                set_digital_output(4,69,0,1)
+            end
+            exit_do_chk = get_digital_output(4,70)
+            if(exit_do_chk == 1):
+                set_digital_output(4,70,0,1)
+            end
+            exit_do_chk = get_digital_output(4,71)
+            if(exit_do_chk == 1):
+                set_digital_output(4,71,0,1)
+            end
+            exit_do_chk = get_digital_output(4,74)
+            if(exit_do_chk == 1):
+                set_digital_output(4,74,0,1)
+            end
+            exit_do_chk = get_digital_output(4,77)
+            if(exit_do_chk == 1):
+                set_digital_output(4,77,0,1)
+            end
+            exit_do_chk = get_digital_output(4,79)
+            if(exit_do_chk == 1):
+                set_digital_output(4,79,0,1)
+            end
             active_case = 0
             active_process = 0
             door_select = -1
