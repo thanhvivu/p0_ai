@@ -326,6 +326,8 @@ exit_do_chk = 0
 acc_movej_fast = 1000
 # MoveL fast acceleration mm/s2. Must stay <= Position Acceleration Limit in Maintenance (now 5000)
 acc_movel_fast = 5000
+# MoveL 300 mm/s class (pick, place, tool station, unload) acceleration mm/s2. Limit in Maintenance is 5000
+acc_movel = 1500
 while(1):
     # [JK_TEACH] AI18 (D5018) selects the point set on the JK_Teach page: 1 = LCLM1, 2 = LM2, 3 = THANH.
     # All sets have the same point names. The set is (re)loaded at the first scan and whenever the model changes.
@@ -2869,7 +2871,7 @@ while(1):
                                 log_message(1,"P1C1 PICKWWAIT COMPLETE")
                                 log_message(1,"P1C1 MOVEL PICK START")
                                 p_pick_pose = kine_forward(Pick)
-                                movl(p_pick_pose,0,speed_movel,200,0)
+                                movl(p_pick_pose,0,speed_movel,acc_movel,0)
                                 log_message(1,"P1C1 PICK COMPLETE")
 
                                 set_digital_output(4,59,1,1)
@@ -3039,7 +3041,7 @@ while(1):
                                             log_message(1,"P2C2 MOVEL C1UNLOAD START")
                                             at_c1_unload_wait = 0
                                             p_c1_unload_pose = kine_forward(p_odd_unload)
-                                            movl(p_c1_unload_pose,0,speed_movel,200,0)
+                                            movl(p_c1_unload_pose,0,speed_movel,acc_movel,0)
                                             at_c1_unload = 1
                                             home_route_hint = 1
                                             log_message(1,"P2C2 C1UNLOAD COMPLETE")
@@ -3212,7 +3214,7 @@ while(1):
                                                 log_message(1,"P2C4 MOVEL UNLOADM2_WAIT TO UNLOADM2 START")
                                                 at_unload_m2_wait = 0
                                                 p_unload_m2_pose = kine_forward(p_even_unload)
-                                                movl(p_unload_m2_pose,0,speed_movel,200,0)
+                                                movl(p_unload_m2_pose,0,speed_movel,acc_movel,0)
                                                 at_unload_m2 = 1
                                                 home_route_hint = 2
                                                 log_message(1,"P2C4 UNLOADM2 COMPLETE")
@@ -3493,7 +3495,7 @@ while(1):
 
                                     log_message(1,"P7C1 MOVEL PLACE START")
                                     p7_place_pose = kine_forward(P7Place)
-                                    movl(p7_place_pose,0,speed_movel,200,0)
+                                    movl(p7_place_pose,0,speed_movel,acc_movel,0)
                                     log_message(1,"P7C1 PLACE COMPLETE")
 
                                     set_digital_output(4,71,0,1)
@@ -3535,7 +3537,7 @@ while(1):
                                     log_message(1,"P8C1 MOVEL UNLOAD_DAOTOOL START")
                                     # [CNC36] Straight 36.2 mm descent: MoveL (was MoveJ).
                                     p_unload_daotool_pose = kine_forward(CurUnLoadDaoTool)
-                                    movl(p_unload_daotool_pose,0,speed_movel,200,0)
+                                    movl(p_unload_daotool_pose,0,speed_movel,acc_movel,0)
                                     log_message(1,"P8C1 UNLOAD_DAOTOOL COMPLETE")
 
                                     set_digital_output(4,65,1,1)
@@ -3575,7 +3577,7 @@ while(1):
                                         log_message(1,"P8C1 MOVEL LOAD_DAOTOOL START")
                                         # [CNC36] Straight 62.4 mm descent: MoveL (was MoveJ). Joint point -> TCP pose by kine_forward.
                                         p_load_daotool_pose = kine_forward(CurLoadDaoTool)
-                                        movl(p_load_daotool_pose,0,speed_movel,200,0)
+                                        movl(p_load_daotool_pose,0,speed_movel,acc_movel,0)
                                         log_message(1,"P8C1 LOAD_DAOTOOL COMPLETE")
 
                                         set_digital_output(4,59,1,1)
