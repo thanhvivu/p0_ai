@@ -1,0 +1,26 @@
+#JK_Teach TEST 6: failure path. Asks for a model that does not exist (reply is 0). No motion.
+#Expected: log FAIL BRANCH REACHED, then an error stops the program.
+#Neither AFTER READ 7 nor AFTER READ 31 may appear in the log.
+jkt_sep = ","
+jkt_ok = 0
+jkt_res = [0]
+jkt_req = "JKM,NOMODEL,AirC2,AirC4,AirC6,AirSwitchToolC1,AirSwitchToolC3;"
+jkt_sock = socket_open("127.0.0.1",18017)
+socket_send(jkt_sock,jkt_req)
+jkt_str = socket_recv(jkt_sock,2)
+socket_close(jkt_sock)
+get_array_from_string(jkt_str,jkt_sep,jkt_res)
+jkt_num = get_length(jkt_res)
+if(jkt_num == 32):
+    if(jkt_res[0] == 7017 && jkt_res[31] == 7017):
+        jkt_ok = 1
+    end
+end
+if(jkt_ok == 0):
+    log_message(1,"FAIL BRANCH REACHED")
+    jkt_res = [0]
+    jkt_chk = jkt_res[7]
+    log_message(1,"AFTER READ 7 SHOULD NOT APPEAR")
+end
+jkt_chk = jkt_res[31]
+log_message(1,"AFTER READ 31 SHOULD NOT APPEAR")
