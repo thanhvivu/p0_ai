@@ -203,3 +203,4 @@ do bộ điều khiển JAKA tự bật theo vùng vẽ trong cấu hình → b�
 - 2026-12-25: Thêm `jaka_cnc/do_thoi_gian/` (kế hoạch đo thời gian các khâu, test 0 in số ra log, test chi phí sleep). Chưa chạy trên robot. Bước kế: người dùng chạy test 0 rồi tạo bản đo từ jamaguchi_cnc36_jk.txt.
 - 2026-12-25: Người dùng chốt: dùng cú pháp manual V1.1 (App 1.7.2) khi tra jaka-syntax; ghi vào CLAUDE.md. Test in số ra log sửa theo V1.1 (thêm khối sprintf).
 - 2026-12-25: Test 0 trên robot thật: sprintf va string_concat deu in duoc so; sleep 0.1 = 136 ms. Tao `do_thoi_gian/tao_ban_do.py` + `jamaguchi_cnc36_jk_do.txt` (173 moc thoi gian, can bang if/while 519:519). Chua chay tren robot; buoc ke: chay 2-3 chu trinh, gui log.
+- 2026-12-25: Đo lần 1 trên robot thật (3 chu trình, 264 mốc TM): chu trình ~54 s; chuyển động 76 %, chờ DI xác nhận 11 %, chọn process 8 %, bàn giao DI17 5 %. Chi tiết `jaka_cnc/do_thoi_gian/KET_QUA_2026-12-25.md`. AI3 chưa ghi lại.
