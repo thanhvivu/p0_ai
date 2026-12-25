@@ -322,6 +322,8 @@ log_message(1,"WAIT DI90 HOME OR DI18-DI27 PROCESS ON")
 scan_sig = 0
 scan_sig_prev = -1
 exit_do_chk = 0
+# MoveJ fast acceleration deg/s2. Must stay <= Joint and Posture Acceleration Limit in Maintenance (now 1000)
+acc_movej_fast = 1000
 while(1):
     # [JK_TEACH] AI18 (D5018) selects the point set on the JK_Teach page: 1 = LCLM1, 2 = LM2, 3 = THANH.
     # All sets have the same point names. The set is (re)loaded at the first scan and whenever the model changes.
@@ -763,7 +765,7 @@ while(1):
                 log_message(1,"DI16 EXIT PROCESS BY SAFE REVERSE PATH")
                 if(door_select == 1):
                     log_message(1,"EXIT VIA SELECTED DOORC1")
-                    movj(p_odd_door,0,speed_movej_fast,720,0)
+                    movj(p_odd_door,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_hint = 0
                     at_c1_load_wait = 0
                     at_c1_load = 0
@@ -779,7 +781,7 @@ while(1):
                 end
                 if(door_select == 2):
                     log_message(1,"EXIT VIA SELECTED DOORC2")
-                    movj(p_even_door,0,speed_movej_fast,720,0)
+                    movj(p_even_door,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_hint = 0
                     at_c1_load_wait = 0
                     at_c1_load = 0
@@ -794,7 +796,7 @@ while(1):
                     at_air_c2 = 0
                 end
                 if(exit_at_home == 1):
-                    movj(HomeLocation,0,speed_movej_fast,720,0)
+                    movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                     log_message(1,"DI16 HOMELOCATION COMPLETE")
                 else:
                     log_message(1,"P2 P3 P4 EXIT COMPLETE AT SELECTED DOOR NO HOME MOVE")
@@ -1794,7 +1796,7 @@ while(1):
                     door_c1_keep_j6_joint[2] = p_odd_door[2]
                     door_c1_keep_j6_joint[3] = p_odd_door[3]
                     door_c1_keep_j6_joint[4] = p_odd_door[4]
-                    movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
+                    movj(door_c1_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE DOORC1 COMPLETE")
                 end
@@ -1817,7 +1819,7 @@ while(1):
                     door_c1_keep_j6_joint[2] = p_odd_door[2]
                     door_c1_keep_j6_joint[3] = p_odd_door[3]
                     door_c1_keep_j6_joint[4] = p_odd_door[4]
-                    movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
+                    movj(door_c1_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE DOORC1 COMPLETE")
                 end
@@ -1862,7 +1864,7 @@ while(1):
                     door_c2_keep_j6_joint[2] = p_even_door[2]
                     door_c2_keep_j6_joint[3] = p_even_door[3]
                     door_c2_keep_j6_joint[4] = p_even_door[4]
-                    movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
+                    movj(door_c2_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE DOORC2 COMPLETE")
                 end
@@ -1885,7 +1887,7 @@ while(1):
                     door_c2_keep_j6_joint[2] = p_even_door[2]
                     door_c2_keep_j6_joint[3] = p_even_door[3]
                     door_c2_keep_j6_joint[4] = p_even_door[4]
-                    movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
+                    movj(door_c2_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE DOORC2 COMPLETE")
                 end
@@ -1903,20 +1905,20 @@ while(1):
                     door_c2_keep_j6_joint[2] = p_even_door[2]
                     door_c2_keep_j6_joint[3] = p_even_door[3]
                     door_c2_keep_j6_joint[4] = p_even_door[4]
-                    movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
+                    movj(door_c2_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     at_air_c2 = 0
                     log_message(1,"HOME ROUTE DOORC2 COMPLETE")
                 end
                 if(home_match_code == 17):
                     log_message(1,"HOME ROUTE LOAD_DAOTOOL SEGMENT TO LOAD_DAOTOOL_WAIT")
-                    movj(CurLoadDaoToolWait,0,speed_movej_fast,720,0)
+                    movj(CurLoadDaoToolWait,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE LOAD_DAOTOOL_WAIT COMPLETE")
                 end
                 if(home_match_code == 18):
                     log_message(1,"HOME ROUTE UNLOAD_DAOTOOL SEGMENT TO UNLOAD_DAOTOOL_WAIT")
-                    movj(CurUnLoadDaoToolWait,0,speed_movej_fast,720,0)
+                    movj(CurUnLoadDaoToolWait,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE UNLOAD_DAOTOOL_WAIT COMPLETE")
                 end
@@ -1926,7 +1928,7 @@ while(1):
                     home_p7_wait_pose = kine_forward(P7PlaceWait)
                     movl(home_p7_wait_pose,0,speed_movel_fast,3500,0)
                     log_message(1,"HOME ROUTE PROCESS7 PLACEWAIT COMPLETE")
-                    movj(HomeLocation,0,speed_movej_fast,720,0)
+                    movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                     home_already_home = 1
                     home_route_door_done = 1
                     log_message(1,"HOME ROUTE PROCESS7 HOMELOCATION COMPLETE")
@@ -1942,7 +1944,7 @@ while(1):
                         door_c1_keep_j6_joint[2] = p_odd_door[2]
                         door_c1_keep_j6_joint[3] = p_odd_door[3]
                         door_c1_keep_j6_joint[4] = p_odd_door[4]
-                        movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
+                        movj(door_c1_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                         home_route_door_done = 1
                     end
                     if(ai16_home_door == 2):
@@ -1953,7 +1955,7 @@ while(1):
                         door_c2_keep_j6_joint[2] = p_even_door[2]
                         door_c2_keep_j6_joint[3] = p_even_door[3]
                         door_c2_keep_j6_joint[4] = p_even_door[4]
-                        movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
+                        movj(door_c2_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                         home_route_door_done = 1
                     end
                 end
@@ -1968,7 +1970,7 @@ while(1):
                         door_c1_keep_j6_joint[2] = p_odd_door[2]
                         door_c1_keep_j6_joint[3] = p_odd_door[3]
                         door_c1_keep_j6_joint[4] = p_odd_door[4]
-                        movj(door_c1_keep_j6_joint,0,speed_movej_fast,720,0)
+                        movj(door_c1_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                         home_route_door_done = 1
                     end
                     if(home_route_hint == 2):
@@ -1979,7 +1981,7 @@ while(1):
                         door_c2_keep_j6_joint[2] = p_even_door[2]
                         door_c2_keep_j6_joint[3] = p_even_door[3]
                         door_c2_keep_j6_joint[4] = p_even_door[4]
-                        movj(door_c2_keep_j6_joint,0,speed_movej_fast,720,0)
+                        movj(door_c2_keep_j6_joint,0,speed_movej_fast,acc_movej_fast,0)
                         home_route_door_done = 1
                     end
                 end
@@ -1989,7 +1991,7 @@ while(1):
                 if(home_route_door_done == 0):
                     log_message(2,"HOME NO SPECIAL POINT OR DANGER REGION")
                     log_message(1,"HOME UNKNOWN POSITION MOVEJ HOME DIRECT START")
-                    movj(HomeLocation,0,speed_movej_fast,720,0)
+                    movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                     home_route_door_done = 1
                     home_already_home = 1
                     log_message(1,"HOME UNKNOWN POSITION HOMELOCATION COMPLETE")
@@ -1997,7 +1999,7 @@ while(1):
                 if(home_route_door_done == 1):
                     if(home_already_home == 0):
                         log_message(1,"HOME PROCESS MOVEJ HOMELOCATION START")
-                        movj(HomeLocation,0,speed_movej_fast,720,0)
+                        movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                         log_message(1,"HOME PROCESS HOMELOCATION COMPLETE")
                     else:
                         log_message(1,"HOME PROCESS ALREADY AT HOMELOCATION")
@@ -2176,7 +2178,7 @@ while(1):
                     set_digital_output(4,22,1,1)
                     log_message(1,"CURRENT P6 AO2 6 DO23 ON")
                     log_message(1,"P6 MOVEJ PROCESS6SAFE TEMP START")
-                    movj(P6Safe,0,speed_movej_fast,720,0)
+                    movj(P6Safe,0,speed_movej_fast,acc_movej_fast,0)
                     log_message(1,"P6 PROCESS6SAFE TEMP COMPLETE")
                     log_message(1,"WAIT DI48 ON OR DI49 ON OR DI50 ON OR DI51 ON")
                 end
@@ -2304,10 +2306,10 @@ while(1):
                     end
                     if(door_select == 1):
                         log_message(1,"DI83 ON ENTRY MOVEJ DOORC1")
-                        movj(p_odd_door,0,speed_movej_fast,720,0)
+                        movj(p_odd_door,0,speed_movej_fast,acc_movej_fast,0)
                     else:
                         log_message(1,"DI84 ON ENTRY MOVEJ DOORC2")
-                        movj(p_even_door,0,speed_movej_fast,720,0)
+                        movj(p_even_door,0,speed_movej_fast,acc_movej_fast,0)
                     end
                     if(active_process == 2):
                         log_message(1,"WAIT DI30 ON OR DI31 ON OR DI32 ON OR DI33 ON")
@@ -2861,7 +2863,7 @@ while(1):
                                 log_message(1,"CURRENT P1 CASE1 RUN")
                                 log_message(1,"P1C1 MOVEJ PICKWWAIT START")
                                 # Pass-through wait point; exact stop is required at PICK below.
-                                movj(PickTrueAxis,0,speed_movej_fast,720,10)
+                                movj(PickTrueAxis,0,speed_movej_fast,acc_movej_fast,10)
                                 log_message(1,"P1C1 PICKWWAIT COMPLETE")
                                 log_message(1,"P1C1 MOVEL PICK START")
                                 p_pick_pose = kine_forward(Pick)
@@ -2903,7 +2905,7 @@ while(1):
                                         # Step 1: Move to AirC1v1, then run DO74/DI74.
                                         log_message(1,"P2C1 ENTRY MOVEJ AIRC1V1 START")
                                         p_air_c1v1_pose = kine_forward(p_odd_air_v1)
-                                        movj(p_odd_air_v1,0,speed_movej_fast,720,0)
+                                        movj(p_odd_air_v1,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P2C1 AIRC1V1 COMPLETE")
 
                                         set_digital_output(4,73,1,1)
@@ -2931,7 +2933,7 @@ while(1):
                                         p_c1_load_wait_pose = kine_forward(p_odd_load_wait)
                                         p_c1_load_wait_pose = pose_add(p_c1_load_wait_pose,p_odd_user_x_offset)
                                         p_c1_load_wait_offset_joint = kine_inverse(p_odd_load_wait,p_c1_load_wait_pose)
-                                        movj(p_c1_load_wait_offset_joint,0,speed_movej_fast,720,10)
+                                        movj(p_c1_load_wait_offset_joint,0,speed_movej_fast,acc_movej_fast,10)
                                         at_c1_load_wait = 1
                                         home_route_hint = 1
                                         log_message(1,"P2C1 C1LOADWAIT COMPLETE")
@@ -3001,7 +3003,7 @@ while(1):
                                             # Step 1: Move to AirC1v1, then run DO74/DI74.
                                             log_message(1,"P2C2 ENTRY MOVEJ AIRC1V1 START")
                                             p_air_c1v1_pose = kine_forward(p_odd_air_v1)
-                                            movj(p_odd_air_v1,0,speed_movej_fast,720,0)
+                                            movj(p_odd_air_v1,0,speed_movej_fast,acc_movej_fast,0)
                                             log_message(1,"P2C2 AIRC1V1 COMPLETE")
 
                                             set_digital_output(4,73,1,1)
@@ -3026,7 +3028,7 @@ while(1):
 
                                             log_message(1,"P2C2 MOVEJ C1UNLOADWAIT START")
                                             # Blend only at the approach wait point.
-                                            movj(p_odd_unload_wait,0,speed_movej_fast,720,10)
+                                            movj(p_odd_unload_wait,0,speed_movej_fast,acc_movej_fast,10)
                                             at_c1_unload_wait = 1
                                             home_route_hint = 1
                                             log_message(1,"P2C2 C1UNLOADWAIT COMPLETE")
@@ -3072,7 +3074,7 @@ while(1):
                                             # Step 1: Move to AirC2v1, then run DO74/DI74.
                                             log_message(1,"P2C3 ENTRY MOVEJ AIRC2V1 START")
                                             p_air_c2v1_pose = kine_forward(p_even_air_v1)
-                                            movj(p_even_air_v1,0,speed_movej_fast,720,0)
+                                            movj(p_even_air_v1,0,speed_movej_fast,acc_movej_fast,0)
                                             log_message(1,"P2C3 AIRC2V1 COMPLETE")
 
                                             set_digital_output(4,73,1,1)
@@ -3101,7 +3103,7 @@ while(1):
                                             p_load_m2_wait_pose = kine_forward(p_even_load_wait)
                                             p_load_m2_wait_pose = pose_add(p_load_m2_wait_pose,p_even_user_x_offset)
                                             p_load_m2_wait_offset_joint = kine_inverse(p_even_load_wait,p_load_m2_wait_pose)
-                                            movj(p_load_m2_wait_offset_joint,0,speed_movej_fast,720,10)
+                                            movj(p_load_m2_wait_offset_joint,0,speed_movej_fast,acc_movej_fast,10)
                                             at_load_m2_wait = 1
                                             home_route_hint = 2
                                             log_message(1,"P2C3 LOADM2_WAIT COMPLETE")
@@ -3173,7 +3175,7 @@ while(1):
                                                 # Step 1: Move to AirC2v1, then run DO74/DI74.
                                                 log_message(1,"P2C4 ENTRY MOVEJ AIRC2V1 START")
                                                 p_air_c2v1_pose = kine_forward(p_even_air_v1)
-                                                movj(p_even_air_v1,0,speed_movej_fast,720,0)
+                                                movj(p_even_air_v1,0,speed_movej_fast,acc_movej_fast,0)
                                                 log_message(1,"P2C4 AIRC2V1 COMPLETE")
 
                                                 set_digital_output(4,73,1,1)
@@ -3199,7 +3201,7 @@ while(1):
                                                 log_message(1,"P2C4 MOVEJ UNLOADM2_WAIT START")
                                                 at_air_c2 = 0
                                                 # Blend only at the approach wait point.
-                                                movj(p_even_unload_wait,0,speed_movej_fast,720,10)
+                                                movj(p_even_unload_wait,0,speed_movej_fast,acc_movej_fast,10)
                                                 at_unload_m2_wait = 1
                                                 home_route_hint = 2
                                                 log_message(1,"P2C4 UNLOADM2_WAIT COMPLETE")
@@ -3253,7 +3255,7 @@ while(1):
                                 if(active_case == 44):
                                     log_message(1,"CURRENT P5 CASE1 PUT CLEAN UNIT RUN")
                                     log_message(1,"P5C1 MOVEJ CLEANPOSITIONWAIT START")
-                                    movj(CleanPositionWait,0,speed_movej_fast,720,0)
+                                    movj(CleanPositionWait,0,speed_movej_fast,acc_movej_fast,0)
                                     log_message(1,"P5C1 CLEANPOSITIONWAIT COMPLETE")
 
                                     log_message(1,"P5C1 MOVEJ CLEANPOSITION START")
@@ -3284,11 +3286,11 @@ while(1):
                                     if(case_motion_ok == 1):
                                         log_message(1,"P5C1 DI68 ON DO68 OFF CLAMP COMPLETE")
                                         log_message(1,"P5C1 RETURN CLEANPOSITIONWAIT START")
-                                        movj(CleanPositionWait,0,speed_movej_fast,720,0)
+                                        movj(CleanPositionWait,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P5C1 RETURN CLEANPOSITIONWAIT COMPLETE")
 
                                         log_message(1,"P5C1 MOVEJ HOMELOCATION START")
-                                        movj(HomeLocation,0,speed_movej_fast,720,0)
+                                        movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P5C1 HOMELOCATION COMPLETE")
                                     else:
                                         set_digital_output(4,64,0,1)
@@ -3299,7 +3301,7 @@ while(1):
                                     if(active_case == 45):
                                         log_message(1,"CURRENT P5 CASE2 GET CLEAN UNIT RUN")
                                         log_message(1,"P5C2 MOVEJ CLEANPOSITIONWAIT START")
-                                        movj(CleanPositionWait,0,speed_movej_fast,720,0)
+                                        movj(CleanPositionWait,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P5C2 CLEANPOSITIONWAIT COMPLETE")
                                         log_message(1,"P5C2 MOVEJ CLEANPOSITION START")
                                         movj(CleanPosition,0,speed_movej,200,0)
@@ -3329,7 +3331,7 @@ while(1):
                                         if(case_motion_ok == 1):
                                             log_message(1,"P5C2 DI69 ON DO69 OFF UNCLAMP COMPLETE")
                                             log_message(1,"P5C2 RETURN CLEANPOSITIONWAIT START")
-                                            movj(CleanPositionWait,0,speed_movej_fast,720,0)
+                                            movj(CleanPositionWait,0,speed_movej_fast,acc_movej_fast,0)
                                             log_message(1,"P5C2 RETURN CLEANPOSITIONWAIT COMPLETE")
                                         else:
                                             set_digital_output(4,63,0,1)
@@ -3345,7 +3347,7 @@ while(1):
                                 if(active_case == 47):
                                     log_message(1,"CURRENT P6 CASE1 PUT BAVIA RUN")
                                     log_message(1,"P6C1 MOVEJ PROCESS6PUT1SAFE TEMP START")
-                                    movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                    movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                     log_message(1,"P6C1 PROCESS6PUT1SAFE TEMP COMPLETE")
                                     log_message(1,"P6C1 MOVEJ PROCESS6PUT1 TEMP START")
                                     movj(P6Put1,0,speed_movej,200,0)
@@ -3375,7 +3377,7 @@ while(1):
                                     if(case_motion_ok == 1):
                                         log_message(1,"P6C1 DI65 ON DO65 OFF UNCLAMP TOOL UNLOAD ACCEPTED")
                                         log_message(1,"P6C1 RETURN PROCESS6PUT1SAFE START")
-                                        movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                        movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P6C1 RETURN PROCESS6PUT1SAFE COMPLETE")
                                     else:
                                         set_digital_output(4,64,0,1)
@@ -3386,7 +3388,7 @@ while(1):
                                     if(active_case == 48):
                                         log_message(1,"CURRENT P6 CASE2 GET BAVIA RUN")
                                         log_message(1,"P6C2 MOVEJ PROCESS6PUT1SAFE TEMP START")
-                                        movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                        movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P6C2 PROCESS6PUT1SAFE TEMP COMPLETE")
                                         log_message(1,"P6C2 MOVEJ PROCESS6PUT1 TEMP START")
                                         movj(P6Put1,0,speed_movej,200,0)
@@ -3412,7 +3414,7 @@ while(1):
                                             if(case_motion_ok == 1):
                                                 log_message(1,"P6C2 DI71 ON DO71 OFF UNCLAMP BAVIA ACCEPTED")
                                                 log_message(1,"P6C2 RETURN PROCESS6PUT1SAFE START")
-                                                movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                                movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                                 log_message(1,"P6C2 RETURN PROCESS6PUT1SAFE COMPLETE")
                                             else:
                                                 log_message(2,"P6C2 ABORTED DO71 OFF")
@@ -3425,7 +3427,7 @@ while(1):
                                         if(active_case == 49):
                                             log_message(1,"CURRENT P6 CASE3 PUT BAVIA RUN SHARED POINTS")
                                             log_message(1,"P6C3 MOVEJ BAVIA_WAIT START")
-                                            movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                            movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                             log_message(1,"P6C3 BAVIA_WAIT COMPLETE")
                                             log_message(1,"P6C3 MOVEJ BAVIA START")
                                             movj(P6Put1,0,speed_movej,200,0)
@@ -3444,13 +3446,13 @@ while(1):
                                             log_message(1,"P6C3 DI65 ON DO65 OFF UNCLAMP TOOL UNLOAD ACCEPTED")
 
                                             log_message(1,"P6C3 RETURN BAVIA_WAIT START")
-                                            movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                            movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                             log_message(1,"P6C3 RETURN BAVIA_WAIT COMPLETE")
                                         else:
                                             if(active_case == 50):
                                                 log_message(1,"CURRENT P6 CASE4 GET BAVIA RUN SHARED POINTS")
                                                 log_message(1,"P6C4 MOVEJ BAVIA_WAIT START")
-                                                movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                                movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                                 log_message(1,"P6C4 BAVIA_WAIT COMPLETE")
                                                 log_message(1,"P6C4 MOVEJ BAVIA START")
                                                 movj(P6Put1,0,speed_movej,200,0)
@@ -3469,7 +3471,7 @@ while(1):
                                                 log_message(1,"P6C4 DI71 ON DO71 OFF UNCLAMP BAVIA ACCEPTED")
 
                                                 log_message(1,"P6C4 RETURN BAVIA_WAIT START")
-                                                movj(P6Put1Safe,0,speed_movej_fast,720,0)
+                                                movj(P6Put1Safe,0,speed_movej_fast,acc_movej_fast,0)
                                                 log_message(1,"P6C4 RETURN BAVIA_WAIT COMPLETE")
                                             else:
                                                 case_motion_ok = 0
@@ -3484,7 +3486,7 @@ while(1):
                                     log_message(1,"CURRENT P7 CASE1 PUT INSPECTION RUN")
                                     # The previous Process ends at HomeLocation: go straight to PlaceWait, no Door.
                                     log_message(1,"P7C1 MOVEJ PLACEWAIT START")
-                                    movj(P7PlaceWait,0,speed_movej_fast,720,10)
+                                    movj(P7PlaceWait,0,speed_movej_fast,acc_movej_fast,10)
                                     log_message(1,"P7C1 PLACEWAIT COMPLETE")
 
                                     log_message(1,"P7C1 MOVEL PLACE START")
@@ -3510,7 +3512,7 @@ while(1):
                                         movl(p7_place_wait_pose,0,speed_movel_fast,3500,20)
                                         log_message(1,"P7C1 RETURN PLACEWAIT COMPLETE")
                                         log_message(1,"P7C1 RETURN MOVEJ HOMELOCATION START")
-                                        movj(HomeLocation,0,speed_movej_fast,720,0)
+                                        movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P7C1 RETURN HOMELOCATION COMPLETE")
                                     else:
                                         set_digital_output(4,64,0,1)
@@ -3525,7 +3527,7 @@ while(1):
                                     log_message(1,"CURRENT P8 CASE1 CHANGE TOOL RUN")
                                     log_message(1,"P8C1 MOVEJ UNLOAD_DAOTOOL_WAIT START")
                                     # Pass through the wait point toward the exact tool point.
-                                    movj(CurUnLoadDaoToolWait,0,speed_movej_fast,720,20)
+                                    movj(CurUnLoadDaoToolWait,0,speed_movej_fast,acc_movej_fast,20)
                                     log_message(1,"P8C1 UNLOAD_DAOTOOL_WAIT COMPLETE")
 
                                     log_message(1,"P8C1 MOVEL UNLOAD_DAOTOOL START")
@@ -3563,10 +3565,10 @@ while(1):
                                         movl(p_unload_daotool_wait_pose,0,speed_movel_fast,3500,20)
                                         log_message(1,"P8C1 RETURN WAIT COMPLETE")
                                         log_message(1,"P8C1 MOVEJ TRUNGGIAN_UNLOAD START")
-                                        movj(TrungGianUnload,0,speed_movej_fast,720,100)
+                                        movj(TrungGianUnload,0,speed_movej_fast,acc_movej_fast,100)
                                         log_message(1,"P8C1 TRUNGGIAN_UNLOAD COMPLETE")
                                         log_message(1,"P8C1 MOVEJ LOAD_DAOTOOL_WAIT START")
-                                        movj(CurLoadDaoToolWait,0,speed_movej_fast,720,20)
+                                        movj(CurLoadDaoToolWait,0,speed_movej_fast,acc_movej_fast,20)
                                         log_message(1,"P8C1 LOAD_DAOTOOL_WAIT COMPLETE")
                                         log_message(1,"P8C1 MOVEL LOAD_DAOTOOL START")
                                         # [CNC36] Straight 62.4 mm descent: MoveL (was MoveJ). Joint point -> TCP pose by kine_forward.
@@ -3604,7 +3606,7 @@ while(1):
                                         movl(p_load_daotool_wait_pose,0,speed_movel_fast,3500,20)
                                         log_message(1,"P8C1 RETURN LOAD_DAOTOOL_WAIT COMPLETE")
                                         log_message(1,"P8C1 MOVEJ HOMELOCATION START")
-                                        movj(HomeLocation,0,speed_movej_fast,720,0)
+                                        movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
                                         log_message(1,"P8C1 HOMELOCATION COMPLETE")
                                     else:
                                         set_digital_output(4,59,0,1)
