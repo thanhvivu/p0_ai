@@ -325,6 +325,8 @@ scan_sig_prev = -1
 exit_do_chk = 0
 # MoveJ fast acceleration deg/s2. Must stay <= Joint and Posture Acceleration Limit in Maintenance (now 1000)
 acc_movej_fast = 1000
+# Gentler MoveJ acceleration for the final MoveJ back to HomeLocation (J3 collision seen at 2026-12-28 at 1000)
+acc_movej_home = 720
 # MoveL fast acceleration mm/s2. Must stay <= Position Acceleration Limit in Maintenance (now 5000)
 acc_movel_fast = 5000
 # MoveL 300 mm/s class (pick, place, tool station, unload) acceleration mm/s2. Limit in Maintenance is 5000
@@ -794,7 +796,7 @@ while(1):
                     at_air_c2 = 0
                 end
                 if(exit_at_home == 1):
-                    movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
+                    movj(HomeLocation,0,speed_movej_fast,acc_movej_home,0)
                 end
             else:
                 log_message(2,"DI16 CASE NOT COMPLETE HOME MOVE SKIPPED")
@@ -1885,7 +1887,7 @@ while(1):
                 end
                 if(home_route_door_done == 1):
                     if(home_already_home == 0):
-                        movj(HomeLocation,0,speed_movej_fast,acc_movej_fast,0)
+                        movj(HomeLocation,0,speed_movej_fast,acc_movej_home,0)
                     end
                     at_c1_load_wait = 0
                     at_c1_load = 0
