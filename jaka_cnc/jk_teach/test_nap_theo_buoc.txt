@@ -1,0 +1,43 @@
+#JK_Teach TEST 2: same statements as the loader of jamaguchi_cnc36_jk, one group, STEP log after each. No motion.
+#The last STEP that appears in the log is the last good one; the next statement is the one that fails.
+jkt_sep = ","
+jkt_ok = 0
+jkt_res = [0]
+jkt_req = "JKM,THANH,AirC2,AirC4,AirC6,AirSwitchToolC1,AirSwitchToolC3;"
+jkt_sock = socket_open("127.0.0.1",18017)
+socket_send(jkt_sock,jkt_req)
+jkt_str = socket_recv(jkt_sock,2)
+socket_close(jkt_sock)
+get_array_from_string(jkt_str,jkt_sep,jkt_res)
+jkt_num = get_length(jkt_res)
+log_message(1,"STEP 1 RECEIVED")
+if(jkt_num == 32):
+    if(jkt_res[0] == 7017 && jkt_res[31] == 7017):
+        jkt_ok = 1
+    end
+end
+log_message(1,"STEP 2 CHECK DONE")
+if(jkt_ok == 1):
+    log_message(1,"STEP 3 JKT OK IS 1")
+else:
+    log_message(2,"STEP 3 JKT OK IS 0")
+end
+jkt_chk = jkt_res[31]
+log_message(1,"STEP 4 READ INDEX 31 DONE")
+while(jkt_ok == 0):
+    sleep(1)
+end
+log_message(1,"STEP 5 WHILE SKIPPED")
+AirC2 = jkt_res[1:7:1]
+AirC4 = jkt_res[7:13:1]
+AirC6 = jkt_res[13:19:1]
+AirSwitchToolC1 = jkt_res[19:25:1]
+AirSwitchToolC3 = jkt_res[25:31:1]
+log_message(1,"STEP 6 SLICE ASSIGN DONE")
+jkt_group = 1
+while(jkt_group <= 2):
+    jkt_group = (jkt_group + 1)
+end
+log_message(1,"STEP 7 LOOP DONE")
+jkt_model = "THANH"
+log_message(1,"STEP 8 STRING ASSIGN DONE")

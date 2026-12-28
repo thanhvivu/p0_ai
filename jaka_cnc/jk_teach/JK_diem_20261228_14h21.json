@@ -1,0 +1,3715 @@
+{
+ "models": {
+  "LM2": {
+   "AirSwitchToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.779,
+     140.801,
+     37.502,
+     183.327,
+     -271.298,
+     -44.867
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     55.659,
+     126.993,
+     65.379,
+     166.557,
+     -258.042,
+     -47.17
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     47.659,
+     126.908,
+     63.428,
+     169.998,
+     -267.403,
+     -45.733
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirSwitchToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.333,
+     142.075,
+     36.696,
+     180.755,
+     -269.211,
+     -44.855
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     49.755,
+     127.162,
+     64.861,
+     168.691,
+     -263.522,
+     -44.528
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirSwitchToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.75,
+     141.702,
+     35.665,
+     183.297,
+     -269.251,
+     -44.837
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -4.528,
+     93.283,
+     99.187,
+     170.278,
+     -139.31,
+     -43.411
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -4.528,
+     93.283,
+     99.187,
+     170.278,
+     -139.31,
+     -43.411
+    ],
+    "time": "",
+    "tool": null
+   },
+   "Pick": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -62.405,
+     145.03,
+     22.878,
+     191.227,
+     -197.991,
+     -47.136
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC135": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -126.687,
+     83.807,
+     112.098,
+     163.645,
+     -261.426,
+     -44.917
+    ],
+    "time": "",
+    "tool": null
+   },
+   "CleanPositionWait": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     93.491,
+     37.63,
+     -55.238,
+     18.328,
+     -133.815,
+     135.255
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.745,
+     76.47,
+     109.712,
+     82.474,
+     -89.088,
+     -323.748
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.745,
+     76.47,
+     109.712,
+     82.474,
+     -89.088,
+     -323.748
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.745,
+     76.47,
+     109.712,
+     82.474,
+     -89.088,
+     -323.748
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     60.643,
+     74.19,
+     123.531,
+     160.43,
+     -250.906,
+     -45.996
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     61.771,
+     71.981,
+     126.453,
+     162.026,
+     -251.769,
+     -46.291
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     82.806,
+     67.797,
+     128.293,
+     165.476,
+     -230.174,
+     -49.001
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     44.46,
+     126.671,
+     63.078,
+     173.038,
+     -271.439,
+     45.159
+    ],
+    "time": "",
+    "tool": null
+   },
+   "TrungGianUnload": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -13.614,
+     106.581,
+     53.951,
+     195.463,
+     -148.333,
+     -48.906
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P7PlaceWait": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -3.34,
+     127.925,
+     51.937,
+     180.763,
+     -249.089,
+     134.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -139.164,
+     143.207,
+     34.071,
+     181.804,
+     -276.446,
+     -135.744
+    ],
+    "time": "",
+    "tool": null
+   },
+   "CleanPosition": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     93.726,
+     34.536,
+     -64.383,
+     29.319,
+     -133.809,
+     135.219
+    ],
+    "time": "",
+    "tool": null
+   },
+   "PickTrueAxis": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -62.401,
+     150.756,
+     5.576,
+     202.804,
+     -197.987,
+     -47.136
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Put1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -19.22,
+     129.251,
+     53.818,
+     176.378,
+     -244.126,
+     -226.929
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -4.527,
+     94.704,
+     103.982,
+     164.062,
+     -139.308,
+     -43.411
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -4.527,
+     94.704,
+     103.982,
+     164.062,
+     -139.308,
+     -43.411
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.736,
+     76.195,
+     102.571,
+     89.89,
+     -89.088,
+     -323.738
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Safe": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -45,
+     56.711,
+     106.885,
+     194.14,
+     -264.961,
+     -45
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -4.527,
+     94.704,
+     103.982,
+     164.062,
+     -139.308,
+     -43.411
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -132.689,
+     136.292,
+     46.682,
+     175.569,
+     -268.491,
+     44.188
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.687,
+     125.59,
+     66.745,
+     168.078,
+     -256.011,
+     46.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -133.893,
+     139.55,
+     40.476,
+     179.501,
+     -269.706,
+     42.507
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.479,
+     125.291,
+     65.404,
+     172.1,
+     -265.427,
+     45.452
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.295,
+     136.873,
+     45.456,
+     177.278,
+     -271.724,
+     43.18
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     51.366,
+     123.551,
+     66.906,
+     170.706,
+     -262.033,
+     42.955
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     44.5,
+     125.315,
+     67.996,
+     165.108,
+     -272.036,
+     -136.019
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.516,
+     138.365,
+     43.397,
+     177.233,
+     -272.541,
+     -135.415
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     45.617,
+     123.572,
+     69.748,
+     164.138,
+     -268.11,
+     -135.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.525,
+     139.749,
+     40.03,
+     178.886,
+     -275.807,
+     -135.674
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.557,
+     126.032,
+     66.835,
+     165.675,
+     -263.168,
+     -135.184
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.736,
+     76.195,
+     102.571,
+     89.89,
+     -89.088,
+     -323.738
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.291,
+     141.689,
+     36.392,
+     181.445,
+     -274.103,
+     42.543
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -4.528,
+     93.283,
+     99.187,
+     170.278,
+     -139.31,
+     -43.411
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     51.862,
+     125.756,
+     66.48,
+     168.169,
+     -261.836,
+     46.375
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P7Place": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -3.337,
+     133.602,
+     70.7,
+     156.323,
+     -249.085,
+     134.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.838,
+     132.338,
+     51.51,
+     177.782,
+     -271.357,
+     -44.869
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     47.426,
+     123.694,
+     66.697,
+     171.296,
+     -266.49,
+     -45.723
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.171,
+     119.474,
+     75.063,
+     166.178,
+     -263.106,
+     -44.523
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.312,
+     136.943,
+     45.58,
+     177.004,
+     -269.19,
+     -44.856
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.051,
+     136.425,
+     45.61,
+     178.666,
+     -269.213,
+     -44.836
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     56.198,
+     122.439,
+     71.85,
+     164.637,
+     -257.503,
+     -47.18
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     46.194,
+     124.544,
+     65.266,
+     171.342,
+     -267.204,
+     42.85
+    ],
+    "time": "",
+    "tool": null
+   },
+   "HomeLocation": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -45,
+     56.711,
+     106.885,
+     194.14,
+     -264.961,
+     -45
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.736,
+     76.195,
+     102.571,
+     89.89,
+     -89.088,
+     -323.738
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -140.617,
+     139.643,
+     40.256,
+     179.706,
+     -277.047,
+     43.217
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.84,
+     125.24,
+     65.488,
+     172.068,
+     -265.068,
+     45.47
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.085,
+     136.792,
+     45.607,
+     177.208,
+     -271.515,
+     43.179
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     51.653,
+     123.516,
+     66.962,
+     170.685,
+     -261.747,
+     42.961
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -132.439,
+     136.222,
+     46.812,
+     175.509,
+     -268.241,
+     44.182
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.81,
+     125.597,
+     66.733,
+     168.083,
+     -255.888,
+     46.418
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -133.778,
+     139.508,
+     40.556,
+     179.463,
+     -269.501,
+     42.506
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -139.579,
+     139.302,
+     41.045,
+     178.189,
+     -275.379,
+     44.364
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadV2C2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.088,
+     126.289,
+     65.17,
+     169.4,
+     -256.938,
+     44.672
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.1,
+     140.511,
+     39.262,
+     179.315,
+     -271.383,
+     -135.825
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.81,
+     125.711,
+     67.362,
+     165.435,
+     -255.918,
+     -135.373
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -132.767,
+     137.278,
+     44.681,
+     176.713,
+     -270.05,
+     -135.808
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     51.68,
+     122.424,
+     71.631,
+     163.38,
+     -262.054,
+     -135.688
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.025,
+     136.427,
+     47.015,
+     175.552,
+     -268.052,
+     -135.493
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.635,
+     123.985,
+     70.218,
+     164.212,
+     -265.904,
+     -136.188
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Put1Safe": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -19.26,
+     129.153,
+     49.955,
+     180.339,
+     -244.165,
+     -226.929
+    ],
+    "time": "",
+    "tool": null
+   }
+  },
+  "THANH": {
+   "AirSwitchToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.779,
+     140.801,
+     37.502,
+     183.327,
+     -271.298,
+     -44.867
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     55.659,
+     126.993,
+     65.379,
+     166.557,
+     -258.042,
+     -47.17
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     47.659,
+     126.908,
+     63.428,
+     169.998,
+     -267.403,
+     -45.733
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirSwitchToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.333,
+     142.075,
+     36.696,
+     180.755,
+     -269.211,
+     -44.855
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     49.755,
+     127.162,
+     64.861,
+     168.691,
+     -263.522,
+     -44.528
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirSwitchToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.75,
+     141.702,
+     35.665,
+     183.297,
+     -269.251,
+     -44.837
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.223,
+     92.309,
+     97.015,
+     173.464,
+     -140.003,
+     -43.36
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.902,
+     94.132,
+     100.76,
+     167.853,
+     -139.183,
+     -43.416
+    ],
+    "time": "",
+    "tool": null
+   },
+   "Pick": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -62.471,
+     144.902,
+     23.566,
+     190.671,
+     -198.057,
+     -47.133
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC135": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -126.687,
+     83.807,
+     112.098,
+     163.645,
+     -261.426,
+     -44.917
+    ],
+    "time": "",
+    "tool": null
+   },
+   "CleanPositionWait": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     93.491,
+     37.63,
+     -55.238,
+     18.328,
+     -133.815,
+     135.255
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.646,
+     75.996,
+     110.313,
+     81.598,
+     -89.155,
+     -323.648
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.729,
+     76.444,
+     109.679,
+     82.532,
+     -89.088,
+     -323.732
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.452,
+     77.1,
+     108.771,
+     84.044,
+     -89.465,
+     -323.458
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     60.643,
+     74.19,
+     123.531,
+     160.43,
+     -250.906,
+     -45.996
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     61.771,
+     71.981,
+     126.453,
+     162.026,
+     -251.769,
+     -46.291
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     82.806,
+     67.797,
+     128.293,
+     165.476,
+     -230.174,
+     -49.001
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     44.486,
+     126.624,
+     63.157,
+     173.007,
+     -271.412,
+     45.16
+    ],
+    "time": "",
+    "tool": null
+   },
+   "TrungGianUnload": {
+    "source": "app_teach",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     200.79,
+     991.408,
+     474.781,
+     93.085,
+     45.361,
+     91.866
+    ],
+    "joint": [
+     -8.9991,
+     95.6241,
+     76.9061,
+     183.9165,
+     -143.7281,
+     -48.3618
+    ],
+    "time": "2026-12-25 16:10:24",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "P7PlaceWait": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -3.34,
+     127.925,
+     51.937,
+     180.763,
+     -249.089,
+     134.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -139.164,
+     143.207,
+     34.071,
+     181.804,
+     -276.446,
+     -135.744
+    ],
+    "time": "",
+    "tool": null
+   },
+   "CleanPosition": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     93.726,
+     34.536,
+     -64.383,
+     29.319,
+     -133.809,
+     135.219
+    ],
+    "time": "",
+    "tool": null
+   },
+   "PickTrueAxis": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -62.469,
+     146.838,
+     16.444,
+     195.857,
+     -198.055,
+     -47.133
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Put1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -19.22,
+     129.251,
+     53.818,
+     176.378,
+     -244.126,
+     -226.929
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.901,
+     95.093,
+     103.688,
+     163.963,
+     -139.182,
+     -43.416
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.221,
+     94.273,
+     104.558,
+     163.956,
+     -140.001,
+     -43.36
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.637,
+     75.699,
+     103.623,
+     88.585,
+     -89.156,
+     -323.639
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Safe": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -45,
+     56.711,
+     106.885,
+     194.14,
+     -264.961,
+     -45
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.854,
+     94.48,
+     103.835,
+     163.387,
+     -139.473,
+     -44.204
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -132.689,
+     136.292,
+     46.682,
+     175.569,
+     -268.491,
+     44.188
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.444,
+     126.792,
+     63.788,
+     170.508,
+     -256.513,
+     44.782
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -133.893,
+     139.55,
+     40.476,
+     179.501,
+     -269.706,
+     42.507
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.603,
+     125.235,
+     65.497,
+     172.065,
+     -265.303,
+     45.458
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.295,
+     136.873,
+     45.456,
+     177.278,
+     -271.724,
+     43.18
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC4": {
+    "source": "import",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -759.7741,
+     509.9351,
+     425.8515,
+     91.5614,
+     -43.9849,
+     -92.7783
+    ],
+    "joint": [
+     51.5349,
+     123.4625,
+     67.2865,
+     170.4541,
+     -261.8893,
+     44.2568
+    ],
+    "time": "2026-12-25 10:34:25",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "UnloadWaitC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     44.5,
+     125.315,
+     67.996,
+     165.108,
+     -272.036,
+     -136.019
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.516,
+     138.365,
+     43.397,
+     177.233,
+     -272.541,
+     -135.415
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     45.617,
+     123.572,
+     69.748,
+     164.138,
+     -268.11,
+     -135.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.525,
+     139.749,
+     40.03,
+     178.886,
+     -275.807,
+     -135.674
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.557,
+     126.032,
+     66.835,
+     165.675,
+     -263.168,
+     -135.184
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.72,
+     76.174,
+     102.588,
+     89.893,
+     -89.089,
+     -323.722
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.291,
+     141.689,
+     36.392,
+     181.445,
+     -274.103,
+     42.543
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.855,
+     93.25,
+     99.702,
+     168.751,
+     -139.473,
+     -44.204
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.663,
+     127.1,
+     63.28,
+     170.686,
+     -263.293,
+     44.653
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P7Place": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -3.337,
+     133.602,
+     70.7,
+     156.323,
+     -249.085,
+     134.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.838,
+     132.338,
+     51.51,
+     177.782,
+     -271.357,
+     -44.869
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     47.426,
+     123.694,
+     66.697,
+     171.296,
+     -266.49,
+     -45.723
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.171,
+     119.474,
+     75.063,
+     166.178,
+     -263.106,
+     -44.523
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.312,
+     136.943,
+     45.58,
+     177.004,
+     -269.19,
+     -44.856
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.051,
+     136.425,
+     45.61,
+     178.666,
+     -269.213,
+     -44.836
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     56.198,
+     122.439,
+     71.85,
+     164.637,
+     -257.503,
+     -47.18
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC4": {
+    "source": "import",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -757.8531,
+     566.101,
+     427.1747,
+     91.561,
+     -43.985,
+     -92.778
+    ],
+    "joint": [
+     46.1485,
+     124.4826,
+     65.6049,
+     171.1046,
+     -267.2745,
+     44.1438
+    ],
+    "time": "2026-12-25 19:43:13",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "HomeLocation": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -45,
+     56.711,
+     106.885,
+     194.14,
+     -264.961,
+     -45
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.439,
+     76.952,
+     99.313,
+     93.651,
+     -89.465,
+     -323.445
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -140.617,
+     139.643,
+     40.256,
+     179.706,
+     -277.047,
+     43.217
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.891,
+     125.195,
+     65.563,
+     172.039,
+     -265.016,
+     45.472
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.917,
+     136.729,
+     45.725,
+     177.153,
+     -271.347,
+     43.178
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC4": {
+    "source": "import",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -757.8531,
+     507.0577,
+     427.174,
+     91.5611,
+     -43.985,
+     -92.7782
+    ],
+    "joint": [
+     51.7742,
+     123.435,
+     67.3317,
+     170.4369,
+     -261.65,
+     44.2619
+    ],
+    "time": "2026-12-25 19:42:37",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC3": {
+    "source": "import",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1041.1649,
+     645.4977,
+     423.952,
+     88.0528,
+     -44.3038,
+     92.0449
+    ],
+    "joint": [
+     -132.1623,
+     136.1473,
+     46.9498,
+     175.4448,
+     -267.9643,
+     44.1743
+    ],
+    "time": "2026-12-25 10:24:07",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.67,
+     126.804,
+     63.766,
+     170.518,
+     -256.287,
+     44.786
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -133.565,
+     139.431,
+     40.701,
+     179.395,
+     -269.378,
+     42.504
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -139.579,
+     139.302,
+     41.045,
+     178.189,
+     -275.379,
+     44.364
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadV2C2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.088,
+     126.289,
+     65.17,
+     169.4,
+     -256.938,
+     44.672
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.1,
+     140.511,
+     39.262,
+     179.315,
+     -271.383,
+     -135.825
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.81,
+     125.711,
+     67.362,
+     165.435,
+     -255.918,
+     -135.373
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -132.767,
+     137.278,
+     44.681,
+     176.713,
+     -270.05,
+     -135.808
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     51.68,
+     122.424,
+     71.631,
+     163.38,
+     -262.054,
+     -135.688
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.025,
+     136.427,
+     47.015,
+     175.552,
+     -268.052,
+     -135.493
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.635,
+     123.985,
+     70.218,
+     164.212,
+     -265.904,
+     -136.188
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Put1Safe": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -19.26,
+     129.153,
+     49.955,
+     180.339,
+     -244.165,
+     -226.929
+    ],
+    "time": "",
+    "tool": null
+   }
+  },
+  "LCLM1": {
+   "AirSwitchToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.779,
+     140.801,
+     37.502,
+     183.327,
+     -271.298,
+     -44.867
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     55.659,
+     126.993,
+     65.379,
+     166.557,
+     -258.042,
+     -47.17
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     47.659,
+     126.908,
+     63.428,
+     169.998,
+     -267.403,
+     -45.733
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirSwitchToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.333,
+     142.075,
+     36.696,
+     180.755,
+     -269.211,
+     -44.855
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     49.755,
+     127.162,
+     64.861,
+     168.691,
+     -263.522,
+     -44.528
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirSwitchToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.75,
+     141.702,
+     35.665,
+     183.297,
+     -269.251,
+     -44.837
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.446,
+     92.737,
+     102.035,
+     166.178,
+     -140.253,
+     -44.772
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.52,
+     93.69,
+     101.295,
+     167.791,
+     -139.795,
+     -43.374
+    ],
+    "time": "",
+    "tool": null
+   },
+   "Pick": {
+    "source": "app_teach",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     682.738,
+     1236.222,
+     331.532,
+     89.707,
+     46.219,
+     90.257
+    ],
+    "joint": [
+     -62.4854,
+     144.8671,
+     23.3023,
+     190.9693,
+     -198.0714,
+     -47.1323
+    ],
+    "time": "2026-12-26 10:19:06",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "DoorC135": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -126.687,
+     83.807,
+     112.098,
+     163.645,
+     -261.426,
+     -44.917
+    ],
+    "time": "",
+    "tool": null
+   },
+   "CleanPositionWait": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     93.491,
+     37.63,
+     -55.238,
+     18.328,
+     -133.815,
+     135.255
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.734,
+     76.02,
+     110.254,
+     81.634,
+     -89.152,
+     -323.736
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.745,
+     76.47,
+     109.712,
+     82.474,
+     -89.088,
+     -323.748
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.452,
+     77.1,
+     108.771,
+     84.044,
+     -89.465,
+     -323.458
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     60.643,
+     74.19,
+     123.531,
+     160.43,
+     -250.906,
+     -45.996
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     61.771,
+     71.981,
+     126.453,
+     162.026,
+     -251.769,
+     -46.291
+    ],
+    "time": "",
+    "tool": null
+   },
+   "DoorC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     82.806,
+     67.797,
+     128.293,
+     165.476,
+     -230.174,
+     -49.001
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC6": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -760.5748,
+     573.6024,
+     414.2151,
+     93.8561,
+     -45.07,
+     -91.95
+    ],
+    "joint": [
+     44.4593,
+     126.5978,
+     63.2032,
+     172.9858,
+     -271.4399,
+     45.1592
+    ],
+    "time": "2026-12-26 14:04:32",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "TrungGianUnload": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -13.614,
+     106.581,
+     53.951,
+     195.463,
+     -148.333,
+     -48.906
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P7PlaceWait": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -3.34,
+     127.925,
+     51.937,
+     180.763,
+     -249.089,
+     134.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -139.164,
+     143.207,
+     34.071,
+     181.804,
+     -276.446,
+     -135.744
+    ],
+    "time": "",
+    "tool": null
+   },
+   "CleanPosition": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     93.726,
+     34.536,
+     -64.383,
+     29.319,
+     -133.809,
+     135.219
+    ],
+    "time": "",
+    "tool": null
+   },
+   "PickTrueAxis": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     682.7379,
+     1236.2218,
+     349.7613,
+     89.707,
+     46.2201,
+     90.258
+    ],
+    "joint": [
+     -62.4831,
+     146.5974,
+     16.9297,
+     195.6126,
+     -198.0693,
+     -47.1323
+    ],
+    "time": "2026-12-26 10:19:36",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "P6Put1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -19.22,
+     129.251,
+     53.818,
+     176.378,
+     -244.126,
+     -226.929
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.53,
+     94.518,
+     104.188,
+     164.071,
+     -139.805,
+     -43.373
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.446,
+     93.501,
+     104.458,
+     162.991,
+     -140.253,
+     -44.772
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.725,
+     75.728,
+     103.568,
+     88.612,
+     -89.152,
+     -323.727
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Safe": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -45,
+     56.711,
+     106.885,
+     194.14,
+     -264.961,
+     -45
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.794,
+     94.265,
+     103.988,
+     163.457,
+     -139.711,
+     -44.194
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC3": {
+    "source": "app_teach",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1041.366,
+     639.691,
+     423.952,
+     88.053,
+     -44.304,
+     92.045
+    ],
+    "joint": [
+     -132.6499,
+     136.3172,
+     46.6352,
+     175.5898,
+     -268.4521,
+     44.1872
+    ],
+    "time": "2026-12-26 10:45:39",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "LoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.403,
+     126.803,
+     63.737,
+     170.546,
+     -256.554,
+     44.781
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -133.893,
+     139.55,
+     40.476,
+     179.501,
+     -269.706,
+     42.507
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadC6": {
+    "source": "app_teach",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -760.575,
+     508.338,
+     414.216,
+     93.856,
+     -45.07,
+     -91.95
+    ],
+    "joint": [
+     50.5828,
+     125.2038,
+     65.5506,
+     172.041,
+     -265.3235,
+     45.4571
+    ],
+    "time": "2026-12-26 14:02:50",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "LoadC5": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1035.9999,
+     610.751,
+     417.3623,
+     89.5469,
+     -43.262,
+     91.6251
+    ],
+    "joint": [
+     -135.2952,
+     136.8756,
+     45.4975,
+     177.234,
+     -271.7247,
+     43.1799
+    ],
+    "time": "2026-12-28 10:03:02",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "LoadC4": {
+    "source": "app_teach",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -760.204,
+     511.033,
+     424.46,
+     91.473,
+     -42.693,
+     -92.718
+    ],
+    "joint": [
+     51.4446,
+     123.4837,
+     67.0169,
+     170.6613,
+     -261.9542,
+     42.9565
+    ],
+    "time": "2026-12-26 14:28:49",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "UnloadWaitC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     44.5,
+     125.315,
+     67.996,
+     165.108,
+     -272.036,
+     -136.019
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.516,
+     138.365,
+     43.397,
+     177.233,
+     -272.541,
+     -135.415
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     45.617,
+     123.572,
+     69.748,
+     164.138,
+     -268.11,
+     -135.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.525,
+     139.749,
+     40.03,
+     178.886,
+     -275.807,
+     -135.674
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadWaitC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.557,
+     126.032,
+     66.835,
+     165.675,
+     -263.168,
+     -135.184
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.736,
+     76.195,
+     102.571,
+     89.89,
+     -89.088,
+     -323.738
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -138.291,
+     141.689,
+     36.392,
+     181.445,
+     -274.103,
+     42.543
+    ],
+    "time": "",
+    "tool": null
+   },
+   "LoadDaoToolWaitC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -5.795,
+     93.047,
+     99.881,
+     168.783,
+     -139.711,
+     -44.194
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.695,
+     127.108,
+     63.234,
+     170.723,
+     -263.26,
+     44.653
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P7Place": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -3.337,
+     133.602,
+     70.7,
+     156.323,
+     -249.085,
+     134.417
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -135.838,
+     132.338,
+     51.51,
+     177.782,
+     -271.357,
+     -44.869
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     47.426,
+     123.694,
+     66.697,
+     171.296,
+     -266.49,
+     -45.723
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.171,
+     119.474,
+     75.063,
+     166.178,
+     -263.106,
+     -44.523
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.312,
+     136.943,
+     45.58,
+     177.004,
+     -269.19,
+     -44.856
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.051,
+     136.425,
+     45.61,
+     178.666,
+     -269.213,
+     -44.836
+    ],
+    "time": "",
+    "tool": null
+   },
+   "AirV1C2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     56.198,
+     122.439,
+     71.85,
+     164.637,
+     -257.503,
+     -47.18
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC4": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -760.2036,
+     566.2855,
+     424.4598,
+     91.4731,
+     -42.693,
+     -92.718
+    ],
+    "joint": [
+     46.1949,
+     124.4859,
+     65.3642,
+     171.3016,
+     -267.2028,
+     42.8501
+    ],
+    "time": "2026-12-26 14:29:48",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "HomeLocation": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -45,
+     56.711,
+     106.885,
+     194.14,
+     -264.961,
+     -45
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnLoadDaoToolWaitC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -53.439,
+     76.952,
+     99.313,
+     93.651,
+     -89.465,
+     -323.445
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC5": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1036,
+     546.4694,
+     417.3619,
+     89.548,
+     -43.263,
+     91.625
+    ],
+    "joint": [
+     -140.6171,
+     139.6431,
+     40.3011,
+     179.6609,
+     -277.0471,
+     43.2175
+    ],
+    "time": "2026-12-28 10:04:13",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC6": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -760.5749,
+     505.5495,
+     414.2154,
+     93.8561,
+     -45.0699,
+     -91.949
+    ],
+    "joint": [
+     50.8449,
+     125.1675,
+     65.6113,
+     172.0175,
+     -265.0629,
+     45.4701
+    ],
+    "time": "2026-12-26 14:03:49",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC5": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1035.999,
+     613.4614,
+     417.3605,
+     89.5469,
+     -43.263,
+     91.626
+    ],
+    "joint": [
+     -135.0685,
+     136.7884,
+     45.6603,
+     177.1585,
+     -271.4989,
+     43.1793
+    ],
+    "time": "2026-12-28 10:03:16",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC4": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     -760.2038,
+     508.792,
+     424.4599,
+     91.474,
+     -42.693,
+     -92.7171
+    ],
+    "joint": [
+     51.6571,
+     123.4591,
+     67.0567,
+     170.6473,
+     -261.7433,
+     42.9609
+    ],
+    "time": "2026-12-26 14:29:21",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC3": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1041.3657,
+     642.1986,
+     423.9527,
+     88.054,
+     -44.304,
+     92.0441
+    ],
+    "joint": [
+     -132.4396,
+     136.2587,
+     46.7429,
+     175.5414,
+     -268.2415,
+     44.1816
+    ],
+    "time": "2026-12-26 10:46:41",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.584,
+     126.813,
+     63.721,
+     170.554,
+     -256.373,
+     44.784
+    ],
+    "time": "",
+    "tool": null
+   },
+   "EndLoadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -133.778,
+     139.508,
+     40.556,
+     179.463,
+     -269.501,
+     42.506
+    ],
+    "time": "",
+    "tool": null
+   },
+   "WaitLoadC3": {
+    "source": "edit",
+    "frame": {
+     "offset": [
+      345.833,
+      -489.782,
+      -136.233,
+      -0.093,
+      -0.065,
+      45.114
+     ],
+     "id": 7,
+     "name": "usrfr_thanh"
+    },
+    "tcp": [
+     1041.366,
+     556.149,
+     423.9512,
+     88.0521,
+     -44.304,
+     92.0459
+    ],
+    "joint": [
+     -139.5777,
+     139.342,
+     40.97,
+     178.2239,
+     -275.3778,
+     44.3636
+    ],
+    "time": "2026-12-26 10:47:05",
+    "tool": {
+     "offset": [
+      95.758,
+      -95.805,
+      144.647,
+      0,
+      0,
+      0
+     ],
+     "id": 1,
+     "name": "tool_thanh"
+    }
+   },
+   "EndLoadV2C2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.088,
+     126.289,
+     65.17,
+     169.4,
+     -256.938,
+     44.672
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC1": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.1,
+     140.511,
+     39.262,
+     179.315,
+     -271.383,
+     -135.825
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC2": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     57.81,
+     125.711,
+     67.362,
+     165.435,
+     -255.918,
+     -135.373
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC3": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -132.767,
+     137.278,
+     44.681,
+     176.713,
+     -270.05,
+     -135.808
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC4": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     51.68,
+     122.424,
+     71.631,
+     163.38,
+     -262.054,
+     -135.688
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC5": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -134.025,
+     136.427,
+     47.015,
+     175.552,
+     -268.052,
+     -135.493
+    ],
+    "time": "",
+    "tool": null
+   },
+   "UnloadC6": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     50.635,
+     123.985,
+     70.218,
+     164.212,
+     -265.904,
+     -136.188
+    ],
+    "time": "",
+    "tool": null
+   },
+   "P6Put1Safe": {
+    "source": "import",
+    "frame": null,
+    "tcp": null,
+    "joint": [
+     -19.26,
+     129.153,
+     49.955,
+     180.339,
+     -244.165,
+     -226.929
+    ],
+    "time": "",
+    "tool": null
+   }
+  }
+ },
+ "version": "0.4.9",
+ "points": {},
+ "time": "2026-12-28 14:21:02",
+ "format": "JK_Teach_backup"
+}

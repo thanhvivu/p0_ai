@@ -1,0 +1,10 @@
+# TEST - khong chuyen dong, chi DOC DO dang co (khong ghi). Kiem tra get_digital_output tren robot nay
+log_message(1,"TDO START")
+v1 = get_digital_output(4,16)
+v2 = get_digital_output(4,73)
+log_message(1,"TDO READ OK")
+s = string_concat("TDO DO17 ",v1)
+log_message(1,s)
+s = string_concat("TDO DO74 ",v2)
+log_message(1,s)
+log_message(1,"TDO END")

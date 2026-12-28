@@ -1,0 +1,286 @@
+#JK_Teach TEST 5: loader of THANH without the inner while(jkt_ok == 0) guard. No motion.
+#Expected log: M1..M4 and M5 WHILE PASSED, GROUP 1..14 LOADED, ALL 14 GROUPS LOADED.
+model_target = 3
+jkt_group = 1
+while(jkt_group <= 14):
+    jkt_req = "JKM"
+    if(model_target == 1):
+        if(jkt_group == 1):
+            jkt_req = "JKM,LCLM1,AirC2,AirC4,AirC6,AirSwitchToolC1,AirSwitchToolC3;"
+        end
+        if(jkt_group == 2):
+            jkt_req = "JKM,LCLM1,AirSwitchToolC5,AirV1C1,AirV1C2,AirV1C3,AirV1C4;"
+        end
+        if(jkt_group == 3):
+            jkt_req = "JKM,LCLM1,AirV1C5,AirV1C6,CleanPosition,CleanPositionWait,DoorC135;"
+        end
+        if(jkt_group == 4):
+            jkt_req = "JKM,LCLM1,DoorC2,DoorC4,DoorC6,EndLoadC1,EndLoadC2;"
+        end
+        if(jkt_group == 5):
+            jkt_req = "JKM,LCLM1,EndLoadC3,EndLoadC4,EndLoadC5,EndLoadC6,EndLoadV2C2;"
+        end
+        if(jkt_group == 6):
+            jkt_req = "JKM,LCLM1,HomeLocation,LoadC1,LoadC2,LoadC3,LoadC4;"
+        end
+        if(jkt_group == 7):
+            jkt_req = "JKM,LCLM1,LoadC5,LoadC6,LoadDaoToolC1,LoadDaoToolC3,LoadDaoToolC5;"
+        end
+        if(jkt_group == 8):
+            jkt_req = "JKM,LCLM1,LoadDaoToolWaitC1,LoadDaoToolWaitC3,LoadDaoToolWaitC5,P6Put1,P6Put1Safe;"
+        end
+        if(jkt_group == 9):
+            jkt_req = "JKM,LCLM1,P6Safe,P7Place,P7PlaceWait,Pick,PickTrueAxis;"
+        end
+        if(jkt_group == 10):
+            jkt_req = "JKM,LCLM1,TrungGianUnload,UnLoadDaoToolC1,UnLoadDaoToolC3,UnLoadDaoToolC5,UnLoadDaoToolWaitC1;"
+        end
+        if(jkt_group == 11):
+            jkt_req = "JKM,LCLM1,UnLoadDaoToolWaitC3,UnLoadDaoToolWaitC5,UnloadC1,UnloadC2,UnloadC3;"
+        end
+        if(jkt_group == 12):
+            jkt_req = "JKM,LCLM1,UnloadC4,UnloadC5,UnloadC6,UnloadWaitC1,UnloadWaitC2;"
+        end
+        if(jkt_group == 13):
+            jkt_req = "JKM,LCLM1,UnloadWaitC3,UnloadWaitC4,UnloadWaitC5,UnloadWaitC6,WaitLoadC1;"
+        end
+        if(jkt_group == 14):
+            jkt_req = "JKM,LCLM1,WaitLoadC2,WaitLoadC3,WaitLoadC4,WaitLoadC5,WaitLoadC6;"
+        end
+    end
+    if(model_target == 2):
+        if(jkt_group == 1):
+            jkt_req = "JKM,LM2,AirC2,AirC4,AirC6,AirSwitchToolC1,AirSwitchToolC3;"
+        end
+        if(jkt_group == 2):
+            jkt_req = "JKM,LM2,AirSwitchToolC5,AirV1C1,AirV1C2,AirV1C3,AirV1C4;"
+        end
+        if(jkt_group == 3):
+            jkt_req = "JKM,LM2,AirV1C5,AirV1C6,CleanPosition,CleanPositionWait,DoorC135;"
+        end
+        if(jkt_group == 4):
+            jkt_req = "JKM,LM2,DoorC2,DoorC4,DoorC6,EndLoadC1,EndLoadC2;"
+        end
+        if(jkt_group == 5):
+            jkt_req = "JKM,LM2,EndLoadC3,EndLoadC4,EndLoadC5,EndLoadC6,EndLoadV2C2;"
+        end
+        if(jkt_group == 6):
+            jkt_req = "JKM,LM2,HomeLocation,LoadC1,LoadC2,LoadC3,LoadC4;"
+        end
+        if(jkt_group == 7):
+            jkt_req = "JKM,LM2,LoadC5,LoadC6,LoadDaoToolC1,LoadDaoToolC3,LoadDaoToolC5;"
+        end
+        if(jkt_group == 8):
+            jkt_req = "JKM,LM2,LoadDaoToolWaitC1,LoadDaoToolWaitC3,LoadDaoToolWaitC5,P6Put1,P6Put1Safe;"
+        end
+        if(jkt_group == 9):
+            jkt_req = "JKM,LM2,P6Safe,P7Place,P7PlaceWait,Pick,PickTrueAxis;"
+        end
+        if(jkt_group == 10):
+            jkt_req = "JKM,LM2,TrungGianUnload,UnLoadDaoToolC1,UnLoadDaoToolC3,UnLoadDaoToolC5,UnLoadDaoToolWaitC1;"
+        end
+        if(jkt_group == 11):
+            jkt_req = "JKM,LM2,UnLoadDaoToolWaitC3,UnLoadDaoToolWaitC5,UnloadC1,UnloadC2,UnloadC3;"
+        end
+        if(jkt_group == 12):
+            jkt_req = "JKM,LM2,UnloadC4,UnloadC5,UnloadC6,UnloadWaitC1,UnloadWaitC2;"
+        end
+        if(jkt_group == 13):
+            jkt_req = "JKM,LM2,UnloadWaitC3,UnloadWaitC4,UnloadWaitC5,UnloadWaitC6,WaitLoadC1;"
+        end
+        if(jkt_group == 14):
+            jkt_req = "JKM,LM2,WaitLoadC2,WaitLoadC3,WaitLoadC4,WaitLoadC5,WaitLoadC6;"
+        end
+    end
+    if(model_target == 3):
+        if(jkt_group == 1):
+            jkt_req = "JKM,THANH,AirC2,AirC4,AirC6,AirSwitchToolC1,AirSwitchToolC3;"
+        end
+        if(jkt_group == 2):
+            jkt_req = "JKM,THANH,AirSwitchToolC5,AirV1C1,AirV1C2,AirV1C3,AirV1C4;"
+        end
+        if(jkt_group == 3):
+            jkt_req = "JKM,THANH,AirV1C5,AirV1C6,CleanPosition,CleanPositionWait,DoorC135;"
+        end
+        if(jkt_group == 4):
+            jkt_req = "JKM,THANH,DoorC2,DoorC4,DoorC6,EndLoadC1,EndLoadC2;"
+        end
+        if(jkt_group == 5):
+            jkt_req = "JKM,THANH,EndLoadC3,EndLoadC4,EndLoadC5,EndLoadC6,EndLoadV2C2;"
+        end
+        if(jkt_group == 6):
+            jkt_req = "JKM,THANH,HomeLocation,LoadC1,LoadC2,LoadC3,LoadC4;"
+        end
+        if(jkt_group == 7):
+            jkt_req = "JKM,THANH,LoadC5,LoadC6,LoadDaoToolC1,LoadDaoToolC3,LoadDaoToolC5;"
+        end
+        if(jkt_group == 8):
+            jkt_req = "JKM,THANH,LoadDaoToolWaitC1,LoadDaoToolWaitC3,LoadDaoToolWaitC5,P6Put1,P6Put1Safe;"
+        end
+        if(jkt_group == 9):
+            jkt_req = "JKM,THANH,P6Safe,P7Place,P7PlaceWait,Pick,PickTrueAxis;"
+        end
+        if(jkt_group == 10):
+            jkt_req = "JKM,THANH,TrungGianUnload,UnLoadDaoToolC1,UnLoadDaoToolC3,UnLoadDaoToolC5,UnLoadDaoToolWaitC1;"
+        end
+        if(jkt_group == 11):
+            jkt_req = "JKM,THANH,UnLoadDaoToolWaitC3,UnLoadDaoToolWaitC5,UnloadC1,UnloadC2,UnloadC3;"
+        end
+        if(jkt_group == 12):
+            jkt_req = "JKM,THANH,UnloadC4,UnloadC5,UnloadC6,UnloadWaitC1,UnloadWaitC2;"
+        end
+        if(jkt_group == 13):
+            jkt_req = "JKM,THANH,UnloadWaitC3,UnloadWaitC4,UnloadWaitC5,UnloadWaitC6,WaitLoadC1;"
+        end
+        if(jkt_group == 14):
+            jkt_req = "JKM,THANH,WaitLoadC2,WaitLoadC3,WaitLoadC4,WaitLoadC5,WaitLoadC6;"
+        end
+    end
+    jkt_sep = ","
+    jkt_ok = 0
+    jkt_res = [0]
+    jkt_sock = socket_open("127.0.0.1",18017)
+    socket_send(jkt_sock,jkt_req)
+    jkt_str = socket_recv(jkt_sock,2)
+    socket_close(jkt_sock)
+    get_array_from_string(jkt_str,jkt_sep,jkt_res)
+    jkt_num = get_length(jkt_res)
+    log_message(1,"M1 RECEIVED")
+    if(jkt_num == 32):
+        log_message(1,"M2 NUM IS 32")
+    else:
+        log_message(2,"M2 NUM NOT 32")
+    end
+    if(jkt_num == 32):
+        if(jkt_res[0] == 7017 && jkt_res[31] == 7017):
+            jkt_ok = 1
+        end
+    end
+    if(jkt_ok == 1):
+        log_message(1,"M3 JKT OK IS 1")
+    else:
+        log_message(2,"M3 JKT OK IS 0")
+    end
+    if(jkt_ok == 0):
+        log_message(3,"JK_Teach cannot read point group - model or point missing")
+        jkt_res = [0]
+        jkt_chk = jkt_res[7]
+    end
+    jkt_chk = jkt_res[31]
+    log_message(1,"M4 READ INDEX 31 DONE")
+    log_message(1,"M5 WHILE PASSED")
+    if(jkt_group == 1):
+        AirC2 = jkt_res[1:7:1]
+        AirC4 = jkt_res[7:13:1]
+        AirC6 = jkt_res[13:19:1]
+        AirSwitchToolC1 = jkt_res[19:25:1]
+        AirSwitchToolC3 = jkt_res[25:31:1]
+        log_message(1,"GROUP 1 LOADED")
+    end
+    if(jkt_group == 2):
+        AirSwitchToolC5 = jkt_res[1:7:1]
+        AirV1C1 = jkt_res[7:13:1]
+        AirV1C2 = jkt_res[13:19:1]
+        AirV1C3 = jkt_res[19:25:1]
+        AirV1C4 = jkt_res[25:31:1]
+        log_message(1,"GROUP 2 LOADED")
+    end
+    if(jkt_group == 3):
+        AirV1C5 = jkt_res[1:7:1]
+        AirV1C6 = jkt_res[7:13:1]
+        CleanPosition = jkt_res[13:19:1]
+        CleanPositionWait = jkt_res[19:25:1]
+        DoorC135 = jkt_res[25:31:1]
+        log_message(1,"GROUP 3 LOADED")
+    end
+    if(jkt_group == 4):
+        DoorC2 = jkt_res[1:7:1]
+        DoorC4 = jkt_res[7:13:1]
+        DoorC6 = jkt_res[13:19:1]
+        EndLoadC1 = jkt_res[19:25:1]
+        EndLoadC2 = jkt_res[25:31:1]
+        log_message(1,"GROUP 4 LOADED")
+    end
+    if(jkt_group == 5):
+        EndLoadC3 = jkt_res[1:7:1]
+        EndLoadC4 = jkt_res[7:13:1]
+        EndLoadC5 = jkt_res[13:19:1]
+        EndLoadC6 = jkt_res[19:25:1]
+        EndLoadV2C2 = jkt_res[25:31:1]
+        log_message(1,"GROUP 5 LOADED")
+    end
+    if(jkt_group == 6):
+        HomeLocation = jkt_res[1:7:1]
+        LoadC1 = jkt_res[7:13:1]
+        LoadC2 = jkt_res[13:19:1]
+        LoadC3 = jkt_res[19:25:1]
+        LoadC4 = jkt_res[25:31:1]
+        log_message(1,"GROUP 6 LOADED")
+    end
+    if(jkt_group == 7):
+        LoadC5 = jkt_res[1:7:1]
+        LoadC6 = jkt_res[7:13:1]
+        LoadDaoToolC1 = jkt_res[13:19:1]
+        LoadDaoToolC3 = jkt_res[19:25:1]
+        LoadDaoToolC5 = jkt_res[25:31:1]
+        log_message(1,"GROUP 7 LOADED")
+    end
+    if(jkt_group == 8):
+        LoadDaoToolWaitC1 = jkt_res[1:7:1]
+        LoadDaoToolWaitC3 = jkt_res[7:13:1]
+        LoadDaoToolWaitC5 = jkt_res[13:19:1]
+        P6Put1 = jkt_res[19:25:1]
+        P6Put1Safe = jkt_res[25:31:1]
+        log_message(1,"GROUP 8 LOADED")
+    end
+    if(jkt_group == 9):
+        P6Safe = jkt_res[1:7:1]
+        P7Place = jkt_res[7:13:1]
+        P7PlaceWait = jkt_res[13:19:1]
+        Pick = jkt_res[19:25:1]
+        PickTrueAxis = jkt_res[25:31:1]
+        log_message(1,"GROUP 9 LOADED")
+    end
+    if(jkt_group == 10):
+        TrungGianUnload = jkt_res[1:7:1]
+        UnLoadDaoToolC1 = jkt_res[7:13:1]
+        UnLoadDaoToolC3 = jkt_res[13:19:1]
+        UnLoadDaoToolC5 = jkt_res[19:25:1]
+        UnLoadDaoToolWaitC1 = jkt_res[25:31:1]
+        log_message(1,"GROUP 10 LOADED")
+    end
+    if(jkt_group == 11):
+        UnLoadDaoToolWaitC3 = jkt_res[1:7:1]
+        UnLoadDaoToolWaitC5 = jkt_res[7:13:1]
+        UnloadC1 = jkt_res[13:19:1]
+        UnloadC2 = jkt_res[19:25:1]
+        UnloadC3 = jkt_res[25:31:1]
+        log_message(1,"GROUP 11 LOADED")
+    end
+    if(jkt_group == 12):
+        UnloadC4 = jkt_res[1:7:1]
+        UnloadC5 = jkt_res[7:13:1]
+        UnloadC6 = jkt_res[13:19:1]
+        UnloadWaitC1 = jkt_res[19:25:1]
+        UnloadWaitC2 = jkt_res[25:31:1]
+        log_message(1,"GROUP 12 LOADED")
+    end
+    if(jkt_group == 13):
+        UnloadWaitC3 = jkt_res[1:7:1]
+        UnloadWaitC4 = jkt_res[7:13:1]
+        UnloadWaitC5 = jkt_res[13:19:1]
+        UnloadWaitC6 = jkt_res[19:25:1]
+        WaitLoadC1 = jkt_res[25:31:1]
+        log_message(1,"GROUP 13 LOADED")
+    end
+    if(jkt_group == 14):
+        WaitLoadC2 = jkt_res[1:7:1]
+        WaitLoadC3 = jkt_res[7:13:1]
+        WaitLoadC4 = jkt_res[13:19:1]
+        WaitLoadC5 = jkt_res[19:25:1]
+        WaitLoadC6 = jkt_res[25:31:1]
+        log_message(1,"GROUP 14 LOADED")
+    end
+    jkt_group = (jkt_group + 1)
+end
+log_message(1,"ALL 14 GROUPS LOADED")

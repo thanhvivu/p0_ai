@@ -1,0 +1,102 @@
+# TEST do chi phi tung lenh tren robot nay. KHONG chuyen dong. Chay khi chuong trinh chinh da dung.
+# Ghi DO chi ghi gia tri 0 vao DO17 (idx 16) dang la 0. Cu phap V1.1.
+log_message(1,"TC START")
+n = 100
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    i = (i + 1)
+end
+t1 = get_system_clock()
+base = ((t1 - t0) / n)
+s = string_concat("TC LOOP RONG MS ",base)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    x = get_digital_input(4,16)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC DOC DI MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    x = get_digital_output(4,16)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC DOC DO MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    set_digital_output(4,16,0,1)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC GHI DO MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    log_message(1,"TC LOG MAU")
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC LOG MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    s = string_concat("TC X ",i)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC STRING CONCAT MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    sleep(0.01)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC SLEEP 0.01 MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < 20):
+    sleep(0.1)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / 20) - base)
+s = string_concat("TC SLEEP 0.1 MS ",r)
+log_message(1,s)
+
+t0 = get_system_clock()
+i = 0
+while(i < n):
+    wait_input(4,16,0,0)
+    i = (i + 1)
+end
+t1 = get_system_clock()
+r = (((t1 - t0) / n) - base)
+s = string_concat("TC WAIT_INPUT DA THOA MS ",r)
+log_message(1,s)
+log_message(1,"TC END")
