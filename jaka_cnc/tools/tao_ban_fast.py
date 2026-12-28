@@ -106,9 +106,14 @@ def main():
         assigned, read = usage(lines)
         dead = {v for v in assigned if v not in read and v in read0}
         keep = []
+        in_zone = False                       # vung #JK_POINTS BEGIN..END do AddOn quan ly: khong xoa dong nao
         for x in lines:
+            if '#JK_POINTS BEGIN' in x:
+                in_zone = True
+            elif '#JK_POINTS END' in x:
+                in_zone = False
             m = ASSIGN.match(code_of(x))
-            if m and m.group(1) in dead and removable(m.group(2)):
+            if m and not in_zone and m.group(1) in dead and removable(m.group(2)):
                 dropped.add(m.group(1))
                 continue
             keep.append(x)
